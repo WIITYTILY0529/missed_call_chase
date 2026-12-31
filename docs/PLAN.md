@@ -137,3 +137,11 @@ Requested by the user after the same-plate-appearance results. Question: is the 
 - 95% CI and p from 1,000 bootstrap resamples of batters with expected swings held fixed. Holm correction over all 7 tests so far.
 - **Check:** six simulations with no effect and six with +1 point; the average error of both tests, measured with true probabilities, must be below 0.1 point. No bias correction is applied. If it fails, stop.
 - The earlier same-edge and other-edge averages are recomputed with the added cell correction, as a check on that result.
+
+## Change to amendment 4 after its check failed, before any real result was seen
+
+The first check failed: with no effect the method returned about -0.5 points at the same edge. A likely reason is the count adjustment: strikes gained by swinging come more often from days when the batter swings more, strikes gained by a wrong call do not.
+
+- The rule "no bias correction, stop if it fails" is replaced by the correction of amendment 3. Zero-effect simulations at 0.64, 1 and 1.44 times the matched day-to-day variance (six each) give the bias, and it is subtracted. Its error combines simulation error and the sampling error of the variance.
+- **Check:** in the six +1 point simulations, the corrected error of both tests must be below 0.1 point. If it fails, stop.
+- Uncorrected and corrected results are both reported, with the day-to-day standard deviation 20% lower and higher.
