@@ -19,6 +19,28 @@ Data: MLB regular seasons 2015–2025, 3,721,545 out-of-zone pitches. "Swing" me
 - **Result:** yes. The adjusted swing rate is 14.0% at 0-0, 5.3% at 3-0 and 38.4–44.8% with two strikes. All 907 batters with enough pitches chase more with two strikes than at 0-0.
 - **Source:** `count_swing_rates.csv`, `two_strike_gap_summary.csv`
 
+## Evidence for the inputs of the expected-swing model
+
+![Evidence for each input](../outputs/figures/feature_evidence.png)
+
+Measured on 3,473,195 comparison pitches. "Accuracy lost" is the drop in R² on games the model did not see when the input is removed; the full model has 20.95%. The 95% intervals of all rows exclude zero.
+
+| Input | Accuracy lost, points of R² | Effect with the other inputs held equal |
+| --- | --- | --- |
+| Location | 13.15 | inside: 56.9% at 0–1 inch outside, 21.3% at 6–9 inches |
+| Count | 4.66 | 5.7% at 3-0 to 43.9% at 3-2 |
+| Batter (level and two-strike response) | 1.94 | middle 90% of batter-seasons: −8.9 to +10.2 points; next-season correlation 0.85 |
+| Pitch type | 0.61 | 20.8% four-seam to 36.7% splitter |
+| Batter's two-strike response alone | 0.31 | middle 90% of batters: −8.7 to +8.9 points |
+| Speed | 0.02 | +2.1 points from 85 to 95 mph |
+| Extra two-strike fouls | 0.01 | +1.5, +3.1 and +4.8 points for 1, 2 and 3 or more |
+| Same hand | 0.01 | +1.2 points |
+| Count × location correction (added in experiments 4 and 5) | 3.33 gained | raises R² to 24.3% |
+
+- Speed, extra fouls and handedness are related to swinging but add almost nothing to accuracy.
+- These are associations, not causes. For example, batters who foul off many pitches may already be swinging more that day.
+- **Source:** `scripts/feature_evidence.py`, `feature_importance.csv`, `feature_effects.csv`, `feature_batters.csv`
+
 ## 2. Wrong strikes against correct strikes
 
 - **Comparison:** after a called strike 1–3 inches outside, against after one 1–3 inches inside.

@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2027-01-01: evidence for the model's inputs
+
+- Requested by the user: evidence that each input of the expected-swing model is related to swinging, with a plot.
+- All inputs are; location, count and batter carry nearly all the accuracy. Numbers are in [EXPERIMENTS.md](EXPERIMENTS.md).
+- Descriptive only: no new test of the hypothesis, and earlier results are unchanged.
+
 ## 2026-12-31: distance from the wrongly called pitch
 
 - Requested by the user after asking how "same edge" was defined: it is a direction, not a spot (PLAN amendment 5).
