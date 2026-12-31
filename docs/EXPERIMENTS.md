@@ -66,7 +66,7 @@ Experiment 2 (wrong against correct strikes) was removed at the user's request. 
 
 - **Comparison:** pitches after a called strike more than 1 inch outside, in the same PA, against the batter's season average at the same count.
 - **Result:** +0.33 points (0.06 to 0.60) before and +0.97 (0.69 to 1.25) after bias correction. With similar pitches held equal, the increase was at the edge of the wrong call (+3.39) and not at other edges (−0.53).
-- **Weakness:** the placebo did not match the simulation, so the size is uncertain.
+- **Weakness:** swings before the wrong call did not match the simulation, so the size is uncertain.
 - **Source:** `same_pa_results.csv`
 
 ## 4. Wrong strike against correct ball

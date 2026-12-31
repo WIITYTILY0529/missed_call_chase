@@ -1,6 +1,6 @@
 # Progress log
 
-Newest first.
+Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
 ## 2027-01-01: experiment 2 removed
 

@@ -40,7 +40,7 @@ The method of each stage was fixed before its own results were seen and is in [d
 4. **Bias correction:** wrong calls only follow taken pitches, so exposed PAs over-represent days when the batter swings less. Simulated PAs with no true effect measure this bias, and it is subtracted. Results are given before and after.
 5. **Uncertainty:** 1,000 bootstrap resamples of batters.
 
-This design came after two earlier ones. The comparison with the batter's own average is kept below. The first, against correct strikes, failed its placebo check and was removed; its result is in the [log](docs/PROGRESS_LOG.md) and its two tests still count in the Holm correction (`data/reference/removed_tests.csv`).
+This design came after two earlier ones. The comparison with the batter's own average is kept below. The first, against correct strikes, failed its pre-call check (the groups already differed before the call) and was removed; its result is in the [log](docs/PROGRESS_LOG.md) and its two tests still count in the Holm correction (`data/reference/removed_tests.csv`).
 
 ### Expected-swing model
 
@@ -124,7 +124,7 @@ P-values are for the corrected estimates, Holm-corrected over the 5 tests run up
 
 - **Edge result rechecked:** letting the count effect differ by location changes the same-edge average from +3.39 to +3.56 and other edges from −0.53 to −0.47 (`same_pa_edge_recheck.csv`).
 - **By season (main, corrected):** from +1.87 in 2015 to +0.01 in 2025; positive in all 11, with the interval above zero in 2015–2018 and 2021.
-- **Placebo:** before the wrong call, batters chased 2.66 points *less* than the zero-effect simulation predicts (0.79 less with pitch held equal). The simulation therefore misses some of the selection.
+- **Pre-call check:** pitches thrown before the wrong call cannot be affected by it, so they show what the method gets wrong. On them, batters chased 2.66 points *less* than the zero-effect simulation predicts (0.79 less with pitch held equal). The simulation therefore misses some of the selection.
 - **Checks:** largest held-out gap by count 0.17 points; a true +1 point effect was recovered as +0.92.
 
 ### Count and batter checks
@@ -209,7 +209,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_count_check.py` | Draws the count figure from the saved tables |
 | `src/missed_call_chase/same_pa.py` | Exposure within the PA and the three comparisons |
 | `scripts/check_same_pa.py` | Calibration, simulated PAs and the bias table |
-| `scripts/run_same_pa.py` | Same-PA test and placebo |
+| `scripts/run_same_pa.py` | Same-PA test and pre-call check |
 | `scripts/plot_same_pa.py` | Draws the same-PA figure |
 | `src/missed_call_chase/same_take.py` | Events and the wrong-strike against correct-ball contrast |
 | `scripts/check_same_take.py` | Simulation check and bias for that contrast |
@@ -227,10 +227,10 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 ## Limitations
 
-- About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
+- About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce how batters swung before the wrong call.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - The expected-swing model gives every batter the same location and pitch-type effects. Whether batters' own hot zones affect the results was not checked.
-- The placebo is not a perfect zero test: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
+- The pre-call check is not expected to give exactly zero: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - The Statcast `umpire` column is empty in the seasons checked (2015, 2019 and 2025), so umpires are not controlled for.
 
