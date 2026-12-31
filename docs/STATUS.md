@@ -9,6 +9,7 @@ Updated 2026-12-31. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Wrong-call test, placebos, baseline regression | Done |
 | Same-plate-appearance test (PLAN amendment 2) | Done, with a bias correction (amendment 3) |
 | Wrong strike against correct ball (amendment 4) | Done, with a bias correction |
+| By distance from the wrong call (amendment 5) | Done, with a bias correction |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
@@ -16,6 +17,7 @@ Updated 2026-12-31. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 - Same plate appearance: batters chase 0.97 points more than their own count-corrected average (95% CI 0.69 to 1.25); 0.33 before the bias correction.
 - The increase is at the edge where the wrong call was made. It does not appear when the same kind of taken pitch was correctly called a ball: the difference is 5.19 points (95% CI 4.73 to 5.62).
+- It falls with distance from the wrongly called pitch: +10.21 points within 3 inches, none beyond 12 inches.
 - The placebo does not match the simulation, so the size is less certain than the interval suggests.
 - First analysis (wrong against correct strikes): +1.07 points, but its placebo failed.
 - Numbers and their source files are in the [README](../README.md#results).

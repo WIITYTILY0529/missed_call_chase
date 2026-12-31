@@ -2,7 +2,11 @@
 
 Tests whether batters swing more often at out-of-zone pitches after an incorrect umpire call earlier in the same plate appearance (PA).
 
-**Key result:** after taking the same kind of out-of-zone pitch, batters chase later pitches at that edge 5.2 percentage points more often when it was wrongly called a strike than when it was correctly called a ball (95% CI 4.7 to 5.6; 5.7 after bias correction). At other edges there is almost no difference (−0.1). So having seen a pitch there does not explain the increase (`outputs/tables/same_take_results.csv`).
+**Key result:** after a ball is wrongly called a strike, batters chase later pitches near that spot more. Compared with the same kind of taken pitch correctly called a ball, they swing 10.2 percentage points more often at out-of-zone pitches within 3 inches of it (95% CI 8.6 to 11.6), 7.3 points at 3–6 inches, 6.0 at 6–12 inches, and no more beyond 12 inches (`outputs/tables/distance_results.csv`).
+
+![Chasing by distance from the taken pitch](outputs/figures/distance_effect.png)
+
+By direction, the difference is 5.2 points at the same edge (95% CI 4.7 to 5.6) and −0.1 at other edges (`outputs/tables/same_take_results.csv`).
 
 ![Chasing after a wrong strike and after a correct ball](outputs/figures/same_take_effect.png)
 
@@ -40,6 +44,23 @@ This design was chosen after the results of a first analysis were seen. That ana
 
 ## Results
 
+### By distance from the taken pitch
+
+As in the next section, but split by the distance at the plate between the taken pitch and the later pitch. Position along the edge is also held equal (`outputs/tables/distance_results.csv`, bias in `distance_bias.csv`).
+
+| Distance | Pitches after wrong strike | After wrong strike | After correct ball | Difference (95% CI) | Bias-corrected (95% CI) | Same edge only |
+| --- | --- | --- | --- | --- | --- | --- |
+| **0–3 in (main)** | 5,389 | +6.95 | −3.26 | **+10.21 (8.65 to 11.59)** | +10.64 (9.15 to 12.13) | +10.11 |
+| 3–6 in | 10,296 | +5.00 | −2.28 | +7.28 (6.15 to 8.29) | +7.78 (6.71 to 8.85) | +7.56 |
+| 6–12 in | 24,744 | +3.51 | −2.45 | +5.96 (5.29 to 6.67) | +6.45 (5.75 to 7.14) | +5.94 |
+| Over 12 in | 89,721 | −0.38 | −0.36 | −0.01 (−0.35 to 0.32) | +0.48 (0.14 to 0.81) | +2.96 |
+
+Two tests, Holm-corrected over all 9 so far: within 3 inches, p = 9.2e-44; within 3 minus beyond 12 inches, +10.22 points (8.63 to 11.62), p = 7.6e-38. The other rows are not tested.
+
+- **Spot and direction both matter:** at the same edge the difference shrinks with distance but is still +2.96 points beyond 12 inches.
+- **Without a model:** exact matching gives +9.71, +9.08, +6.24 and −0.09 points for the four bands (`experiments/scratch/matched_distance.py`; about two thirds of the pitches have a match).
+- **Check:** in simulations the corrected method recovered a +1 point effect with an error of 0.04 points or less in both tests (limit 0.2).
+
 ### Wrong strike against correct ball, after the same taken pitch
 
 Both groups took a pitch more than 1 inch outside. They are compared within the same edge and distance band of that pitch, with count, batter and the current pitch held equal (`outputs/tables/same_take_results.csv`, bias in `same_take_bias.csv`).
@@ -50,7 +71,7 @@ Both groups took a pitch more than 1 inch outside. They are compared within the 
 | Other edges | −0.47 | −0.34 | −0.13 (−0.47 to 0.22) | +0.33 (−0.02 to 0.69) | not tested |
 | All | +1.16 | −0.81 | +1.97 (1.69 to 2.26) | +2.44 (2.15 to 2.72) | 8.2e-63 |
 
-Values are points above or below the batter's expected swing rate. There are 52,514 same-edge pitches after wrong strikes; a pitch can follow more than one taken pitch. Holm correction covers all 7 tests of the hypothesis so far.
+Values are points above or below the batter's expected swing rate. There are 52,514 same-edge pitches after wrong strikes; a pitch can follow more than one taken pitch. Holm correction covers the 7 tests run up to that point.
 
 - **By season:** the same-edge difference is positive in all 11 seasons, from +3.4 to +5.7 points, with every interval above zero.
 - **Without a model:** matching exactly on count, taken pitch and current pitch gives 39.1% against 33.4%, +5.74 points at the same edge and −0.07 at others (`experiments/scratch/matched_check.py`; 68% of the pitches after wrong strikes have a match, because 0-1 and 0-2 cannot follow a ball).
@@ -143,6 +164,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\check_same_take.py
 .\.venv\Scripts\python.exe scripts\run_same_take.py
 .\.venv\Scripts\python.exe scripts\plot_same_take.py
+.\.venv\Scripts\python.exe scripts\check_distance.py
+.\.venv\Scripts\python.exe scripts\run_distance.py
+.\.venv\Scripts\python.exe scripts\plot_distance.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -176,6 +200,10 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/check_same_take.py` | Simulation check and bias for that contrast |
 | `scripts/run_same_take.py` | Wrong strike against correct ball |
 | `scripts/plot_same_take.py` | Draws its figure |
+| `src/missed_call_chase/distance.py` | Distance bands, position along the edge and the contrast by distance |
+| `scripts/check_distance.py` | Simulation check and bias by distance |
+| `scripts/run_distance.py` | Extra chasing by distance |
+| `scripts/plot_distance.py` | Draws its figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the correct group, count adjustment and batter bootstrap |
 | `scripts/check_method.py` | Calibration and simulation checks |
 | `scripts/run_test.py` | First analysis: wrong-call test, placebos and baseline regression |

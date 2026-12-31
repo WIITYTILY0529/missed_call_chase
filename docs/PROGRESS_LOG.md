@@ -2,6 +2,13 @@
 
 Newest first.
 
+## 2026-12-31: distance from the wrongly called pitch
+
+- Requested by the user after asking how "same edge" was defined: it is a direction, not a spot (PLAN amendment 5).
+- The difference between wrong strikes and correct balls falls with distance: +10.21, +7.28, +5.96 and -0.01 points at 0-3, 3-6, 6-12 and over 12 inches. The simulation check passed. Numbers are in the [README](../README.md#results).
+- A check by exact matching was added after the result: +9.71, +9.08, +6.24 and -0.09.
+- Tests of the hypothesis so far: 9, Holm-corrected together.
+
 ## 2026-12-31: wrong strike against correct ball
 
 - Requested by the user: is the same-edge increase caused by the wrong call, or by having seen a pitch there? (PLAN amendment 4)
