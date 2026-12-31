@@ -2,9 +2,9 @@
 
 Tests whether batters swing more often at out-of-zone pitches after an incorrect umpire call earlier in the same plate appearance (PA).
 
-**Key result:** after a ball is wrongly called a strike, batters swing at 1.07 percentage points more out-of-zone pitches than after a correct strike, with count, batter and pitch held equal (95% CI 0.78 to 1.35). But the same comparison on pitches *before* the call shows a gap just as large (+1.63, or +1.11 for pitches more than 3 inches outside). The two groups already differed, so this result does not show that the wrong call caused the extra swings (`outputs/tables/wrong_call_results.csv`).
+**Key result:** after a ball is wrongly called a strike, batters swing at out-of-zone pitches 0.97 percentage points more often in the rest of that plate appearance than their own season average at the same count (95% CI 0.69 to 1.25, after correcting a known bias of the method; 0.33 points, 0.06 to 0.60, before it). The increase is concentrated at the edge where the wrong call was made (`outputs/tables/same_pa_results.csv`). The placebo did not match the simulation, so the exact size is uncertain.
 
-![Swing gap after and before a wrong strike call](outputs/figures/wrong_call_effect.png)
+![Swing gap after a wrong strike call](outputs/figures/same_pa_effect.png)
 
 **First check, done:** count changes how often batters chase. With batter, season and pitch held equal, they swing at 14.0% of out-of-zone pitches at 0-0 and 38.4–44.8% with two strikes (`outputs/tables/count_swing_rates.csv`). The test therefore controls for count.
 
@@ -26,13 +26,34 @@ Scope: regular seasons 2015–2025, batters with at least 100 pitches in the sea
 
 The full method, fixed before looking at swings after wrong calls, is in [docs/PLAN.md](docs/PLAN.md), including its amendment.
 
-1. **Groups:** out-of-zone pitches after a called strike 1–3 inches outside the zone (wrong) or 1–3 inches inside it (correct), up to the second such call in the PA.
-2. **Expected swings:** a linear model learned from the correct group only, with count, pitch location, pitch type, speed, platoon side, two-strike fouls, batter-season levels and each batter's own two-strike effect. Predictions never use the same game.
-3. **Effect:** observed minus expected after wrong strikes, minus the same after correct strikes. Intervals come from 1,000 bootstrap resamples of batters.
-4. **Placebo:** the same comparison on pitches before the call, which the call cannot have changed.
-5. **Baseline:** one regression on both groups with the same controls.
+1. **Exposed pitches:** out-of-zone pitches after a called strike more than 1 inch outside the zone, until that PA ends.
+2. **Main comparison:** the batter's own season average, corrected for count and for his own two-strike response, learned from pitches with no wrong call so far in the PA.
+3. **Bias correction:** wrong calls only follow taken pitches, so exposed PAs over-represent days when the batter swings less. Simulated PAs with no true effect measure this bias, and it is subtracted.
+4. **Uncertainty:** 1,000 bootstrap resamples of batters, plus the uncertainty of the correction.
+5. **Placebo:** the same comparison on pitches before the wrong call.
+
+This design was chosen after the results of a first analysis were seen. That analysis is kept below.
 
 ## Results
+
+### Same plate appearance, against the batter's own average
+
+130,150 exposed pitches (`outputs/tables/same_pa_results.csv`; bias from `same_pa_bias.csv`). Batters swung at 36.2% of them, against an expected 35.8%.
+
+| Comparison, points | Before correction (95% CI) | After correction (95% CI) | Holm p |
+| --- | --- | --- | --- |
+| **Main: own average at the same count** | +0.33 (0.06 to 0.60) | **+0.97 (0.69 to 1.25)** | 3.2e-11 |
+| Secondary: main, against the same game | +0.52 | +0.93 (0.64 to 1.22) | 7.1e-10 |
+| Secondary: same edge as the wrong call minus other edges | +3.92 (3.38 to 4.46) | +4.36 (3.84 to 4.88) | 3.7e-60 |
+| Reference: count and pitch held equal | +1.04 (0.80 to 1.28) | +1.66 (1.40 to 1.91) | not tested |
+
+P-values are for the corrected estimates, Holm-corrected over 5 tests including the two of the first analysis. With day-to-day variation 20% lower or higher, the main result is +0.79 or +1.19. No percentile interval is given for the uncorrected same-game estimate, because its bootstrap distribution is not centred on the estimate.
+
+- **By season (main, corrected):** from +1.87 in 2015 to +0.01 in 2025; positive in all 11, with the interval above zero in 2015–2018 and 2021.
+- **Placebo:** before the wrong call, batters chased 2.66 points *less* than the zero-effect simulation predicts (0.79 less with pitch held equal). The simulation therefore misses some of the selection.
+- **Checks:** largest held-out gap by count 0.17 points; a true +1 point effect was recovered as +0.92.
+
+### First analysis: wrong against correct strike calls
 
 **Wrong-call test** (`outputs/tables/wrong_call_results.csv`; 101,398 pitches after wrong strikes, 371,260 after correct ones):
 
@@ -95,6 +116,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\check_method.py
 .\.venv\Scripts\python.exe scripts\run_test.py
 .\.venv\Scripts\python.exe scripts\plot_wrong_call.py
+.\.venv\Scripts\python.exe scripts\check_same_pa.py
+.\.venv\Scripts\python.exe scripts\run_same_pa.py
+.\.venv\Scripts\python.exe scripts\plot_same_pa.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -120,14 +144,20 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/count_check.py` | Swing rates by count and season, and count balance |
 | `scripts/batter_check.py` | Whether the count effect comes from the batters |
 | `scripts/plot_count_check.py` | Draws the count figure from the saved tables |
+| `src/missed_call_chase/same_pa.py` | Exposure within the PA and the three comparisons |
+| `scripts/check_same_pa.py` | Calibration, simulated PAs and the bias table |
+| `scripts/run_same_pa.py` | Same-PA test and placebo |
+| `scripts/plot_same_pa.py` | Draws the same-PA figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the correct group, count adjustment and batter bootstrap |
 | `scripts/check_method.py` | Calibration and simulation checks |
-| `scripts/run_test.py` | Wrong-call test, placebos and baseline regression |
+| `scripts/run_test.py` | First analysis: wrong-call test, placebos and baseline regression |
 | `scripts/plot_wrong_call.py` | Draws the wrong-call figure from the saved table |
 
 ## Limitations
 
-- The placebo gap means the wrong-call and correct-call groups differ in something the model does not hold equal. The size of any effect of the call itself is not identified.
+- About two thirds of the main result comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
+- The same-edge result does not separate the wrong call from having just seen a pitch there. Pitches taken there and correctly called balls were not compared.
+- First analysis: the placebo gap means the wrong-call and correct-call groups differ in something the model does not hold equal. The size of any effect of the call itself is not identified.
 - The placebo is not a perfect zero test: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - Incorrect and correct calls differ in where the earlier pitch was, and that location may itself affect later swings.

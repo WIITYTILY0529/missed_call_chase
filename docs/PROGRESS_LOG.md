@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-31: same-plate-appearance test run
+
+- The user chose the batter's own season average, corrected for count, as the comparison (PLAN amendment 3).
+- The bias correction and its check were committed before the test (`15fcf9b`). The check passed narrowly: error 0.08 points against a limit of 0.1.
+- The test was run once. Main: +0.33 points before and +0.97 after correction. Same edge minus other edges: +4.36. Numbers are in the [README](../README.md#results).
+- The placebo did not match the simulation (-2.66 points; -0.79 with pitch held equal).
+- Tests of the hypothesis so far: 5, Holm-corrected together.
+
 ## 2026-12-31: same-plate-appearance test stopped at its simulation check
 
 The user redefined the groups (PLAN amendment 2). The test was **not run**; swings after wrong calls were hidden in every check.
