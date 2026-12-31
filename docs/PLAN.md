@@ -79,3 +79,32 @@ The original Test A regression runs on the same pitches as the baseline. The two
 ## Placebo
 
 The same method on out-of-zone pitches before the first close called strike, grouped by whether that later call was wrong or correct. A pitch 1–3 inches outside that was taken and called a strike would itself be the call, so it cannot appear before it. That may distort the placebo near the zone, so it is also reported for pitches more than 3 inches outside only.
+
+# Amendment 2: same plate appearance, against the batter's own average (2026-12-31)
+
+Written after the results of the first analysis (amendment 1) were seen, and before any swing rate under these new definitions was seen. The user redefined the groups.
+
+**The user's hypothesis:** after a ball is wrongly called a strike, the batter widens his swing range to cover that area, and swings at more out-of-zone pitches in the rest of that plate appearance.
+
+## Definitions
+
+- **Wrong call:** a called strike more than 1 inch outside the zone (ball radius included). No upper limit. The location of earlier pitches is not matched.
+- **Exposed pitches:** out-of-zone pitches after the first wrong call, until the end of the same plate appearance (130,151).
+- **Comparison pitches:** out-of-zone pitches with no wrong call so far in the plate appearance (3,473,217). The wrongly called pitch itself belongs here, because the batter decided on it before the call.
+- **Left out of both:** pitches whose only earlier wrong calls missed by 1 inch or less (118,177).
+- **Outcome:** any swing. Bunts, pitchouts and intentional balls are excluded.
+
+## Comparisons
+
+1. **Main: the batter's own average.** Expected swing probability for the same batter and season at the same count on a similar pitch, learned from comparison pitches only (the two-stage model of amendment 1, all 12 counts). Effect = mean(observed − expected) for exposed pitches − the same for comparison pitches.
+2. **Secondary 1: same game.** As above, minus the mean(observed − expected) of the comparison pitches in the same game.
+3. **Secondary 2: same edge.** Among exposed pitches, mean(observed − expected) at an edge (inside, away, high, low) where a wrong call already happened in the plate appearance, minus the same at other edges.
+
+95% CI and two-sided p-values from 1,000 bootstrap resamples of batters, refitting the model. These three and the two tests already run are Holm-corrected together (5 tests).
+
+## Checks before the test
+
+- **Calibration:** held-out gap below 1 point at every count, on comparison pitches.
+- **Simulation:** whole plate appearances are simulated pitch by pitch, so a wrong call can only follow a taken pitch and changes the count, as in real games. Pitches are drawn from real ones at the same count, season and handedness. Batters differ by season, by two-strike response, by game and by edge, with variances estimated from comparison pitches; umpires differ in zone size. True effect 0 or +1 point, 10 simulations each. The average error of the main estimate must be below 0.1 point. To reduce noise, the error is measured with the true swing probabilities on the evaluated games; simulated swings are used for fitting and are reported too.
+- If either fails, stop before the test and show the user.
+- **Placebo, reported whatever it shows:** out-of-zone pitches before the first wrong call, against plate appearances with no wrong call. Compared with the same number from the zero-effect simulations, because the grouping uses a later call.
