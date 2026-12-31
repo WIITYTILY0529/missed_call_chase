@@ -229,7 +229,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 - About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce how batters swung before the wrong call.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
-- The expected-swing model gives every batter the same location and pitch-type effects. Whether batters' own hot zones affect the results was not checked.
+- The expected swing rate is only partly batter-specific. A batter's level, two-strike response, zone height and batting side are his own, but the effects of count (apart from the two-strike response), location, pitch type, speed, same-handedness and extra fouls are the same for every batter. A batter who chases low pitches or sliders unusually often is therefore misjudged on them. Whether this affects the results was not checked; it matters most for the comparisons by edge and distance.
 - The pre-call check is not expected to give exactly zero: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - The Statcast `umpire` column is empty in the seasons checked (2015, 2019 and 2025), so umpires are not controlled for.
