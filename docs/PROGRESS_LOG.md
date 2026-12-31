@@ -2,6 +2,12 @@
 
 Newest first.
 
+## 2027-01-01: where batter data enters the model
+
+- Traced in the code at the user's request and added to the README with the season comparison: the batter's level, his two-strike response, his zone edges and his batting side.
+- Rebuilding the reference model (before the count x location correction) from its pitch, level and two-strike parts gives the same value for every pitch.
+- Not in the model: a batter's own location or pitch-type effects, and form on the day.
+
 ## 2027-01-01: predicted against actual season chase rates
 
 - Requested by the user: compute real batters' season chase rates with the model and compare them with the actual ones.

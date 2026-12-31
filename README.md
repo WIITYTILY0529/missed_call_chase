@@ -42,6 +42,38 @@ The method of each stage was fixed before its own results were seen and is in [d
 
 This design came after two earlier ones, whose results are kept below.
 
+### Expected-swing model
+
+Expected swing = batter's level + count + batter's own two-strike response + location + pitch type + speed + handedness + extra two-strike fouls, plus a count × location correction. It is a linear regression trained on out-of-zone pitches with no wrong call so far in the PA.
+
+Batter information enters in these places:
+
+| Where | What it is | Specific to |
+| --- | --- | --- |
+| Level | His chase rate in a reference situation, pulled towards the season average when he has few pitches | batter and season |
+| Two-strike response | How much more or less than average he adds with two strikes | batter, all seasons together |
+| Zone edges | His average `sz_top` and `sz_bot`, which decide whether a pitch is out of the zone and by how much | batter and season |
+| Batting side | Which side is inside or away, and whether the pitcher has the same hand | pitch |
+
+The effects of count (apart from the two-strike response), location, pitch type and speed are the same for every batter. A batter's own hot zones, weakness to a pitch type and form on the day are not in the model.
+
+### Does the expected rate match real batters?
+
+Averaged over the pitches each batter saw in a season (2,722 batter-seasons with at least 300 out-of-zone pitches in that season and the one before; `outputs/tables/season_check_summary.csv`):
+
+| Prediction | Correlation with the actual rate | Average miss, points |
+| --- | --- | --- |
+| Trained on earlier seasons only | 0.836 | 2.72 |
+| Baseline: his actual rate in the season before | 0.826 | 2.86 |
+| Trained on his other games that season too | 0.997 | 0.47 |
+
+![Predicted and actual season chase rates](outputs/figures/season_check.png)
+
+- Most of the 0.836 comes from batters chasing at similar rates from year to year: repeating last season's rate does almost as well.
+- The experiments use the last version, because they compare a batter with his usual level that season. Its 0.997 is not a forecast.
+- On single pitches in unseen games, the model explains 20.95% of the variance in swinging, and 24.3% with the count × location correction. Evidence for each input is in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#evidence-for-the-inputs-of-the-expected-swing-model).
+- This supports the model as a baseline. It is not evidence for the effect of a wrong call.
+
 ## Results
 
 ### By distance from the taken pitch
@@ -222,6 +254,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 - About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - First analysis: the placebo gap means the wrong-call and correct-call groups differ in something the model does not hold equal. The size of any effect of the call itself is not identified.
+- The expected-swing model gives every batter the same location and pitch-type effects. Whether batters' own hot zones affect the results was not checked.
 - The placebo is not a perfect zero test: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - Incorrect and correct calls differ in where the earlier pitch was, and that location may itself affect later swings.
