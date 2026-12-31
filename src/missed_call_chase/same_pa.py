@@ -65,9 +65,12 @@ def controls(d):
 class SamePA(TwoStage):
     """TwoStage plus the same-game and same-edge comparisons. `status` as in `expose`."""
 
-    def __init__(self, d, status):
+    def __init__(self, d, status, pitch=True):
+        """`pitch=False` keeps count only, dropping location, type, speed, handedness and fouls."""
         status = np.asarray(status)
         X, names = controls(d)
+        if not pitch:
+            X, names = X[:, :len(COUNTS) - 1], names[:len(COUNTS) - 1]
         super().__init__(d, X, status > 0, names)
         game, games = pd.factorize(d["game_pk"])
         key, keys = pd.factorize((game.astype("int64") * self.nu + self.unit) * 3 + status)

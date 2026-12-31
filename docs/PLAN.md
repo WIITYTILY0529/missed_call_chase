@@ -108,3 +108,18 @@ Written after the results of the first analysis (amendment 1) were seen, and bef
 - **Simulation:** whole plate appearances are simulated pitch by pitch, so a wrong call can only follow a taken pitch and changes the count, as in real games. Pitches are drawn from real ones at the same count, season and handedness. Batters differ by season, by two-strike response, by game and by edge, with variances estimated from comparison pitches; umpires differ in zone size. True effect 0 or +1 point, 10 simulations each. The average error of the main estimate must be below 0.1 point. To reduce noise, the error is measured with the true swing probabilities on the evaluated games; simulated swings are used for fitting and are reported too.
 - If either fails, stop before the test and show the user.
 - **Placebo, reported whatever it shows:** out-of-zone pitches before the first wrong call, against plate appearances with no wrong call. Compared with the same number from the zero-effect simulations, because the grouping uses a later call.
+
+# Amendment 3: count-corrected own average, with a bias correction (2026-12-31)
+
+Written after the simulation check of amendment 2 failed and before any swing rate after wrong calls was seen under its definitions. Groups are as in amendment 2.
+
+- **Main comparison, chosen by the user: the batter's own season average, corrected for count.** Expected swing = batter-season level + effect of the count + the batter's own two-strike response. Pitch location, type and speed are not held equal.
+- **Reference:** the same with pitch location, type, speed, handedness and two-strike fouls held equal. Estimate and interval only, no test.
+- **Secondary 1 (same game)** uses the main comparison. **Secondary 2 (same edge)** needs pitch location held equal, so it uses the reference model.
+- **Bias correction.** Wrong calls only follow taken pitches, so exposed plate appearances over-represent days when the batter swings less. The simulated estimate at zero true effect is subtracted from each real estimate.
+  - Six simulations each at day-to-day variance 0.64, 1 and 1.44 times the first estimate. The variance is then set so that the day-to-day variance *measured in simulated data* equals the one measured in real comparison pitches, and the bias is read off a straight line in that variance.
+  - The corrected standard error combines the batter bootstrap, simulation error and the sampling error of the day-to-day variance (bootstrap of batters).
+  - Also reported with the day-to-day standard deviation 20% lower and higher.
+- **Check:** in six simulations with a true effect of +1 point, the corrected main estimate must be within 0.1 point of the truth on average. If not, stop.
+- Uncorrected and corrected results are both reported. Holm correction covers the corrected main and secondary tests and the two earlier tests (5 in total). Seasons use the overall bias.
+- **Placebo:** as in amendment 2, compared with the zero-effect simulations.
