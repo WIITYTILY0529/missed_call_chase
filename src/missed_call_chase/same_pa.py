@@ -142,7 +142,8 @@ def load_all(root, seasons):
     for s in seasons:
         d = pd.read_parquet(root / f"data/interim/pitches_{s}.parquet", columns=[
             "game_pk", "at_bat_number", "pitch_number", "batter", "stand", "p_throws", "balls", "strikes",
-            "pitch_type", "release_speed", "margin", "side", "called_strike", "swing", "eligible"])
+            "pitch_type", "release_speed", "margin", "side", "x_in", "z_in", "z_rel", "called_strike", "swing",
+            "eligible"])
         kind = d["pitch_type"].where(d["pitch_type"].isin(TYPES), "other")
         parts.append(pd.DataFrame({
             "game_pk": d["game_pk"].astype("int64"), "batter": d["batter"].astype("int64"), "season": s,
@@ -151,6 +152,7 @@ def load_all(root, seasons):
             "strikes": d["strikes"].astype(int), "type_code": pd.Categorical(kind, TYPES).codes.astype(int),
             "side_code": pd.Categorical(d["side"], SIDES).codes.astype(int),
             "release_speed": d["release_speed"].astype(float), "margin": d["margin"].astype(float),
+            "x_in": d["x_in"].astype(float), "z_in": d["z_in"].astype(float), "z_rel": d["z_rel"].astype(float),
             "stand": d["stand"].eq("R").astype(int), "throws": d["p_throws"].eq("R").astype(int),
             "same_hand": d["stand"].eq(d["p_throws"]).astype(int), "called_strike": d["called_strike"].astype(bool),
             "swing": d["swing"].astype(int), "eligible": d["eligible"].astype(bool),

@@ -16,7 +16,7 @@ FLOATS = ["plate_x", "plate_z", "sz_top", "sz_bot", "release_speed"]
 COLUMNS = [*PA, "pitch_number", "batter", "game_type", "stand", "p_throws", "balls", "strikes",
            "pitch_type", "description", "des", *FLOATS]
 KEEP = [*PA, "pitch_number", "batter", "stand", "p_throws", "balls", "strikes", "pitch_type",
-        "release_speed", "margin", "side", "called_strike", "swing", "eligible", "prior_strike", "prior_ball",
+        "release_speed", "margin", "side", "x_in", "z_in", "z_rel", "called_strike", "swing", "eligible", "prior_strike", "prior_ball",
         "later_strike", "far_strike_before"]
 
 

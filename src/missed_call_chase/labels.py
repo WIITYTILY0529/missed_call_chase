@@ -20,7 +20,11 @@ EXCLUDED_TYPES = {"IN", "PO", "AB"}
 
 
 def add_zone_margin(d):
-    """Add `margin` (inches outside the zone edge; negative = inside) and `side` (nearest edge)."""
+    """Add `margin` (inches outside the zone; negative = inside), `side` (edge missed by most) and position.
+
+    `x_in`: inches from the middle of the plate, positive towards the batter. `z_in`: height in inches.
+    `z_rel`: height as a share of the zone (0 = bottom, 1 = top).
+    """
     x, z = d["plate_x"] * 12, d["plate_z"] * 12
     top = d.groupby("batter")["sz_top"].transform("mean") * 12
     bot = d.groupby("batter")["sz_bot"].transform("mean") * 12
@@ -32,7 +36,7 @@ def add_zone_margin(d):
         "low": bot - BALL_RADIUS_IN - z,
     }, index=d.index)
     ok = m.notna().all(axis=1)
-    d = d.assign(margin=m.max(axis=1).where(ok), side=None)
+    d = d.assign(margin=m.max(axis=1).where(ok), side=None, x_in=inside_x, z_in=z, z_rel=(z - bot) / (top - bot))
     d.loc[ok, "side"] = m[ok].idxmax(axis=1)
     return d
 

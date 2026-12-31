@@ -66,7 +66,8 @@ def prepare():
     c["call"] = c["call_cell"].map(takes.groupby("call_cell")["called_strike"].mean()).fillna(0)
     c["key"] = ((c["season"] - 2015) * 4 + c["stand"] * 2 + c["throws"]) * 12 + c["balls"] * 3 + c["strikes"]
     pool = c.sort_values("key", ignore_index=True)[
-        ["key", "base", "margin", "call", "side_code", "type_code", "release_speed"]]
+        ["key", "base", "margin", "call", "side_code", "type_code", "release_speed",
+         "x_in", "z_in", "z_rel"]]
     pool = pool.astype({"key": "int16", "side_code": "int8", "type_code": "int8"})
     # What a swing turns into: whiff, foul or in play, by zone and count (from the raw labels)
     raw = pd.concat([pd.read_parquet(ROOT / f"data/interim/swing_results_{s}.parquet") for s in SEASONS])
@@ -128,7 +129,7 @@ def play(args):
     d = pd.concat(rows, ignore_index=True).sort_values(["row", "pitch_number"], ignore_index=True)
     for c in ("game_pk", "batter", "season", "pa", "same_hand"):
         d[c] = pas[c].to_numpy()[d["row"]]
-    for c in ("margin", "side_code", "type_code", "release_speed"):
+    for c in ("margin", "side_code", "type_code", "release_speed", "x_in", "z_in", "z_rel"):
         d[c] = pool[c].to_numpy()[d["k"]]
     return expose(d)
 

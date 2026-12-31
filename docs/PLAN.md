@@ -145,3 +145,15 @@ The first check failed: with no effect the method returned about -0.5 points at 
 - The rule "no bias correction, stop if it fails" is replaced by the correction of amendment 3. Zero-effect simulations at 0.64, 1 and 1.44 times the matched day-to-day variance (six each) give the bias, and it is subtracted. Its error combines simulation error and the sampling error of the variance.
 - **Check:** in the six +1 point simulations, the corrected error of both tests must be below 0.1 point. If it fails, stop.
 - Uncorrected and corrected results are both reported, with the day-to-day standard deviation 20% lower and higher.
+
+# Amendment 5: distance from the wrongly called pitch (2026-12-31)
+
+Requested by the user after the results of amendment 4. "Same edge" only means the same direction. Question: does the extra chasing concentrate near the spot of the wrong call?
+
+- **Events, groups and outcome** as in amendment 4. **Distance:** straight-line distance at the plate between the taken pitch and the later pitch, in bands 0–3, 3–6, 6–12 and 12+ inches.
+- **Extra control:** position along the edge, in five bands (below, lower third, middle third, upper third, above the zone for inside/away; the same across the plate for high/low). It is added to the taken pitch's cell and to the expected-swing correction (count × edge × distance outside × position, cell means shrunk by n / (n + 20)). Without it, distance bands could differ only because wrong calls are rarer at corners.
+- **Test 1 (main):** wrong minus correct, later pitches within 3 inches. **Test 2:** that difference minus the difference beyond 12 inches.
+- Reported without a test: the other bands, and all bands split by same and other edge.
+- **Agent's expectation, from the user's hypothesis:** the difference falls as distance grows. A flat pattern would mean batters react to the direction or the count of the call, not to its spot.
+- Bias correction from eight zero-effect simulations; check with eight +1 point simulations. Corrected error of both tests must be below 0.2 point (the near band is small). If it fails, stop.
+- 1,000 bootstrap resamples of batters, expected swings fixed. Holm correction over all 9 tests.
