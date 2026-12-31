@@ -1,0 +1,56 @@
+# Experiment summary
+
+**Finding:** after a ball is wrongly called a strike, batters chase later pitches near that spot more. Against the same kind of taken pitch correctly called a ball, the difference is 10.2 points within 3 inches and zero beyond 12 inches.
+
+**Hypothesis (the user's):** the batter tries to cover the area of the wrong call and so swings at more out-of-zone pitches in the rest of the plate appearance (PA).
+
+Data: MLB regular seasons 2015–2025, 3,721,545 out-of-zone pitches. "Swing" means any swing (whiff, foul, foul tip, in play). "Points" are percentage points. Full tables are in the [README](../README.md#results), and the method of each stage, fixed before its own results were seen, is in [PLAN.md](PLAN.md).
+
+## Common setup
+
+- **Zone:** 17-inch plate and the batter's season-average top and bottom, plus the 1.45-inch ball radius.
+- **Expected swing:** linear regression on count, batter-season, the batter's own two-strike response, pitch location, type, speed, handedness and two-strike fouls. Predictions never use the same game.
+- **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all tests run so far (9 at the end).
+- **Bias correction (experiments 3–5):** a wrong call needs a taken pitch, which happens more on days when the batter swings less. PAs simulated with no effect measure the resulting bias.
+
+## 1. Does count change chasing?
+
+- **Question:** must later comparisons hold count equal?
+- **Result:** yes. The adjusted swing rate is 14.0% at 0-0, 5.3% at 3-0 and 38.4–44.8% with two strikes. All 907 batters with enough pitches chase more with two strikes than at 0-0.
+- **Source:** `count_swing_rates.csv`, `two_strike_gap_summary.csv`
+
+## 2. Wrong strikes against correct strikes
+
+- **Comparison:** after a called strike 1–3 inches outside, against after one 1–3 inches inside.
+- **Result:** +1.07 points (95% CI 0.78 to 1.35). The placebo failed: pitches *before* the call showed +1.63 points, so the groups already differed.
+- **Consequence:** the user redefined the groups. Earlier results are kept.
+- **Source:** `wrong_call_results.csv`
+
+## 3. Against the batter's own average
+
+- **Comparison:** pitches after a called strike more than 1 inch outside, in the same PA, against the batter's season average at the same count.
+- **Result:** +0.33 points (0.06 to 0.60) before and +0.97 (0.69 to 1.25) after bias correction. With similar pitches held equal, the increase was at the edge of the wrong call (+3.39) and not at other edges (−0.53).
+- **Weakness:** the placebo did not match the simulation, so the size is uncertain.
+- **Source:** `same_pa_results.csv`
+
+## 4. Wrong strike against correct ball
+
+- **Question:** does the increase come from the call, or from having just seen a pitch there?
+- **Comparison:** both groups took a pitch more than 1 inch outside, at the same edge and in the same distance band. One was called a strike, the other a ball.
+- **Result:** at the same edge +3.57 points after a wrong strike and −1.62 after a correct ball, a difference of +5.19 (4.73 to 5.62). At other edges −0.13 (−0.47 to 0.22). The same-edge difference is positive in all 11 seasons.
+- **Source:** `same_take_results.csv`
+
+## 5. By distance from the wrong call
+
+- **Question:** "same edge" is only a direction. Is the increase near the spot itself?
+- **Result:** the difference falls from +10.21 points (0–3 inches) to +7.28 (3–6), +5.96 (6–12) and −0.01 (over 12). At the same edge, +2.96 remains beyond 12 inches.
+- **Source:** `distance_results.csv`
+
+Experiments 4 and 5 were repeated without a model by exact matching on count and both pitch locations, with similar results: +5.74 points at the same edge, and +9.71, +9.08, +6.24 and −0.09 by distance.
+
+## What is not settled
+
+- **Umpires:** a batter who already knows an umpire calls that spot a strike may chase there regardless of this call. Statcast does not identify the umpire.
+- **Design history:** experiments 3–5 were designed after earlier results were seen. In experiment 4 the simulation check failed at first; a bias correction was added before any real result was seen, and it then passed narrowly.
+- **Reach:** only about 4% of the pitches after wrong strikes land within 3 inches of the call, so the change in a batter's overall chase rate is small.
+- **Not run:** balls wrongly called on pitches inside the zone.

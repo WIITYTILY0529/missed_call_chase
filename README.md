@@ -32,15 +32,15 @@ Scope: regular seasons 2015–2025, batters with at least 100 pitches in the sea
 
 ## Method
 
-The full method, fixed before looking at swings after wrong calls, is in [docs/PLAN.md](docs/PLAN.md), including its amendment.
+The method of each stage was fixed before its own results were seen and is in [docs/PLAN.md](docs/PLAN.md). All experiments are summarised in order in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
-1. **Exposed pitches:** out-of-zone pitches after a called strike more than 1 inch outside the zone, until that PA ends.
-2. **Main comparison:** the batter's own season average, corrected for count and for his own two-strike response, learned from pitches with no wrong call so far in the PA.
-3. **Bias correction:** wrong calls only follow taken pitches, so exposed PAs over-represent days when the batter swings less. Simulated PAs with no true effect measure this bias, and it is subtracted.
-4. **Uncertainty:** 1,000 bootstrap resamples of batters, plus the uncertainty of the correction.
-5. **Placebo:** the same comparison on pitches before the wrong call.
+1. **Events:** out-of-zone pitches missed by more than 1 inch that the batter took, called a strike (wrong) or a ball (correct).
+2. **Outcome:** whether he swings at each later out-of-zone pitch of the same PA, minus his expected swing probability at that count on a similar pitch.
+3. **Comparison:** wrong strikes against correct balls, within the same edge, distance outside and position along the edge, by distance between the two pitches.
+4. **Bias correction:** wrong calls only follow taken pitches, so exposed PAs over-represent days when the batter swings less. Simulated PAs with no true effect measure this bias, and it is subtracted. Results are given before and after.
+5. **Uncertainty:** 1,000 bootstrap resamples of batters.
 
-This design was chosen after the results of a first analysis were seen. That analysis is kept below.
+This design came after two earlier ones, whose results are kept below.
 
 ## Results
 
@@ -173,7 +173,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 ## Repository layout
 
-- `docs/`: [plan](docs/PLAN.md), [status](docs/STATUS.md) and [work log](docs/PROGRESS_LOG.md)
+- `docs/`: [experiment summary](docs/EXPERIMENTS.md), [plan](docs/PLAN.md), [status](docs/STATUS.md) and [work log](docs/PROGRESS_LOG.md)
 - `src/missed_call_chase/`: code shared by the scripts
 - `scripts/`: runnable steps
 - `tests/`: checks
@@ -211,7 +211,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 ## Limitations
 
-- About two thirds of the main result comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
+- About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - First analysis: the placebo gap means the wrong-call and correct-call groups differ in something the model does not hold equal. The size of any effect of the call itself is not identified.
 - The placebo is not a perfect zero test: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
