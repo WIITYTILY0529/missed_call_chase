@@ -169,6 +169,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\plot_distance.py
 .\.venv\Scripts\python.exe scripts\feature_evidence.py
 .\.venv\Scripts\python.exe scripts\plot_feature_evidence.py
+.\.venv\Scripts\python.exe scripts\season_check.py
+.\.venv\Scripts\python.exe scripts\plot_season_check.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -208,6 +210,8 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_distance.py` | Draws its figure |
 | `scripts/feature_evidence.py` | Evidence for each input of the expected-swing model |
 | `scripts/plot_feature_evidence.py` | Draws its figure |
+| `scripts/season_check.py` | Predicted against actual season chase rates |
+| `scripts/plot_season_check.py` | Draws its figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the correct group, count adjustment and batter bootstrap |
 | `scripts/check_method.py` | Calibration and simulation checks |
 | `scripts/run_test.py` | First analysis: wrong-call test, placebos and baseline regression |

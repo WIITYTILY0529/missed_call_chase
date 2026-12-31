@@ -32,7 +32,7 @@ Measured on 3,473,195 comparison pitches. "Accuracy lost" is the drop in R² on 
 | Batter (level and two-strike response) | 1.94 | middle 90% of batter-seasons: −8.9 to +10.2 points; next-season correlation 0.85 |
 | Pitch type | 0.61 | 20.8% four-seam to 36.7% splitter |
 | Batter's two-strike response alone | 0.31 | middle 90% of batters: −8.7 to +8.9 points |
-| Speed | 0.02 | +2.1 points from 85 to 95 mph |
+| Speed | 0.02 | +1.0 points from the 85.5 to the 94.5 mph bin; +4.0 from 76.5 to 82.5 (the fitted curve gives +2.1 from 85 to 95, so it does not follow speed exactly) |
 | Extra two-strike fouls | 0.01 | +1.5, +3.1 and +4.8 points for 1, 2 and 3 or more |
 | Same hand | 0.01 | +1.2 points |
 | Count × location correction (added in experiments 4 and 5) | 3.33 gained | raises R² to 24.3% |
@@ -40,6 +40,25 @@ Measured on 3,473,195 comparison pitches. "Accuracy lost" is the drop in R² on 
 - Speed, extra fouls and handedness are related to swinging but add almost nothing to accuracy.
 - These are associations, not causes. For example, batters who foul off many pitches may already be swinging more that day.
 - **Source:** `scripts/feature_evidence.py`, `feature_importance.csv`, `feature_effects.csv`, `feature_batters.csv`
+
+## Predicted against actual season chase rates
+
+![Predicted and actual season chase rates](../outputs/figures/season_check.png)
+
+Each batter's season rate is the average of the model's expected swings over the out-of-zone pitches he actually saw. The sample is 2,722 batter-seasons with at least 300 such pitches in that season and the one before. Pitches after a wrong call are left out.
+
+| Prediction | Correlation | Average miss, points | RMSE, points |
+| --- | --- | --- | --- |
+| Next season: trained on earlier seasons only | 0.836 | 2.72 | 3.43 |
+| Baseline: his actual rate in the season before | 0.826 | 2.86 | 3.59 |
+| Baseline: the same model with an average batter's level | −0.072 | 5.07 | 6.37 |
+| Same season: his other games that season are in the training data | 0.997 | 0.47 | 0.62 |
+
+- The same-season row is not a forecast. About 80% of his own season sets his level, so it shows that the model reproduces a batter's average, not that it can predict one.
+- Chance alone would give an RMSE of about 1.5 points, so most of the next-season miss is something the model does not know, such as a batter changing his approach.
+- Knowing the pitches he will see improves little on repeating his last rate.
+- The forecast uses the real pitches and counts of the target season, which would not be known in advance.
+- **Source:** `scripts/season_check.py`, `season_check.csv`, `season_check_summary.csv`
 
 ## 2. Wrong strikes against correct strikes
 

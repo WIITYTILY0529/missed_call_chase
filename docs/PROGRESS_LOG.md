@@ -2,6 +2,15 @@
 
 Newest first.
 
+## 2027-01-01: predicted against actual season chase rates
+
+- Requested by the user: compute real batters' season chase rates with the model and compare them with the actual ones.
+- Two versions: *same season* (other games of the season are in the training data, so it is partly told the answer) and *next season* (trained only on earlier seasons, using the batter's level from the season before).
+- Agent's expectation, written before running: correlation about 0.98 for same season and 0.85 for next season, with a typical next-season error of about 3 points, slightly better than repeating last season's rate.
+- The ten named batters and the 2024 season were chosen before running.
+- Result: correlation 0.997 for same season and 0.836 for next season, with an average next-season miss of 2.72 points against 2.86 for repeating last season's rate. Numbers are in [EXPERIMENTS.md](EXPERIMENTS.md).
+- The speed row in EXPERIMENTS.md now gives the binned values. The fitted curve overstated the change from 85 to 95 mph.
+
 ## 2027-01-01: evidence for the model's inputs
 
 - Requested by the user: evidence that each input of the expected-swing model is related to swinging, with a plot.

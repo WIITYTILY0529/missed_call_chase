@@ -1,6 +1,6 @@
 # Status
 
-Updated 2026-12-31. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method is in [PLAN.md](PLAN.md).
+Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method is in [PLAN.md](PLAN.md).
 
 | Step | State |
 | --- | --- |
@@ -10,6 +10,7 @@ Updated 2026-12-31. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Same-plate-appearance test (PLAN amendment 2) | Done, with a bias correction (amendment 3) |
 | Wrong strike against correct ball (amendment 4) | Done, with a bias correction |
 | By distance from the wrong call (amendment 5) | Done, with a bias correction |
+| Evidence for the model's inputs; predicted against actual season rates | Done |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
