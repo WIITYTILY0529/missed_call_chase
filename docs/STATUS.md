@@ -4,19 +4,18 @@ Updated 2026-12-31. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 | Step | State |
 | --- | --- |
-| Labelled pitch tables, 2015–2025 | Done |
-| Count check, pooled and by season | Done |
-| Batter check (added by the user) | Done |
-| Tests A and B, placebo, robustness | Not run; waiting for the user's OK |
+| Count check and batter check | Done |
+| Calibration and simulation checks | Passed |
+| Wrong-call test, placebos, baseline regression | Done |
+| Test B (wrong balls) | Out of scope |
+| Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
 ## What is known
 
-- Count changes chase rate, in every season, so the count control stays in Tests A and B.
-- The count effect does not come from which batters reach each count. Its size does differ between batters.
+- After a wrong strike, batters chase 1.07 points more (95% CI 0.78 to 1.35) with count, batter and pitch held equal.
+- The placebo failed: the gap before the call is +1.63 points (+1.11 beyond 3 inches). The extra chasing cannot be credited to the call.
 - Numbers and their source files are in the [README](../README.md#results).
 
-## Decisions for the user before Tests A and B
+## Decision for the user
 
-1. Use only plate appearances with exactly one close call? The balance table assumes yes.
-2. Add calls missed by more than 3 inches as a secondary check?
-3. What to do with "correct call" plate appearances that also had an earlier call missed by less than 1 inch or more than 3 inches? The current rule does not count those as close calls, so they stay in the comparison group. How many there are has not been counted.
+- Whether to test a design that also holds the game, and so the umpire, equal. It would be a new test, planned after seeing these results, and must be reported that way.

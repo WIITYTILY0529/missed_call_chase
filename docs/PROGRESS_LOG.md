@@ -2,6 +2,24 @@
 
 Newest first.
 
+## 2026-12-31: count-adjusted wrong-call test
+
+**Requested by the user:** how large the effect of a ball wrongly called a strike is on later chasing after neutralizing count, and with what statistical confidence.
+
+**Done**
+
+- Amended the plan before seeing any swing rate by group (commit `ef22c20`), then ran calibration and simulation (passed), then the test once.
+- Tests run on the hypothesis so far: 2 (count-adjusted estimate and baseline regression), Holm-corrected together.
+
+**Results:** see the [README](../README.md#results). The effect after the call is +1.07 points; the placebo before the call is +1.63 and +1.11. The agent expected +0.5 to +1.5 for the effect and near zero for the placebo; the placebo expectation was wrong.
+
+**Choices made by the agent**
+
+- Replaced "exactly one close call" with "exactly one so far", because the first rule used later pitches.
+- Dropped pitches after an earlier called strike missed by over 3 inches, as recommended in the plan.
+- Added the placebo beyond 3 inches, before any result was seen.
+- Calibration passed narrowly: 0.94 points at 0-2 against a limit of 1.
+
 ## 2026-12-31: count check and batter check
 
 **Requested by the user:** status and log files, the first check only, results by season, results as an image, and a check of whether the count effect comes from the batters.
