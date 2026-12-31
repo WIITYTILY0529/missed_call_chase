@@ -52,24 +52,31 @@ def add_swing(d):
 
 
 def add_prior_call(d):
-    """Add `prior_strike` and `prior_ball`: "wrong", "correct" or missing for each pitch.
+    """Label pitches by the first close call in the plate appearance. Needs `margin`.
 
-    Set only on pitches after the close call, in plate appearances with exactly one
-    close call of that type. Needs `margin`.
+    `prior_strike`, `prior_ball`: "wrong" or "correct" on pitches after the first close call of
+    that type, up to and including the second. Later calls never change an earlier label.
+    `later_strike`: type of the first close called strike, on the pitches before it (placebo).
+    `far_strike_before`: an earlier called strike missed by more than CLOSE_MAX_IN.
     """
     d = d.sort_values([*PA, "pitch_number"], ignore_index=True)
+    strike, ball = d["description"].eq("called_strike"), d["description"].isin(["ball", "blocked_ball"])
     outside = d["margin"].between(CLOSE_MIN_IN, CLOSE_MAX_IN)
     inside = d["margin"].between(-CLOSE_MAX_IN, -CLOSE_MIN_IN)
-    calls = {
-        "prior_strike": (d["description"].eq("called_strike"), outside, inside),
-        "prior_ball": (d["description"].isin(["ball", "blocked_ball"]), inside, outside),
-    }
     keys = [d[k] for k in PA]
-    for name, (called, wrong_loc, correct_loc) in calls.items():
-        wrong, close = (called & wrong_loc).astype(int), (called & (wrong_loc | correct_loc)).astype(int)
-        before = close.groupby(keys).cumsum() - close
-        single = close.groupby(keys).transform("sum").eq(1) & before.eq(1)
-        had_wrong = wrong.groupby(keys).transform("sum").eq(1)
-        d[name] = np.select([single & had_wrong, single], ["wrong", "correct"], default="")
-        d[name] = d[name].replace("", None)
+
+    def before(flag):
+        flag = flag.astype(int)
+        return flag.groupby(keys).cumsum() - flag
+
+    def label(wrong, close):
+        n = before(close)
+        first_wrong = (wrong & n.eq(0)).groupby(keys).transform("any")
+        kind = pd.Series(np.where(first_wrong, "wrong", "correct"), d.index, dtype=object)
+        has_call = close.groupby(keys).transform("any")
+        return kind.where(n.eq(1)), kind.where(n.eq(0) & ~close & has_call)
+
+    d["prior_strike"], d["later_strike"] = label(strike & outside, strike & (outside | inside))
+    d["prior_ball"], _ = label(ball & inside, ball & (outside | inside))
+    d["far_strike_before"] = before(strike & d["margin"].gt(CLOSE_MAX_IN)).gt(0)
     return d

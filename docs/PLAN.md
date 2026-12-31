@@ -47,3 +47,35 @@ Written on 2026-12-31, before any swing outcome was looked at. "Agent" is Claude
 
 - Whether to limit Tests A and B to PAs with exactly one close call. The agent recommends it because it keeps the groups clean, but it drops some PAs.
 - Whether to add calls missed by more than 3 inches as a separate secondary check.
+
+# Amendment: count-adjusted test (2026-12-31)
+
+Written after the count check and before any swing rate was split by incorrect and correct calls. The original plan above is unchanged.
+
+**The user's hypothesis:** when the umpire wrongly calls a ball a strike, the batter tries to cover a wider zone and so swings at more balls. The question is how large that effect is after neutralizing count, and with what statistical confidence.
+
+## Changes to the original plan
+
+- **Test B (wrong balls) is out of scope**, because the hypothesis is about balls called strikes.
+- **"Exactly one close call" now means exactly one so far.** The original rule dropped a plate appearance if a second close called strike came later. That uses the future: taken pitches just outside are more likely to be called strikes by an umpire with a wide zone, so more takes would be dropped after wrong calls, which could create a false positive effect. A pitch now counts from after the first close called strike up to and including the second.
+- **Pitches after an earlier called strike missed by over 3 inches are dropped** in both groups.
+- **Pitch number** enters as extra two-strike fouls (0, 1, 2, 3+), because balls plus strikes already fix the rest of it.
+
+## Count-adjusted estimate
+
+1. Fit swing (1/0) on correct-strike pitches only, by least squares: count, pitch location cells, pitch type, speed, platoon side, extra fouls and batter-season. Each batter also has his own two-strike effect. Batter-season levels and batter two-strike effects are shrunk with normal (empirical Bayes) distributions.
+2. Predict every pitch in both groups with a model that did not see its game (5 folds by game, seed 20261231).
+3. Count-adjusted swing = observed swing − expected effect of its count + average count effect over both groups. Report group averages only.
+4. **Effect** = mean(observed − expected) after wrong strikes − the same after correct strikes.
+5. Uncertainty: 1,000 bootstrap resamples of batters, refitting everything. 95% CI from percentiles; two-sided p-value from the estimate divided by its bootstrap standard error.
+
+The original Test A regression runs on the same pitches as the baseline. The two p-values are Holm-corrected together.
+
+## Checks that must pass before the test is run
+
+- **Calibration:** in held-out correct-strike games, actual and expected swing rates differ by less than 1 percentage point at every count.
+- **Simulation:** with simulated swings on the real pitches and a true effect of 0 or +1 point, the average estimate over 100 simulations is within 0.1 point of the truth.
+
+## Placebo
+
+The same method on out-of-zone pitches before the first close called strike, grouped by whether that later call was wrong or correct. A pitch 1–3 inches outside that was taken and called a strike would itself be the call, so it cannot appear before it. That may distort the placebo near the zone, so it is also reported for pitches more than 3 inches outside only.

@@ -44,10 +44,18 @@ def test_prior_call_marks_only_later_pitches():
     assert add_prior_call(d)["prior_ball"].fillna("").tolist() == ["", "wrong"]
 
 
-def test_prior_call_needs_exactly_one_close_call_in_the_same_pa():
-    d = pa(("called_strike", 2), ("ball", 5), ("called_strike", -2), ("foul", 5))
-    assert add_prior_call(d)["prior_strike"].isna().all()
+def test_labels_never_depend_on_later_pitches():
+    d = pa(("ball", 5), ("called_strike", 2), ("foul", 5), ("called_strike", 1.5), ("foul", 5))
+    r = add_prior_call(d)
+    assert r["prior_strike"].fillna("").tolist() == ["", "", "wrong", "wrong", ""]
+    assert r["later_strike"].fillna("").tolist() == ["wrong", "", "", "", ""]
+    for n in range(1, 6):
+        assert add_prior_call(d.head(n))["prior_strike"].fillna("").tolist() == r["prior_strike"].fillna("").tolist()[:n]
+
+
+def test_far_miss_and_plate_appearance_boundary():
     d = pa(("called_strike", 0.5), ("called_strike", 4), ("foul", 5))
-    assert add_prior_call(d)["prior_strike"].isna().all()
+    r = add_prior_call(d)
+    assert r["prior_strike"].isna().all() and r["far_strike_before"].tolist() == [False, False, True]
     d = pd.concat([pa(("called_strike", 2)), pa(("foul", 5), at_bat=2)])
     assert add_prior_call(d)["prior_strike"].isna().all()
