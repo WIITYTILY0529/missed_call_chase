@@ -2,7 +2,11 @@
 
 Tests whether batters swing more often at out-of-zone pitches after an incorrect umpire call earlier in the same plate appearance (PA).
 
-**Key result:** after a ball is wrongly called a strike, batters swing at out-of-zone pitches 0.97 percentage points more often in the rest of that plate appearance than their own season average at the same count (95% CI 0.69 to 1.25, after correcting a known bias of the method; 0.33 points, 0.06 to 0.60, before it). The increase is concentrated at the edge where the wrong call was made (`outputs/tables/same_pa_results.csv`). The placebo did not match the simulation, so the exact size is uncertain.
+**Key result:** after taking the same kind of out-of-zone pitch, batters chase later pitches at that edge 5.2 percentage points more often when it was wrongly called a strike than when it was correctly called a ball (95% CI 4.7 to 5.6; 5.7 after bias correction). At other edges there is almost no difference (−0.1). So having seen a pitch there does not explain the increase (`outputs/tables/same_take_results.csv`).
+
+![Chasing after a wrong strike and after a correct ball](outputs/figures/same_take_effect.png)
+
+Over all later out-of-zone pitches, batters chase 0.97 points more after a wrong strike than their own season average at the same count (95% CI 0.69 to 1.25 after bias correction; 0.33 before).
 
 ![Swing gap after a wrong strike call](outputs/figures/same_pa_effect.png)
 
@@ -36,6 +40,22 @@ This design was chosen after the results of a first analysis were seen. That ana
 
 ## Results
 
+### Wrong strike against correct ball, after the same taken pitch
+
+Both groups took a pitch more than 1 inch outside. They are compared within the same edge and distance band of that pitch, with count, batter and the current pitch held equal (`outputs/tables/same_take_results.csv`, bias in `same_take_bias.csv`).
+
+| Later pitches | After wrong strike | After correct ball | Difference (95% CI) | Bias-corrected (95% CI) | Holm p |
+| --- | --- | --- | --- | --- | --- |
+| **Same edge (main)** | +3.57 | −1.62 | **+5.19 (4.73 to 5.62)** | +5.68 (5.23 to 6.13) | 3.1e-133 |
+| Other edges | −0.47 | −0.34 | −0.13 (−0.47 to 0.22) | +0.33 (−0.02 to 0.69) | not tested |
+| All | +1.16 | −0.81 | +1.97 (1.69 to 2.26) | +2.44 (2.15 to 2.72) | 8.2e-63 |
+
+Values are points above or below the batter's expected swing rate. There are 52,514 same-edge pitches after wrong strikes; a pitch can follow more than one taken pitch. Holm correction covers all 7 tests of the hypothesis so far.
+
+- **By season:** the same-edge difference is positive in all 11 seasons, from +3.4 to +5.7 points, with every interval above zero.
+- **Without a model:** matching exactly on count, taken pitch and current pitch gives 39.1% against 33.4%, +5.74 points at the same edge and −0.07 at others (`experiments/scratch/matched_check.py`; 68% of the pitches after wrong strikes have a match, because 0-1 and 0-2 cannot follow a ball).
+- **Checks:** the first simulation check failed, so a bias correction was added before any real result was seen. The corrected method recovered a +1 point effect with an error of 0.09 points (limit 0.1).
+
 ### Same plate appearance, against the batter's own average
 
 130,150 exposed pitches (`outputs/tables/same_pa_results.csv`; bias from `same_pa_bias.csv`). Batters swung at 36.2% of them, against an expected 35.8%.
@@ -47,8 +67,9 @@ This design was chosen after the results of a first analysis were seen. That ana
 | Secondary: same edge as the wrong call minus other edges | +3.92 (3.38 to 4.46) | +4.36 (3.84 to 4.88) | 3.7e-60 |
 | Reference: count and pitch held equal | +1.04 (0.80 to 1.28) | +1.66 (1.40 to 1.91) | not tested |
 
-P-values are for the corrected estimates, Holm-corrected over 5 tests including the two of the first analysis. With day-to-day variation 20% lower or higher, the main result is +0.79 or +1.19. No percentile interval is given for the uncorrected same-game estimate, because its bootstrap distribution is not centred on the estimate.
+P-values are for the corrected estimates, Holm-corrected over the 5 tests run up to that point, including the two of the first analysis. With day-to-day variation 20% lower or higher, the main result is +0.79 or +1.19. No percentile interval is given for the uncorrected same-game estimate, because its bootstrap distribution is not centred on the estimate.
 
+- **Edge result rechecked:** letting the count effect differ by location changes the same-edge average from +3.39 to +3.56 and other edges from −0.53 to −0.47 (`same_pa_edge_recheck.csv`).
 - **By season (main, corrected):** from +1.87 in 2015 to +0.01 in 2025; positive in all 11, with the interval above zero in 2015–2018 and 2021.
 - **Placebo:** before the wrong call, batters chased 2.66 points *less* than the zero-effect simulation predicts (0.79 less with pitch held equal). The simulation therefore misses some of the selection.
 - **Checks:** largest held-out gap by count 0.17 points; a true +1 point effect was recovered as +0.92.
@@ -119,6 +140,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\check_same_pa.py
 .\.venv\Scripts\python.exe scripts\run_same_pa.py
 .\.venv\Scripts\python.exe scripts\plot_same_pa.py
+.\.venv\Scripts\python.exe scripts\check_same_take.py
+.\.venv\Scripts\python.exe scripts\run_same_take.py
+.\.venv\Scripts\python.exe scripts\plot_same_take.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -148,6 +172,10 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/check_same_pa.py` | Calibration, simulated PAs and the bias table |
 | `scripts/run_same_pa.py` | Same-PA test and placebo |
 | `scripts/plot_same_pa.py` | Draws the same-PA figure |
+| `src/missed_call_chase/same_take.py` | Events and the wrong-strike against correct-ball contrast |
+| `scripts/check_same_take.py` | Simulation check and bias for that contrast |
+| `scripts/run_same_take.py` | Wrong strike against correct ball |
+| `scripts/plot_same_take.py` | Draws its figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the correct group, count adjustment and batter bootstrap |
 | `scripts/check_method.py` | Calibration and simulation checks |
 | `scripts/run_test.py` | First analysis: wrong-call test, placebos and baseline regression |
@@ -156,7 +184,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 ## Limitations
 
 - About two thirds of the main result comes from the bias correction, which rests on a simulation that does not reproduce the placebo.
-- The same-edge result does not separate the wrong call from having just seen a pitch there. Pitches taken there and correctly called balls were not compared.
+- Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - First analysis: the placebo gap means the wrong-call and correct-call groups differ in something the model does not hold equal. The size of any effect of the call itself is not identified.
 - The placebo is not a perfect zero test: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.

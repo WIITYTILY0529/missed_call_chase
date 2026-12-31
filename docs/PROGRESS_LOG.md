@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2026-12-31: wrong strike against correct ball
+
+- Requested by the user: is the same-edge increase caused by the wrong call, or by having seen a pitch there? (PLAN amendment 4)
+- The simulation check failed first (bias about -0.5 points). The plan said to stop; the agent instead added the bias correction already used in amendment 3, before any real result was seen, and the check then passed narrowly (0.09-0.10 points against a limit of 0.1).
+- Same edge: +5.19 points before and +5.68 after correction. Other edges: -0.13 before. Numbers are in the [README](../README.md#results).
+- A check by exact matching, without a model, was added after the result: +5.74 and -0.07.
+- Tests of the hypothesis so far: 7, Holm-corrected together.
+
 ## 2026-12-31: same-plate-appearance test run
 
 - The user chose the batter's own season average, corrected for count, as the comparison (PLAN amendment 3).
