@@ -52,8 +52,8 @@ As in the next section, but split by the distance at the plate between the taken
 | --- | --- | --- | --- | --- | --- | --- |
 | **0–3 in (main)** | 5,389 | +6.95 | −3.26 | **+10.21 (8.65 to 11.59)** | +10.64 (9.15 to 12.13) | +10.11 |
 | 3–6 in | 10,296 | +5.00 | −2.28 | +7.28 (6.15 to 8.29) | +7.78 (6.71 to 8.85) | +7.56 |
-| 6–12 in | 24,744 | +3.51 | −2.45 | +5.96 (5.29 to 6.67) | +6.45 (5.75 to 7.14) | +5.94 |
-| Over 12 in | 89,721 | −0.38 | −0.36 | −0.01 (−0.35 to 0.32) | +0.48 (0.14 to 0.81) | +2.96 |
+| 6–12 in | 24,741 | +3.51 | −2.45 | +5.96 (5.29 to 6.67) | +6.45 (5.75 to 7.14) | +5.94 |
+| Over 12 in | 89,724 | −0.38 | −0.36 | −0.01 (−0.35 to 0.32) | +0.48 (0.14 to 0.81) | +2.96 |
 
 Two tests, Holm-corrected over all 9 so far: within 3 inches, p = 9.2e-44; within 3 minus beyond 12 inches, +10.22 points (8.63 to 11.62), p = 7.6e-38. The other rows are not tested.
 
