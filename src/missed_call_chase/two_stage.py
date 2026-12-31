@@ -17,10 +17,11 @@ def shrink_variance(q, info, w, sigma2):
 
 
 class TwoStage:
-    def __init__(self, d, X, wrong):
+    def __init__(self, d, X, wrong, names=None):
+        """X is a DataFrame, or a sparse matrix with column `names`. `wrong` marks the group to test."""
         self.wrong = np.asarray(wrong, bool)
-        self.names = list(X.columns)
-        self.X = X.to_numpy(float)
+        self.names = list(X.columns if names is None else names)
+        self.X = sparse.csr_matrix(X if names is not None else X.to_numpy(float))
         p = self.X.shape[1]
         self.is_count = np.array(["-" in n and n[0].isdigit() for n in self.names])
         self.two = np.array([c and n.endswith("-2") for n, c in zip(self.names, self.is_count)], float)
@@ -38,7 +39,7 @@ class TwoStage:
         self.cells = sparse.csr_matrix((np.ones(len(d)), (cell, np.arange(len(d)))), (self.nu * FOLDS * 2, len(d)))
         shape = (self.nu, FOLDS, 2)
         self.n = np.asarray(self.cells.sum(axis=1)).reshape(shape)
-        self.sx = (self.cells @ self.X).reshape(*shape, p)
+        self.sx = (self.cells @ self.X).toarray().reshape(*shape, p)
 
         # Within-unit X'X per batter for each training set (correct pitches outside the fold)
         raw = np.zeros((self.nb, FOLDS, p, p))
@@ -46,8 +47,10 @@ class TwoStage:
         rows = np.flatnonzero(~self.wrong)
         rows = rows[np.argsort(key[rows], kind="stable")]
         ks, starts = np.unique(key[rows], return_index=True)
-        for k, idx in zip(ks, np.split(rows, starts[1:])):
-            raw[k // FOLDS, k % FOLDS] = self.X[idx].T @ self.X[idx]
+        ordered = self.X[rows]
+        for k, i, j in zip(ks, starts, np.r_[starts[1:], len(rows)]):
+            part = ordered[i:j]
+            raw[k // FOLDS, k % FOLDS] = (part.T @ part).toarray()
         self.tn = self.n[:, :, 0].sum(1)[:, None] - self.n[:, :, 0]
         self.tx = self.sx[:, :, 0].sum(1)[:, None] - self.sx[:, :, 0]
         self.xtx = raw.sum(1)[:, None] - raw
@@ -61,7 +64,7 @@ class TwoStage:
         y = np.asarray(y, float)
         shape = (self.nu, FOLDS, 2)
         self.sy = (self.cells @ y).reshape(shape)
-        xy = (self.cells @ (self.X * y[:, None])).reshape(*shape, -1)[:, :, 0]
+        xy = (self.cells @ (sparse.diags(y) @ self.X)).toarray().reshape(*shape, -1)[:, :, 0]
         txy, self.ty = xy.sum(1)[:, None] - xy, self.sy[:, :, 0].sum(1)[:, None] - self.sy[:, :, 0]
         n = np.maximum(self.tn, 1)
         to_batter = sparse.csr_matrix((np.ones(self.nu), (self.unit_batter, np.arange(self.nu))), (self.nb, self.nu))
@@ -122,7 +125,7 @@ class TwoStage:
 
     def expected(self):
         """Held-out expected swing probability for every pitch."""
-        e = np.empty(len(self.X))
+        e = np.empty(self.X.shape[0])
         for f in range(FOLDS):
             beta, a, u = self.fit_fold(f, np.ones(self.nb))
             m = self.fold == f

@@ -2,6 +2,16 @@
 
 Newest first.
 
+## 2026-12-31: same-plate-appearance test stopped at its simulation check
+
+The user redefined the groups (PLAN amendment 2). The test was **not run**; swings after wrong calls were hidden in every check.
+
+- **Calibration passed:** largest held-out gap 0.17 points, at 3-1 (`same_pa_calibration.csv`).
+- **Simulation failed:** with a true effect of 0 the method returned -0.56 points, and with +1 it returned +0.40. The limit was an error of 0.1 (`same_pa_simulation.csv`).
+- **Cause:** a wrong call needs a taken pitch, so exposed plate appearances over-represent days when the batter was swinging less. Without day-to-day variation in the simulation the error falls to -0.10 (`experiments/scratch/diagnose.py`, 3 simulations per case).
+- **Other comparison groups do not fix it:** pitches after a taken pitch over 1 inch outside that was called a ball give -0.52, and the same game gives -0.53.
+- The simulation has 113,000 exposed pitches on average against 130,150 in the real data, so it is close but not exact.
+
 ## 2026-12-31: count-adjusted wrong-call test
 
 **Requested by the user:** how large the effect of a ball wrongly called a strike is on later chasing after neutralizing count, and with what statistical confidence.

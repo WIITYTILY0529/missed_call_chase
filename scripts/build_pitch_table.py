@@ -5,6 +5,7 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import partial
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from missed_call_chase.labels import MIN_BATTER_PITCHES, PA, add_prior_call, add_swing, add_zone_margin
@@ -15,7 +16,7 @@ FLOATS = ["plate_x", "plate_z", "sz_top", "sz_bot", "release_speed"]
 COLUMNS = [*PA, "pitch_number", "batter", "game_type", "stand", "p_throws", "balls", "strikes",
            "pitch_type", "description", "des", *FLOATS]
 KEEP = [*PA, "pitch_number", "batter", "stand", "p_throws", "balls", "strikes", "pitch_type",
-        "release_speed", "margin", "side", "swing", "eligible", "prior_strike", "prior_ball",
+        "release_speed", "margin", "side", "called_strike", "swing", "eligible", "prior_strike", "prior_ball",
         "later_strike", "far_strike_before"]
 
 
@@ -31,6 +32,13 @@ def build(season, pitches):
         raise ValueError(f"duplicate pitches in {season}")
     d = d[d.groupby("batter")["batter"].transform("size") >= MIN_BATTER_PITCHES]
     d = add_prior_call(add_swing(add_zone_margin(d)))
+    d["called_strike"] = d["description"].eq("called_strike")
+    swings = d[d["swing"].eq(1) & d["eligible"] & d["margin"].notna()]
+    result = np.where(swings["description"].eq("foul"), "foul",
+                      np.where(swings["description"].str.startswith("hit_into_play"), "in_play", "whiff"))
+    swings.groupby([swings["margin"].gt(0).rename("out"), (swings["balls"] * 3 + swings["strikes"]).rename("count"),
+                    pd.Series(result, swings.index, name="result")]).size().rename("n").reset_index().to_parquet(
+        ROOT / f"data/interim/swing_results_{season}.parquet", index=False)
     d[KEEP].to_parquet(ROOT / f"data/interim/pitches_{season}.parquet", index=False)
     out = d["margin"].gt(0)
     return {
