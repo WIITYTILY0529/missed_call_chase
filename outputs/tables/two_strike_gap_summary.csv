@@ -1,0 +1,12 @@
+measure,value
+batters,907.0
+mean_gap,0.2771459385571791
+share_above_zero,1.0
+share_ci_above_zero,1.0
+p5,0.15515997488233535
+p95,0.40366224050581967
+observed_sd,0.0726902792548985
+sd_without_sampling_noise,0.0695042006769358
+season_pairs,3241.0
+next_season_r_gap,0.6836134851905632
+next_season_r_overall_chase,0.830605659549193
