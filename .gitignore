@@ -1,0 +1,31 @@
+# Virtual environments
+.venv/
+venv/
+
+# Raw Statcast pitches live in 07_Datasets; never copy them here
+data/statcast/
+*.parquet
+
+# Python bytecode and tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# IDE, temporary, and OS files
+.vscode/
+.idea/
+*.tmp
+*.log
+Thumbs.db
+Desktop.ini
+
+# Local agent settings
+.claude/settings.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
