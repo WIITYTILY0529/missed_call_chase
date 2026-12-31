@@ -81,8 +81,8 @@ def prepare():
             "game_sd": game_var**0.5, "game_var_se": game_var_se, "edge_sd": edge_var**0.5}, cal
 
 
-def simulate(args):
-    """Play every plate appearance once and return the estimates."""
+def play(args):
+    """Play every plate appearance once and return every simulated pitch."""
     number, effect, scale = args
     s, rng = SETUP, np.random.default_rng([SEED, number, int(effect * 1000), int(scale * 100)])
     pool, pas = s["pool"], s["pas"]
@@ -130,7 +130,13 @@ def simulate(args):
         d[c] = pas[c].to_numpy()[d["row"]]
     for c in ("margin", "side_code", "type_code", "release_speed"):
         d[c] = pool[c].to_numpy()[d["k"]]
-    d = expose(d)
+    return expose(d)
+
+
+def simulate(args):
+    """Play every plate appearance once and return the estimates."""
+    number, effect, scale = args
+    d = play(args)
     d = d[d["margin"].gt(0)].reset_index(drop=True)
     results = []
     for sample, label in (("after_call", "status"), ("placebo_before_call", "before_wrong")):

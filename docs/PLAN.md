@@ -124,3 +124,16 @@ Written after the simulation check of amendment 2 failed and before any swing ra
 - Uncorrected and corrected results are both reported. Holm correction covers the corrected main and secondary tests and the two earlier tests (5 in total). Seasons use the overall bias.
 - **Placebo:** as in amendment 2, compared with the zero-effect simulations.
 - **Bias source by comparison, fixed before the test:** the main and same-edge estimates use the bias measured with true swing probabilities, which has the same expected value and less noise. The same-game estimate uses the bias measured with simulated swings: the wrongly called pitch is never a swing and sits in its own game's comparison average, which true probabilities miss.
+
+# Amendment 4: wrong strike against correct ball after the same taken pitch (2026-12-31)
+
+Requested by the user after the same-plate-appearance results. Question: is the extra chasing at the same edge caused by the wrong call, or by having just seen a pitch there?
+
+- **Events:** every pitch more than 1 inch outside that the batter took, with no earlier wrong call in the plate appearance. It was called a strike (wrong) or a ball (correct).
+- **Outcome:** observed − expected swing on every later out-of-zone pitch of the plate appearance. A pitch can follow several events. Groups are set by the event's call only: later calls do not move or drop a pitch, so the ball group can contain a later wrong call, which makes the estimate slightly too small.
+- **Expected swing:** the reference model (count, pitch and batter), plus the mean held-out residual of comparison pitches in the same count × edge × distance cell. The model adds count and location effects, but two-strike swings may rise more near the zone; this removes that error.
+- **Comparison:** wrong minus correct within the same edge and distance band of the taken pitch (1–1.5, 1.5–2, 2–2.5, 2.5–3, 3–4, 4–6, 6+ inches), weighted by the pitches after wrong calls.
+- **Test 1 (main):** later pitches at the same edge as the event. **Test 2:** all later pitches. Other edges are reported without a test.
+- 95% CI and p from 1,000 bootstrap resamples of batters with expected swings held fixed. Holm correction over all 7 tests so far.
+- **Check:** six simulations with no effect and six with +1 point; the average error of both tests, measured with true probabilities, must be below 0.1 point. No bias correction is applied. If it fails, stop.
+- The earlier same-edge and other-edge averages are recomputed with the added cell correction, as a check on that result.
