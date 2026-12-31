@@ -48,9 +48,9 @@ def main():
     t["exposed"] = [point.loc[k, "exposed"] for k in zip(t["sample"], t["model"], t["season"])]
 
     bias = pd.read_csv(ROOT / "outputs/tables/same_pa_bias.csv")
-    # Real swings are compared with simulated swings for the placebo, whose grouping depends on them
-    basis = {"after_call": "probabilities", "placebo_before_call": "swings"}
-    bias = bias[bias["basis"].eq(bias["sample"].map(basis))].drop(columns=["basis", "bias_at_scale_1"])
+    # Simulated swings where the comparison average depends on them, true probabilities elsewhere (PLAN)
+    swings = bias["sample"].eq("placebo_before_call") | bias["measure"].eq("same_game_diff")
+    bias = bias[bias["basis"].eq(np.where(swings, "swings", "probabilities"))].drop(columns=["basis", "bias_at_scale_1"])
     t = t.merge(bias, on=["sample", "model", "measure"], how="left")
     t["corrected"] = t["estimate"] - t["bias"]
     t["corrected_se"] = np.hypot(t["se"], t["bias_se"])

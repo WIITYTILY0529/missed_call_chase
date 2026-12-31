@@ -123,3 +123,4 @@ Written after the simulation check of amendment 2 failed and before any swing ra
 - **Check:** in six simulations with a true effect of +1 point, the corrected main estimate must be within 0.1 point of the truth on average. If not, stop.
 - Uncorrected and corrected results are both reported. Holm correction covers the corrected main and secondary tests and the two earlier tests (5 in total). Seasons use the overall bias.
 - **Placebo:** as in amendment 2, compared with the zero-effect simulations.
+- **Bias source by comparison, fixed before the test:** the main and same-edge estimates use the bias measured with true swing probabilities, which has the same expected value and less noise. The same-game estimate uses the bias measured with simulated swings: the wrongly called pitch is never a swing and sits in its own game's comparison average, which true probabilities miss.

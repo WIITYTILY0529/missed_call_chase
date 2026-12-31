@@ -14,7 +14,7 @@ from missed_call_chase.two_stage import FOLDS, SEED
 
 SIMULATIONS, EFFECT = 6, 0.01
 VARIANCE_SCALES = (0.64, 1.0, 1.44)  # of the first estimate of day-to-day variance
-MODELS = {"count": False, "count_and_pitch": True}
+MODELS = {"count_and_pitch": True, "count": False}  # the pitch model also measures day-to-day variance
 UMPIRE_SD = 0.3  # game-to-game spread of the umpire's called-strike log-odds outside the zone
 MAX_PITCHES = 20
 CALL_BINS = [-np.inf, -3, -2, -1, 0, 0.5, 1, 1.5, 2, 3, 4, 6, np.inf]
@@ -65,7 +65,9 @@ def prepare():
     takes = c[c["swing"].eq(0)]
     c["call"] = c["call_cell"].map(takes.groupby("call_cell")["called_strike"].mean()).fillna(0)
     c["key"] = ((c["season"] - 2015) * 4 + c["stand"] * 2 + c["throws"]) * 12 + c["balls"] * 3 + c["strikes"]
-    pool = c.sort_values("key", ignore_index=True)
+    pool = c.sort_values("key", ignore_index=True)[
+        ["key", "base", "margin", "call", "side_code", "type_code", "release_speed"]]
+    pool = pool.astype({"key": "int16", "side_code": "int8", "type_code": "int8"})
     # What a swing turns into: whiff, foul or in play, by zone and count (from the raw labels)
     raw = pd.concat([pd.read_parquet(ROOT / f"data/interim/swing_results_{s}.parquet") for s in SEASONS])
     result = raw.groupby(["out", "count", "result"])["n"].sum().unstack(fill_value=0)
@@ -148,18 +150,21 @@ def simulate(args):
     return results
 
 
-def start_worker(setup):
+def start_worker(path):
     global SETUP
-    SETUP = setup
+    SETUP = pd.read_pickle(path)
 
 
 def main():
     setup, cal = prepare()
+    path = ROOT / "data/interim/simulation_setup.pkl"
+    pd.to_pickle(setup, path)
+    setup = {k: setup[k] for k in ("game_sd", "game_var_se", "edge_sd")}  # free the pitch pool
     cal.to_csv(ROOT / "outputs/tables/same_pa_calibration.csv")
     print(cal.round(4)); print("CALIBRATION", "PASS" if cal["gap"].abs().max() < 0.01 else "FAIL")
     print("batter-game sd", round(setup["game_sd"], 4), "batter-edge sd", round(setup["edge_sd"], 4), flush=True)
     jobs = [(i, 0.0, v) for v in VARIANCE_SCALES for i in range(SIMULATIONS)] + [(i, EFFECT, 1.0) for i in range(SIMULATIONS)]
-    with ProcessPoolExecutor(4, initializer=start_worker, initargs=(setup,)) as workers:
+    with ProcessPoolExecutor(3, initializer=start_worker, initargs=(path,)) as workers:
         s = pd.DataFrame([r for rows in workers.map(simulate, jobs) for r in rows])
     s.to_csv(ROOT / "outputs/tables/same_pa_simulation.csv", index=False)
 

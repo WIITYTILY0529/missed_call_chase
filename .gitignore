@@ -5,6 +5,7 @@ venv/
 # Raw Statcast pitches live in 07_Datasets; never copy them here
 data/statcast/
 *.parquet
+*.pkl
 
 # Python bytecode and tool caches
 __pycache__/
