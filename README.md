@@ -236,8 +236,20 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 ## References
 
-TBD
+Data
+
+- MLB Advanced Media, Baseball Savant. [Statcast Search CSV Documentation](https://baseballsavant.mlb.com/csv-docs). Definitions of `sz_top`, `sz_bot`, `plate_x`, `plate_z` and `description`.
+
+Methods
+
+- Efron, B., and Morris, C. (1975). Data Analysis Using Stein's Estimator and Its Generalizations. *Journal of the American Statistical Association*, 70(350), 311–319. The idea of pulling a batter's estimate towards the average when he has little data, shown on batting averages.
+- Cameron, A. C., Gelbach, J. B., and Miller, D. L. (2008). [Bootstrap-Based Improvements for Inference with Clustered Errors](https://doi.org/10.1162/rest.90.3.414). *Review of Economics and Statistics*, 90(3), 414–427. Background for resampling whole batters; this project uses a simpler version than the ones they recommend for few clusters.
+- Holm, S. (1979). A Simple Sequentially Rejective Multiple Test Procedure. *Scandinavian Journal of Statistics*, 6(2), 65–70. The multiple-testing correction.
+
+Related work
+
+- Yee, R., and Deshpande, S. K. (2023). [Evaluating plate discipline in Major League Baseball with Bayesian Additive Regression Trees](https://arxiv.org/abs/2305.05752). arXiv:2305.05752. Models batters' swing decisions by pitch and count, but not their reaction to earlier calls.
 
 ## License
 
-TBD
+The code in this repository is released under the [MIT License](LICENSE). Statcast data remains subject to the terms of its original source.
