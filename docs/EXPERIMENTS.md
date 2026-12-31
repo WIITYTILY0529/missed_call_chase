@@ -60,12 +60,7 @@ Each batter's season rate is the average of the model's expected swings over the
 - The forecast uses the real pitches and counts of the target season, which would not be known in advance.
 - **Source:** `scripts/season_check.py`, `season_check.csv`, `season_check_summary.csv`
 
-## 2. Wrong strikes against correct strikes
-
-- **Comparison:** after a called strike 1–3 inches outside, against after one 1–3 inches inside.
-- **Result:** +1.07 points (95% CI 0.78 to 1.35). The placebo failed: pitches *before* the call showed +1.63 points, so the groups already differed.
-- **Consequence:** the user redefined the groups. Earlier results are kept.
-- **Source:** `wrong_call_results.csv`
+Experiment 2 (wrong against correct strikes) was removed at the user's request. Its result is in the [log](PROGRESS_LOG.md), and its two tests still count in the Holm correction.
 
 ## 3. Against the batter's own average
 

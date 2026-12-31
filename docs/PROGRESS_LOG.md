@@ -2,6 +2,14 @@
 
 Newest first.
 
+## 2027-01-01: experiment 2 removed
+
+- Removed at the user's request: `check_method.py`, `run_test.py`, `plot_wrong_call.py`, their three tables and one figure, and the two functions in `design.py` only they used. All remain in Git history up to commit `8128a3e`.
+- What it was: later out-of-zone pitches after a called strike 1-3 inches outside (101,398) against after one 1-3 inches inside (371,260).
+- What it found: +1.07 points (95% CI 0.78 to 1.35, p = 4.4e-13) with count, batter and pitch held equal; +0.93 (0.64 to 1.23, p = 7.0e-10) in the baseline regression.
+- Why it could not answer the question: its placebo failed. Before the call the difference was already +1.63 (1.33 to 1.91), and +1.11 (0.84 to 1.39) on pitches more than 3 inches outside.
+- Its two tests still count in the Holm correction, now read from `data/reference/removed_tests.csv`. `PLAN.md` is unchanged.
+
 ## 2027-01-01: where batter data enters the model
 
 - Traced in the code at the user's request and added to the README with the season comparison: the batter's level, his two-strike response, his zone edges and his batting side.
@@ -65,7 +73,7 @@ The user redefined the groups (PLAN amendment 2). The test was **not run**; swin
 - Amended the plan before seeing any swing rate by group (commit `ef22c20`), then ran calibration and simulation (passed), then the test once.
 - Tests run on the hypothesis so far: 2 (count-adjusted estimate and baseline regression), Holm-corrected together.
 
-**Results:** see the [README](../README.md#results). The effect after the call is +1.07 points; the placebo before the call is +1.63 and +1.11. The agent expected +0.5 to +1.5 for the effect and near zero for the placebo; the placebo expectation was wrong.
+**Results:** the effect after the call is +1.07 points; the placebo before the call is +1.63 and +1.11. The agent expected +0.5 to +1.5 for the effect and near zero for the placebo; the placebo expectation was wrong.
 
 **Choices made by the agent**
 

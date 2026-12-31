@@ -52,7 +52,7 @@ def main():
     t["test"] = [TESTS.get(m.removesuffix("_diff")) if s == "all" and m.endswith("_diff") else None
                  for s, m in zip(t["season"], t["measure"])]
 
-    old = [pd.read_csv(tables / f).query("p_holm.notna()")["p"] for f in ("wrong_call_results.csv", "same_pa_results.csv")]
+    old = [pd.read_csv(tables / f).query("p_holm.notna()")["p"] for f in (ROOT / "data/reference/removed_tests.csv", "same_pa_results.csv")]
     new = t.index[t["test"].notna()]
     ps = pd.concat([t.loc[new, "p"], pd.concat(old).set_axis([f"old{i}" for i in range(sum(map(len, old)))])]).sort_values()
     t["p_holm"] = np.minimum(np.maximum.accumulate(ps * np.arange(len(ps), 0, -1)), 1).reindex(t.index)

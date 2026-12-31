@@ -62,7 +62,7 @@ def main():
     test = t["test"].notna()
     t["p_uncorrected"] = (2 * norm.sf(t["estimate"].abs() / t["se"])).astype(float)
     t["p"] = 2 * norm.sf(t["corrected"].abs() / t["corrected_se"])
-    old = pd.read_csv(ROOT / "outputs/tables/wrong_call_results.csv")
+    old = pd.read_csv(ROOT / "data/reference/removed_tests.csv")
     old = old[old["p_holm"].notna()]["p"].tolist()
     p = pd.Series([*t.loc[test, "p"], *old], [*t.index[test], *(f"old{i}" for i in range(len(old)))]).sort_values()
     holm = np.minimum(np.maximum.accumulate(p * np.arange(len(p), 0, -1)), 1)

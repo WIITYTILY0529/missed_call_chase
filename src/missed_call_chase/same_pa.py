@@ -43,7 +43,7 @@ def expose(d):
 
 
 def controls(d):
-    """Sparse version of design.call_design with fixed columns. Returns the matrix and its names."""
+    """Sparse control variables with fixed columns. Returns the matrix and its names."""
     n = len(d)
     foul = (d["pitch_number"] - 1 - d["balls"] - d["strikes"]).clip(0, 3).to_numpy(int)
     distance = np.digitize(d["margin"], MARGIN_BINS[1:-1], right=True)

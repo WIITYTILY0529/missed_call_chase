@@ -38,7 +38,7 @@ def main():
     t["p"] = 2 * norm.sf(t["corrected"].abs() / t["corrected_se"])
     t["test"] = [TESTS.get(k) for k in zip(t["edge"], t["band"], t["measure"])]
     old = pd.concat([pd.read_csv(tables / f).query("p_holm.notna()")["p"]
-                     for f in ("wrong_call_results.csv", "same_pa_results.csv", "same_take_results.csv")])
+                     for f in (ROOT / "data/reference/removed_tests.csv", "same_pa_results.csv", "same_take_results.csv")])
     ps = pd.concat([t.loc[t["test"].notna(), "p"], old.set_axis([f"old{i}" for i in range(len(old))])]).sort_values()
     t["p_holm"] = np.minimum(np.maximum.accumulate(ps * np.arange(len(ps), 0, -1)), 1).reindex(t.index)
     t.to_csv(tables / "distance_results.csv", index=False)
