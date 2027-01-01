@@ -75,12 +75,13 @@ def main():
 
     # Calibration
     ax4 = fig.add_axes([0.39, 0.085, 0.24, 0.235])
-    c = pd.read_csv(T / "xswing_calibration.csv") * [1, 100, 100]
-    ax4.plot([0, 95], [0, 95], color=GREY, lw=1.5); ax4.plot(c["expected"], c["actual"], "o", ms=8, color=BLUE, mec="white")
-    ax4.text(66, 55, "perfect\nprediction", color=MUTED, fontsize=9)
+    c = pd.read_csv(T / "xswing_calibration_1pt.csv")
+    c = c[c["pitches"].ge(500)]
+    ax4.plot([-21, 102], [-21, 102], color=GREY, lw=1.5); ax4.plot(c["rounded_xswing"], c["actual"] * 100, "o", ms=3.5, color=BLUE)
+    ax4.text(66, 50, "perfect\nprediction", color=MUTED, fontsize=9)
     ax4.set_xlabel("xSwing"); ax4.set_ylabel("Actual swing rate"); ax4.xaxis.set_major_formatter("{x:.0f}%"); ax4.yaxis.set_major_formatter("{x:.0f}%"); ax4.grid(color=GRID, lw=0.8); ax4.set_axisbelow(True)
     ax4.set_title("Predicted and actual, unseen games", loc="left", weight="bold", fontsize=13, pad=10)
-    ax4.text(0, 88, f"Each dot is the average of\n{c['pitches'].min():,.0f} to {c['pitches'].max():,.0f} pitches", color=MUTED, fontsize=9, va="top")
+    ax4.text(-22, 101, "Each dot: all pitches whose\nxSwing rounds to that 1%", color=MUTED, fontsize=9, va="top")
 
     ax5 = fig.add_axes([0.70, 0.055, 0.27, 0.285]); ax5.axis("off"); ax5.set_xlim(0, 1); ax5.set_ylim(0, 1)
     ax5.text(0, 0.96, "How good is it?", weight="bold", fontsize=13)
