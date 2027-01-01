@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: revised model approved
+
+- Extra fouls removed by the user; all features are decided. Plan approved and written as amendment 6 before running.
+
 ## 2027-01-01: same-handedness stays out of the agreed approach
 
 - The user's decision after seeing the results of feature 07. Next: feature 08, extra two-strike fouls.

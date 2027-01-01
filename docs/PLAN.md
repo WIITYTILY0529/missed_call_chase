@@ -157,3 +157,28 @@ Requested by the user after the results of amendment 4. "Same edge" only means t
 - **Agent's expectation, from the user's hypothesis:** the difference falls as distance grows. A flat pattern would mean batters react to the direction or the count of the call, not to its spot.
 - Bias correction from eight zero-effect simulations; check with eight +1 point simulations. Corrected error of both tests must be below 0.2 point (the near band is small). If it fails, stop.
 - 1,000 bootstrap resamples of batters, expected swings fixed. Holm correction over all 9 tests.
+
+# Amendment 6: revised model of expected swings, and experiments 3 to 5 again (2027-01-01)
+
+Requested by the user after verifying each input ([FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md)). The hypothesis, groups, 1-inch minimum, seasons, events, outcomes and metrics stay as in amendments 2 to 5. Written before any result of the revised model was seen.
+
+**Expected swing** = batter's level that season + league count effect of that season + batter's own response at 0, 1 and 2 strikes + batter's own response at each of the 4 edges + league location (36 groups, and 180 regions by count as a correction) + league pitch group (fastball, breaking ball, offspeed, other) by location (36). Speed, same-handedness and extra fouls are removed.
+
+- **Fitting:** least squares for count, location and pitch group within batter-seasons; then the batter's level and responses, the count × region means and the group × location means are fitted in turn to what is left, 6 rounds. Level and responses are shrunk by their estimated variance, cell means by n / (n + 20). Trained on comparison pitches, without the game being predicted.
+- **Experiment 3, main and same-game tests:** level, count effect of the season and strike responses only, the user's definition. Refitted in every bootstrap resample, as before. Its same-edge test uses the full model with expected swings held fixed in the bootstrap, as experiments 4 and 5 do (before, it was refitted).
+
+**Old against new model.** Mean squared error on unseen games over comparison pitches, shown as R². Old = the expected swing of experiment 5. 95% interval of the difference from 1,000 batter resamples. Each change is also tried alone on the old model. Second measure: average error by count, count and season, edge and distance, and its spread over batters' edges.
+
+**Bias:** one set of simulated seasons serves all three experiments. Simulated batters have the revised model's own responses, plus leftover batter-season-edge and day-to-day variation as measured in real comparison pitches. Zero effect: 6 simulations at each of 0.64, 1 and 1.44 times the day-to-day variance, bias read off a straight line at the variance that matches real data. Effect of +1 point: 12 simulations.
+
+**Stop and show the user if any of these fails:**
+
+1. The new model's error is lower than the old one's, whole 95% interval.
+2. Average error under 1 point at every count, overall and in each season.
+3. Corrected error under 0.2 point for all 7 tests in the +1 point simulations.
+
+**Tests:** the same 7 (experiment 3: main, same game, same edge; 4: same edge, all later; 5: within 3 inches, and that minus beyond 12 inches). They count as new, so Holm covers 16.
+
+**Also reported:** share of same-handed pitchers among wrong-call and comparison pitches by edge and pitch group (no swings used); the pre-call check of experiment 3; results by season.
+
+**Limits known in advance:** the design follows earlier results on the same seasons, so this is a recheck and not independent confirmation. The inputs were chosen on these seasons too, so the gain over the old model may be slightly too high.

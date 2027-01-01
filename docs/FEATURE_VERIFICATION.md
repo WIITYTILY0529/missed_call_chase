@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)**, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -562,3 +562,12 @@ With everything held equal, by pitch group and edge (average of both sides):
 ### Change to the revised model, not built
 
 **Agreed:** same-handedness is removed from the revised model (the user's decision, after seeing these results). The agent's proposal, letting the league's pitch-group value differ by location group and by same or opposite hand (+1.65 points of R²), was not taken up. The revised model therefore expects the same swing rate against both pitcher hands at the same location and pitch group.
+
+## 08. Extra two-strike fouls
+
+**Removed from the revised model without checks (the user's decision, on the agent's recommendation).** In the present model batters chase 1.5, 3.1 and 4.8 points more after 1, 2 and 3 or more fouls with two strikes, and removing the input costs 0.01 points of R² (`outputs/tables/feature_effects.csv`, `feature_importance.csv`).
+
+- **Reason:** a foul is a swing. If a wrong call makes batters swing more, it also makes more fouls, and a model that raises its expectation for them would hide part of the effect.
+- **Cost:** plate appearances in which the batter was already swinging more are no longer adjusted for.
+
+All features are decided. The revised model is specified in [PLAN.md](PLAN.md), amendment 6.
