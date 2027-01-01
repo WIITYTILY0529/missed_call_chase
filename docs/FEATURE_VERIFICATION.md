@@ -226,3 +226,11 @@ Accepted by the user:
 - Test the two changes one at a time and then together on unseen games.
 - Rerun experiments 3 to 5 once, on the combined version, after the bias simulations are redone. The present results stay as the baseline and the 7 reruns count in the Holm correction (16 in total).
 - Verification of the remaining features comes first, since it may suggest other changes.
+
+## 04. Location
+
+Not verified yet. The model gives every batter and season the same 36 values (4 edges × 9 distance bands), in points against 0–1 inch inside. The batter decides only which group a pitch falls into, through his zone height and batting side.
+
+![League location values](../outputs/figures/feature_verification/04_location/league_values.png)
+
+**Source:** `scripts/feature_verification/04_location_values_plot.py`, from `outputs/tables/feature_effects.csv`
