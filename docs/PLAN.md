@@ -182,3 +182,15 @@ Requested by the user after verifying each input ([FEATURE_VERIFICATION.md](FEAT
 **Also reported:** share of same-handed pitchers among wrong-call and comparison pitches by edge and pitch group (no swings used); the pre-call check of experiment 3; results by season.
 
 **Limits known in advance:** the design follows earlier results on the same seasons, so this is a recheck and not independent confirmation. The inputs were chosen on these seasons too, so the gain over the old model may be slightly too high.
+
+# Amendment 7: experiment 5 without borderline later pitches (2027-01-01)
+
+Requested by the user after the results of amendment 6. Question: does the extra chasing within 3 inches come from later pitches so close to the zone that they look like strikes?
+
+- **Change:** only later pitches **more than 1 inch** outside the zone are counted, the minimum already used for wrong calls. Everything else is experiment 5 of amendment 6: events, groups, distance bands and the revised model's expected swings.
+- **Test:** wrong strike minus correct ball, later pitches within 3 inches. One new test, so Holm covers 17.
+- **Reported without a test:** the other bands; the later pitches at most 1 inch outside; and the strict estimate minus the earlier one, with a paired interval.
+- **Bias** from the same 18 zero-effect simulated seasons as amendment 6, with the same filter. **Check** with the 12 seasons at +1 point: corrected error under 0.2 point, otherwise stop.
+- **Reading, fixed in advance:** an estimate near +9.7 means borderline pitches do not cause the effect; a much smaller one supports the user's concern.
+- 1,000 batter resamples, expected swings fixed, same seed.
+- **Known before the test** (no swings used): after wrong strikes the later pitches within 3 inches are 2.36 inches outside on average, after correct balls 2.28.
