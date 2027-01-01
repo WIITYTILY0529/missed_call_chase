@@ -246,3 +246,65 @@ Same pitches as the other features. The starting point for every comparison is t
 | C. Form | Are 36 groups fine enough? | R² gained by correcting the model's remaining error by finer groups, learned on other games: exact distance (each band split in three), position along the edge (5 parts), corners (also outside on a second side, by 0–3 or over 3 inches), and a grid of 2-inch squares. Experiment 5's correction, which already has position along the edge, is shown next to them | Finer groups gain R², interval above 0 |
 
 Agent's expectations: A repeats well and gains more than the count responses did (over 0.46 points). B is steady, with some drift at the high edge. In C corners gain most and exact distance little.
+
+### Results
+
+**A. Batters' own edges.** Deviations beyond the batter's level and the league's values (95% CI; 95% intervals of all gains below exclude 0):
+
+| Edge | Half to half, career | Season to season | Spread of true habits, SD in points |
+| --- | --- | --- | --- |
+| Inside | 0.81 (0.79 to 0.83) | 0.62 (0.59 to 0.65) | 6.4 |
+| Away | 0.73 (0.71 to 0.75) | 0.58 (0.55 to 0.62) | 3.8 |
+| High | 0.87 (0.86 to 0.88) | 0.74 (0.71 to 0.76) | 7.3 |
+| Low | 0.79 (0.77 to 0.81) | 0.70 (0.67 to 0.73) | 4.8 |
+
+| Batter's own response added to the present model (R² 22.59%) | Gain in R², points |
+| --- | --- |
+| By edge, 4 values | +1.22 (1.14 to 1.31) |
+| By distance only, 3 bands | +0.14 (0.12 to 0.16) |
+| By edge and distance, 12 values | +1.34 (1.24 to 1.45) |
+| Another batter's edge values | −1.33 on average, all 1,000 shuffles between −1.57 and −1.12 (p = 0.001) |
+
+![Habits](../outputs/figures/feature_verification/04_location/A_batter_habits.png)
+![Models](../outputs/figures/feature_verification/04_location/A_batter_models.png)
+
+**B. League by season.**
+
+- Correlation with the season before, across the 36 groups: 0.997 or higher (high almost by construction, as with count). A group moves 0.86 points a year on average and 3.5 at most. Groups range from −4.1% to 57.1%.
+- Last season's values lose 0.05 points of R²; no location values would lose 13.8.
+- Cochran's Q has Holm p < 0.05 in 28 of 36 groups. The spread between seasons beyond sampling error is 0 to 2.5 points, largest just above the zone.
+- **Drift:** 0–1 inch high went from 50.6% in 2015 to 57.2% in 2023 and 55.6% in 2025. 0–1 inch away went from 48.4% to 45.9%.
+
+![League by season](../outputs/figures/feature_verification/04_location/B_league_by_season.png)
+
+**C. Form.** Gain in R² from finer groups, points:
+
+| Finer groups | Gain |
+| --- | --- |
+| Exact distance within a band | +0.19 (0.18 to 0.19) |
+| Corners | +0.96 (0.93 to 0.99) |
+| Position along the edge | +1.51 (1.48 to 1.55) |
+| 2-inch squares | +1.79 (1.74 to 1.83) |
+| Experiment 5's correction (position along the edge by count) | +1.70 (1.65 to 1.74) |
+
+![Form](../outputs/figures/feature_verification/04_location/C_form.png)
+
+### Reading
+
+- **A counts against the present form.** Batters have their own edges, and giving them four values gains four times as much as the two-strike response (+1.22 against +0.30). Distance adds little: a batter's habit is mostly about the side.
+- **B:** last season's values do almost as well as this season's, but the high edge drifted by 5 to 7 points.
+- **C counts against 36 groups** for experiments 3 and 4. Experiment 5 already has nearly all of what a 2-inch grid offers.
+- **For the hypothesis:** experiments 4 and 5 compare pitches at the same edge with expected swings that ignore batters' own edges. If batters who chase at an edge get wrong calls there more or less often than others, their habit is mixed into the result. The direction and size were not tested.
+- Against the agent's expectations: A and B as expected; in C position along the edge gained more than corners.
+
+### Limits
+
+- High and low depend on the recorded zone height. A batter whose recorded zone is too low would look like he chases high pitches, and a change in how zones are recorded would look like drift.
+- A deviation is measured against the batter's own average, so a batter high at one edge tends to be low at others.
+- Habits at an edge can include how he handles the pitch types thrown there.
+
+**Source:** `scripts/feature_verification/04_location_batter.py`, `04_location_league.py`, `04_location_form.py`, `outputs/tables/feature_verification/04_location/`
+
+### Addition to the revised model, proposed and not built
+
+Batter's own response at each of the 4 edges, and position along the edge in the league's location groups for every experiment.

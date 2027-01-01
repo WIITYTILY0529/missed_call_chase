@@ -12,7 +12,8 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Evidence for the model's inputs; predicted against actual season rates | Done |
 | Feature verification 01, batter's level (checks A, B, D) | Done |
 | Feature verification 02, count (checks A to D) | Done |
-| Feature verification 03, two-strike response | Done; other features not started |
+| Feature verification 03, two-strike response | Done |
+| Feature verification 04, location (checks A to C) | Done; other features not started |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
@@ -26,6 +27,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 ## Open
 
+- Batters have their own location habits by edge, which the model ignores (1.22 points of R²). Their influence on experiments 4 and 5 was not tested.
 - Separate batter responses at 0, 1 and 2 strikes predict better than the two-strike response alone. The approach for a revised model is agreed and recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#agreed-approach-for-the-revised-model-not-built); it is not built.
 - The league's count effect drifts over 2015–2025 and the model uses one for all seasons. Its influence on experiments 3 to 5 was not tested. Count effects by season are part of the same approach.
 - Umpires are not identified, so a batter's prior knowledge of the umpire's zone is not separated from his reaction to the call.

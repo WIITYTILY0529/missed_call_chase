@@ -74,7 +74,8 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - On single pitches in unseen games, the model explains 20.95% of the variance in swinging, and 24.3% with the count × location correction. Evidence for each input is in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#evidence-for-the-inputs-of-the-expected-swing-model).
 - The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain.
 - The count was checked too. Batters have their own count habits, which repeat from season to season (correlation 0.64 with two strikes), and the league's effect moves 0.5 points a year on average. It drifts, though: the gap between two-strike counts and 0-0 fell from 29.3 points in 2015 to 24.8 in 2025, while the model uses one effect for all seasons.
-- The batter's own two-strike response adds 0.30 points of R², more than his own response with no strikes (0.26) or one (0.08). Separate responses at 0, 1 and 2 strikes would add 0.46; the model does not have them. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
+- The batter's own two-strike response adds 0.30 points of R², more than his own response with no strikes (0.26) or one (0.08). Separate responses at 0, 1 and 2 strikes would add 0.46; the model does not have them.
+- Batters also have their own edges. They repeat from season to season (correlation 0.58 to 0.74), and adding them would gain 1.22 points of R², four times the two-strike response. The model does not have them either. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -192,6 +193,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\feature_verification\02_count_plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\03_two_strike_response.py
 .\.venv\Scripts\python.exe scripts\feature_verification\03_two_strike_response_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\04_location_batter.py
+.\.venv\Scripts\python.exe scripts\feature_verification\04_location_league.py
+.\.venv\Scripts\python.exe scripts\feature_verification\04_location_form.py
+.\.venv\Scripts\python.exe scripts\feature_verification\04_location_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\04_location_values_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -240,13 +246,17 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/feature_verification/02_count_plot.py` | Draws their figures |
 | `scripts/feature_verification/03_two_strike_response.py` | Batters' own response by group of counts |
 | `scripts/feature_verification/03_two_strike_response_plot.py` | Draws its figure |
+| `scripts/feature_verification/04_location_batter.py` | Checks of batters' own location habits |
+| `scripts/feature_verification/04_location_league.py` | Checks of the league's location values by season |
+| `scripts/feature_verification/04_location_form.py` | Checks of finer location groups |
+| `scripts/feature_verification/04_location_plot.py`, `04_location_values_plot.py` | Draw their figures |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations
 
 - About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce how batters swung before the wrong call.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
-- The expected swing rate is only partly batter-specific. A batter's level, two-strike response, zone height and batting side are his own, but the effects of count (apart from the two-strike response), location, pitch type, speed, same-handedness and extra fouls are the same for every batter. A batter who chases low pitches or sliders unusually often is therefore misjudged on them. Whether this affects the results was not checked; it matters most for the comparisons by edge and distance.
+- The expected swing rate is only partly batter-specific. A batter's level, two-strike response, zone height and batting side are his own, but the effects of count (apart from the two-strike response), location, pitch type, speed, same-handedness and extra fouls are the same for every batter. A batter who chases low pitches or sliders unusually often is therefore misjudged on them. Batters do have such habits by edge (see [feature verification](docs/FEATURE_VERIFICATION.md#04-location)). Whether they affect the results was not checked; they matter most for the comparisons by edge and distance.
 - The pre-call check is not expected to give exactly zero: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
 - The model uses one league count effect for 2015–2025, but the effect drifts. Part of the decline by season in the comparison with the batter's own average could come from this; it was not tested.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.

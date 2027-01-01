@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 04, location
+
+- Checks A, B and C run at the user's request; design committed first (`014d7df`).
+- Batters' own edges correlate 0.73 to 0.87 between halves and 0.58 to 0.74 between seasons, and gain 1.22 points of R2. League values move 0.86 points a year; just above the zone they rose by 5 points. Position along the edge gains 1.51. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#04-location).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: approach for the revised model agreed
 
 - League count effects by season and batter responses at 0, 1 and 2 strikes, with the reason the responses do not count the league effect twice. Recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md). To be built after the other features are verified.
