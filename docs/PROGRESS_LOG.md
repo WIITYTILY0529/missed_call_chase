@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 07, same-handedness
+
+- The user asked for the same batter against each pitcher hand, after first removing the input. Design committed first (`abc647f`).
+- Overall gap +0.9 points raw and +2.3 with everything held equal; by pitch group and edge from -24 to +31. Hand by pitch group and location gains 1.65 points of R2; batters' own gaps gain 0.02. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#07-same-handedness).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: same-handedness removed from the agreed approach
 
 - The user's decision, without running checks. Next: feature 08, extra two-strike fouls.

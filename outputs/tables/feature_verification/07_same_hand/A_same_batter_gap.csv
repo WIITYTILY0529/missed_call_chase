@@ -1,0 +1,55 @@
+step,pitches,batters,points,low,high
+raw,all,left-handed side,0.7500628388940067,0.1273477344065157,1.3727779433814977
+raw,all,right-handed side,0.9824454650415442,0.48871727233913603,1.4761736577439524
+raw,all,average,0.8662541519677756,0.4815409954739359,1.250967308461615
+same batter,all,left-handed side,0.8785243174234973,0.3472810997998769,1.4097675350471177
+same batter,all,right-handed side,0.9492758175034017,0.5266938816476754,1.371857753359128
+same batter,all,average,0.9139000674634495,0.6268157754710855,1.2009843594558136
+"same batter, all else equal",all,left-handed side,2.038194617289949,1.5198721132694053,2.556517121310493
+"same batter, all else equal",all,right-handed side,2.5652242893261694,2.1405259946612567,2.989922583991082
+"same batter, all else equal",all,average,2.3017094533080593,1.9923832007688422,2.611035705847277
+"same batter, all else equal",fastball,left-handed side,1.5041979083756087,0.7770230347566712,2.2313727819945464
+"same batter, all else equal",fastball,right-handed side,2.25979951853566,1.7374026570231282,2.782196380048192
+"same batter, all else equal",fastball,average,1.8819987134556344,1.4624947255162408,2.3015027013950284
+"same batter, all else equal","fastball, inside",left-handed side,19.971937247103384,18.149642779335533,21.794231714871234
+"same batter, all else equal","fastball, inside",right-handed side,18.492634762165036,16.93983522788314,20.04543429644693
+"same batter, all else equal","fastball, inside",average,19.232286004634208,17.802411074587862,20.662160934680553
+"same batter, all else equal","fastball, away",left-handed side,-8.244353919217879,-9.618746082363144,-6.869961756072615
+"same batter, all else equal","fastball, away",right-handed side,-7.691739416479636,-8.873484005668132,-6.509994827291139
+"same batter, all else equal","fastball, away",average,-7.968046667848758,-9.072433834760277,-6.8636595009372385
+"same batter, all else equal","fastball, high",left-handed side,-1.9700993724806233,-2.9983078006466237,-0.9418909443146227
+"same batter, all else equal","fastball, high",right-handed side,2.17556644366571,1.282948014507904,3.0681848728235153
+"same batter, all else equal","fastball, high",average,0.10273353559254322,-0.37286477080465613,0.5783318419897426
+"same batter, all else equal","fastball, low",left-handed side,-0.6869062687405272,-1.8408929733610246,0.4670804358799704
+"same batter, all else equal","fastball, low",right-handed side,-1.4591916572718902,-2.528715152145855,-0.38966816239792545
+"same batter, all else equal","fastball, low",average,-1.0730489630062088,-1.6605955285764897,-0.48550239743592755
+"same batter, all else equal",breaking,left-handed side,4.342605765762868,3.58179300059501,5.103418530930727
+"same batter, all else equal",breaking,right-handed side,3.0120878298888942,2.3640608186181464,3.6601148411596425
+"same batter, all else equal",breaking,average,3.677346797825881,3.1857497076825614,4.168943887969201
+"same batter, all else equal","breaking, inside",left-handed side,-22.79838973108084,-24.592540373369864,-21.00423908879181
+"same batter, all else equal","breaking, inside",right-handed side,-24.273354788524976,-25.7167410118294,-22.829968565220558
+"same batter, all else equal","breaking, inside",average,-23.535872259802908,-24.840139470570506,-22.23160504903531
+"same batter, all else equal","breaking, away",left-handed side,20.6216927506081,19.35268009907292,21.890705402143283
+"same batter, all else equal","breaking, away",right-handed side,19.77223212573449,18.663787628723625,20.880676622745355
+"same batter, all else equal","breaking, away",average,20.196962438171294,19.236979250495605,21.156945625846983
+"same batter, all else equal","breaking, high",left-handed side,-2.149483915838154,-3.303845072306782,-0.995122759369526
+"same batter, all else equal","breaking, high",right-handed side,-0.6657229048168026,-1.6348704502960658,0.30342464066246055
+"same batter, all else equal","breaking, high",average,-1.4076034103274782,-2.065744697905859,-0.7494621227490975
+"same batter, all else equal","breaking, low",left-handed side,0.2814445927011214,-0.747186744438707,1.31007592984095
+"same batter, all else equal","breaking, low",right-handed side,-0.09452498129478848,-1.0591242491676032,0.8700742865780262
+"same batter, all else equal","breaking, low",average,0.09345980570316646,-0.5291421450399647,0.7160617564462975
+"same batter, all else equal",offspeed,left-handed side,-0.37776625361923377,-1.7588100609217991,1.0032775536833316
+"same batter, all else equal",offspeed,right-handed side,0.6466235474581083,-0.23758576381480884,1.5308328587310256
+"same batter, all else equal",offspeed,average,0.1344286469194373,-0.6281416501060988,0.8969989439449735
+"same batter, all else equal","offspeed, inside",left-handed side,32.05652542025669,29.325337481656998,34.78771335885638
+"same batter, all else equal","offspeed, inside",right-handed side,30.3082206441656,28.527926320870673,32.08851496746053
+"same batter, all else equal","offspeed, inside",average,31.182373032211142,29.351210165873965,33.01353589854832
+"same batter, all else equal","offspeed, away",left-handed side,-21.247940403189034,-24.00755834975492,-18.488322456623145
+"same batter, all else equal","offspeed, away",right-handed side,-18.990815282345284,-21.252273038536792,-16.72935752615378
+"same batter, all else equal","offspeed, away",average,-20.11937784276716,-21.95802720473244,-18.280728480801884
+"same batter, all else equal","offspeed, high",left-handed side,0.9903394698051595,-2.0565652669124765,4.037244206522796
+"same batter, all else equal","offspeed, high",right-handed side,-1.4363562306305193,-2.9391570169177146,0.0664445556566761
+"same batter, all else equal","offspeed, high",average,-0.2230083804126799,-1.907819769787482,1.4618030089621223
+"same batter, all else equal","offspeed, low",left-handed side,-1.8037496179901253,-3.5828989903630406,-0.02460024561721022
+"same batter, all else equal","offspeed, low",right-handed side,0.8342346776622613,-0.2448006251412876,1.9132699804658104
+"same batter, all else equal","offspeed, low",average,-0.484757470163932,-1.3628953959899885,0.39338045566212465

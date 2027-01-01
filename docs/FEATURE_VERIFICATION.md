@@ -501,3 +501,64 @@ Same pitches as the other features, in the three pitch groups. Same hand means t
 - **Check of the method for B:** simulated swings with true gaps of 1.2 points on average and an SD of 3.0 between batters.
 
 Agent's expectations: the average stays near 1 point; the gap differs by pitch group and edge, largest for breaking balls away. Batters' own gaps repeat weakly (under 0.4 between seasons) and gain under 0.1 points of R².
+
+### Results
+
+**Actual swing rates** (also asked for by the user; nothing held equal):
+
+| Batting side | Against left-handed pitchers | Against right-handed pitchers | Same minus opposite |
+| --- | --- | --- | --- |
+| Left | 27.4% (260,616 pitches) | 26.7% (1,200,508) | +0.75 |
+| Right | 28.2% (681,286) | 29.1% (1,317,075) | +0.98 |
+
+**A. Same batter.** Same minus opposite hand, points (95% CI):
+
+| Held equal | Left side | Right side | Average of both |
+| --- | --- | --- | --- |
+| Nothing | +0.75 (0.13 to 1.37) | +0.98 (0.49 to 1.48) | +0.87 (0.48 to 1.25) |
+| Same batter and season | +0.88 (0.35 to 1.41) | +0.95 (0.53 to 1.37) | +0.91 (0.63 to 1.20) |
+| And count, location, pitch group | +2.04 (1.52 to 2.56) | +2.57 (2.14 to 2.99) | +2.30 (1.99 to 2.61) |
+
+With everything held equal, by pitch group and edge (average of both sides):
+
+| Group | All | Inside | Away | High | Low |
+| --- | --- | --- | --- | --- | --- |
+| Fastball | +1.9 (1.5 to 2.3) | +19.2 (17.8 to 20.7) | −8.0 (−9.1 to −6.9) | +0.1 (−0.4 to 0.6) | −1.1 (−1.7 to −0.5) |
+| Breaking ball | +3.7 (3.2 to 4.2) | −23.5 (−24.8 to −22.2) | +20.2 (19.2 to 21.2) | −1.4 (−2.1 to −0.7) | +0.1 (−0.5 to 0.7) |
+| Offspeed | +0.1 (−0.6 to 0.9) | +31.2 (29.4 to 33.0) | −20.1 (−22.0 to −18.3) | −0.2 (−1.9 to 1.5) | −0.5 (−1.4 to 0.4) |
+
+![Same hand](../outputs/figures/feature_verification/07_same_hand/same_hand.png)
+
+**B. Batters' own gaps.**
+
+- Correlation 0.27 (0.23 to 0.32) between career halves and 0.18 (0.13 to 0.22) between seasons.
+- Spread of true gaps: SD 2.4 points (2.1 to 2.6) from halves. Of 1,182 batters, the middle 90% have shrunk gaps from −0.2 to +4.9 points.
+- On simulated swings with a true SD of 3.0 the method gives 3.0.
+
+**C. Accuracy.** Gain in R², points:
+
+| Added | On top of | Gain |
+| --- | --- | --- |
+| Batter's own gap | Own edges | +0.02 (0.02 to 0.03) |
+| League hand effect by pitch group and edge | Pitch group by location | +1.42 (1.36 to 1.48) |
+| League hand effect by pitch group and location (36) | Pitch group by location | +1.65 (1.58 to 1.72) |
+
+### Reading
+
+- **Overall the pitcher's hand changes chasing little**, by 1 to 2 points.
+- **That average hides opposite effects of 8 to 31 points** on inside and away pitches, which look alike for left- and right-handed batting sides. Against a same-handed pitcher, batters chase breaking balls away and fastballs and offspeed pitches inside far more. High and low pitches differ by at most 1.4 points.
+- The one-number input of the present model misses this, which is why removing it costs only 0.01 points.
+- Batters' own gaps exist but add almost nothing to accuracy.
+- Against the agent's expectations: the average with everything held equal was larger than about 1 point, breaking balls away were not the largest gap (offspeed inside was), and B was as expected.
+
+### Limits
+
+- The pitcher's hand stands in for how the pitch moves towards or away from the batter. Movement itself was not tested.
+- Pitchers choose pitches by matchup: a pitch type rarely thrown to one side may be a mistake there, or come from a different kind of pitcher.
+- Switch hitters almost always bat from the opposite side, so they add little.
+
+**Source:** `scripts/feature_verification/07_same_hand_league.py`, `07_same_hand_batter.py`, `07_same_hand_plot.py`, `outputs/tables/feature_verification/07_same_hand/`
+
+### Change to the revised model, proposed and not decided
+
+Bring the input back in another form: the league's pitch-group value differs by location group (36) **and by same or opposite hand**. No own gap per batter.

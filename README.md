@@ -77,7 +77,8 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - The batter's own two-strike response adds 0.30 points of R², more than his own response with no strikes (0.26) or one (0.08). Separate responses at 0, 1 and 2 strikes would add 0.46; the model does not have them.
 - Batters also have their own edges. They repeat from season to season (correlation 0.58 to 0.74), and adding them would gain 1.22 points of R², four times the two-strike response. The model does not have them either.
 - The effect of pitch type depends on location: batters leave breaking and offspeed pitches above the zone far more often than the model expects. Letting it differ by location would gain 1.61 points of R² over one value for each of three pitch groups.
-- Speed works in opposite directions by pitch group. Against the same pitcher's same pitch, 1 mph more goes with 1.61 points more chasing of breaking balls and 0.43 points less of fastballs. The model has one curve for all pitches. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
+- Speed works in opposite directions by pitch group. Against the same pitcher's same pitch, 1 mph more goes with 1.61 points more chasing of breaking balls and 0.43 points less of fastballs. The model has one curve for all pitches.
+- The same batter chases 1 to 2 points more against same-handed pitchers overall, but 8 to 31 points more or less on inside and away pitches depending on the pitch group. The model has one number for all pitches; letting it differ by pitch group and location would gain 1.65 points of R². See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -206,6 +207,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\feature_verification\05_pitch_type_plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\06_speed.py --pitches <STATCAST_ROOT>
 .\.venv\Scripts\python.exe scripts\feature_verification\06_speed_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\07_same_hand_league.py --pitches <STATCAST_ROOT>
+.\.venv\Scripts\python.exe scripts\feature_verification\07_same_hand_batter.py --pitches <STATCAST_ROOT>
+.\.venv\Scripts\python.exe scripts\feature_verification\07_same_hand_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -265,6 +269,9 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/feature_verification/05_pitch_type_plot.py` | Draws their figures |
 | `scripts/feature_verification/06_speed.py` | Effect of 1 mph with more and more held equal; `--simulate` checks the method |
 | `scripts/feature_verification/06_speed_plot.py` | Draws its figure |
+| `scripts/feature_verification/07_same_hand_league.py` | Same batter against each pitcher hand, league average |
+| `scripts/feature_verification/07_same_hand_batter.py` | Batters' own gaps and gains in accuracy; `--simulate` checks the method |
+| `scripts/feature_verification/07_same_hand_plot.py` | Swing rates by batter and pitcher hand, and the figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations
