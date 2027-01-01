@@ -310,3 +310,20 @@ Agent's expectations: A repeats well and gains more than the count responses did
 
 - **Agreed:** batter's own response at each of the 4 edges.
 - **Agreed:** position along the edge, which splits the league's 36 location groups into 180. Values from small groups are pulled towards the 36-group model. It applies wherever an experiment uses location; the main result of experiment 3 stays with count only.
+
+## 05. Pitch type
+
+### Design, written before running
+
+**Groups (the user's choice):** fastball (four-seam, sinker, cutter), breaking ball (slider, sweeper, slurve, curve, knuckle curve) and offspeed (changeup, splitter). Knuckleballs and unlabelled types, 0.4% of pitches, stay in a small group of their own, which gets no batter response.
+
+Same pitches as the other features. The starting point is the present model with these groups in place of the 12 types, the two-strike response and the count × edge × distance correction. R² is on unseen games with 1,000 batter resamples.
+
+| Check | Question | Method | Result that would count against the present form |
+| --- | --- | --- | --- |
+| A. Batter's own | Do batters have their own pitch-type habits? | Deviation by group beyond his level and the league's values: half-to-half and season-to-season correlation (50+ pitches on each side). R² gained by his own response by group, alone and on top of his own response by edge. Profiles shuffled among batters 1,000 times | Deviations repeat, his own responses gain R² (interval above 0) also after edges, and another batter's do not |
+| B. League by season | Are the league's values steady? | Breaking and offspeed against fastball, fitted in each season: yearly change, Cochran's Q (Holm over 2), R² lost with last season's values | Changes that are large next to the gaps between groups |
+| C. Form | Is one value per group enough? | R² with 12 types against 3 groups. R² gained by letting the group's effect differ by edge, by location group (36), by strikes, by count, and by count and edge | More detailed versions gain R², interval above 0 |
+| D. Separation (the user's question) | Breaking and offspeed pitches are thrown outside the zone more in pitcher's counts to get a chase. How much of a raw gap is count, type or location? | Mix of groups and distance by count. Then split raw gaps in swing rate into the parts due to each input, from one regression in which all inputs are fitted together: pitcher's counts (0-1, 0-2, 1-2) against 0-0, and breaking and offspeed against fastball | None; descriptive |
+
+Agent's expectations: A real but smaller than edges (under 1.22 points), and smaller again after edges. B steady. C: 3 groups lose under 0.05 points against 12 types, and group by location gains most. D: pitches in pitcher's counts are further outside, which hides part of the count effect.

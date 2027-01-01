@@ -25,9 +25,9 @@ GROUPS = {**dict(zip(SIDES, BY_EDGE)), **dict(zip(NEAR, BY_DIST)),
           **{f"{SIDES[e]}, {NEAR[k]}": (EDGE == e) & (DIST == k) for e in range(4) for k in range(3)}}
 
 
-def table(pairs, code, W):
+def table(pairs, code, W, groups=GROUPS):
     rows = []
-    for name, g in GROUPS.items():
+    for name, g in groups.items():
         r, c, size = [], [], []
         for n1, s1, n2, s2 in pairs:
             a, b = n1[:, g].sum(1), n2[:, g].sum(1)
@@ -44,7 +44,7 @@ def table(pairs, code, W):
 
 def fit(n, s, unit_batter, unit_season, sigma2, groups):
     """Batter-season levels plus one shrunk response per batter and group; groups may overlap and add up."""
-    nb, N = unit_batter.max() + 1, n.sum(1)
+    nb, N, C = unit_batter.max() + 1, n.sum(1), n.shape[1]
     by = lambda v: np.column_stack([np.bincount(unit_batter, v[:, c], nb) for c in range(C)])
     nbc, sbc, u = by(n), by(s), np.zeros((nb, len(groups)))
     M = np.array(groups, float).reshape(len(groups), C)
