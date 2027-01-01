@@ -434,3 +434,48 @@ The effect is the change in swing rate per extra 1 mph, from a linear regression
 - This replaces the checks by batter and by season for this feature.
 
 Agent's expectations: most of the change comes at step 2. Step 4 is positive, under 0.5 points per mph, and largest for high fastballs.
+
+### Results
+
+3,304,428 of 3,473,195 pitches used. Points of swing rate per extra 1 mph (95% CI):
+
+| Step | All | Fastball | Breaking ball | Offspeed |
+| --- | --- | --- | --- | --- |
+| 1. Raw | −0.36 (−0.41 to −0.32) | +0.13 (0.05 to 0.21) | +0.79 (0.70 to 0.87) | −0.11 (−0.25 to 0.03) |
+| 2. Pitch type | +0.52 (0.46 to 0.58) | +0.57 (0.48 to 0.65) | +0.78 (0.67 to 0.88) | −0.14 (−0.28 to 0.00) |
+| 3. Model | +0.20 (0.15 to 0.25) | +0.09 (0.01 to 0.16) | +0.54 (0.46 to 0.62) | −0.22 (−0.32 to −0.12) |
+| 4. Same pitcher | +0.37 (0.31 to 0.43) | −0.43 (−0.50 to −0.35) | +1.61 (1.51 to 1.70) | −0.23 (−0.34 to −0.11) |
+
+Step 4 by edge:
+
+| Group | Inside | Away | High | Low |
+| --- | --- | --- | --- | --- |
+| Fastball | −0.43 | −0.63 | +0.67 | −1.21 |
+| Breaking ball | +2.38 | +1.79 | +1.22 | +1.22 |
+| Offspeed | +0.31 | −0.36 | −0.35 | −0.21 |
+
+- **Shape:** not straight. A breaking ball about 3 mph below the pitcher's average is chased 6.1 points less, and one 3 mph above 2.0 points more. Fastballs are flat below the average and fall 2.7 points at 3 mph above it. Offspeed pitches are chased less on both sides (−1.3 and −3.9).
+- **Typical size:** a pitcher's speed for one pitch type varies by 1.2 to 1.5 mph (SD).
+- **Check on simulated swings**, true effect 0.30: step 4 gives 0.31 overall and 0.28 to 0.34 by group. Steps 1 to 3 give 1.09 to 1.29.
+
+![Speed](../outputs/figures/feature_verification/06_speed/speed_effect.png)
+
+### Reading
+
+- **The raw pattern is mostly pitch type**, as the user expected: for all pitches together, the largest change comes when pitch type is held equal, and the sign flips.
+- **Speed still has its own relation to chasing**, in opposite directions by group. One curve for all pitches averages them, which is one reason speed looks almost useless in the present model (0.02 points of R²).
+- Against the agent's expectations: the overall number fits (positive, under 0.5), but the groups do not. Fastballs and offspeed are negative, and breaking balls, not high fastballs, react most. High fastballs are the only fastballs chased more when faster.
+
+### Limits
+
+- **Movement is not held equal.** A harder breaking ball usually breaks differently, and some pitchers throw two breaking balls under one label. Part of the breaking-ball effect may be shape and not speed.
+- Location groups are regions, not exact spots: a harder pitch may miss closer to or further from the zone within a region.
+- Score, runners and fatigue are not held equal.
+- Radar differences between parks are not removed.
+- The R² of a different speed term was not measured.
+
+**Source:** `scripts/feature_verification/06_speed.py`, `outputs/tables/feature_verification/06_speed/`
+
+### Addition to the revised model, proposed and not built
+
+Replace the single speed curve with speed against the pitcher's own average for that pitch type, in bins, by pitch group and edge.

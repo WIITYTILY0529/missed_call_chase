@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 06, speed
+
+- User's question: the effect of speed alone. Design committed first (`3cf378b`), method checked on simulated swings. Pitcher IDs are read from the Statcast archive.
+- Against the same pitcher's same pitch, per 1 mph: breaking balls +1.61 points, fastballs -0.43, offspeed -0.23. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#06-speed).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: pitch group by location added to the agreed approach
 
 - Agreed by the user. The batter's own response by pitch group is not added. Nothing was built. Next: feature 06, speed.

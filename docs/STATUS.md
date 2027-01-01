@@ -14,7 +14,8 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Feature verification 02, count (checks A to D) | Done |
 | Feature verification 03, two-strike response | Done |
 | Feature verification 04, location (checks A to C) | Done |
-| Feature verification 05, pitch type in three groups (checks A to D) | Done; other features not started |
+| Feature verification 05, pitch type in three groups (checks A to D) | Done |
+| Feature verification 06, speed | Done; same-handedness and extra fouls not started |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
