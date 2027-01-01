@@ -10,7 +10,7 @@ Data: MLB regular seasons 2015–2025, 3,721,545 out-of-zone pitches. "Swing" me
 
 - **Zone:** 17-inch plate and the batter's season-average top and bottom, plus the 1.45-inch ball radius.
 - **Expected swing:** linear regression on count, batter-season, the batter's own two-strike response, pitch location, type, speed, handedness and two-strike fouls. Predictions never use the same game.
-- **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all tests run so far (9 at the end).
+- **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all tests run so far (9 for experiments 1–5, 16 with the revised model).
 - **Bias correction (experiments 3–5):** a wrong call needs a taken pitch, which happens more on days when the batter swings less. PAs simulated with no effect measure the resulting bias.
 
 ## 1. Does count change chasing?
@@ -91,3 +91,23 @@ Experiments 4 and 5 were repeated without a model by exact matching on count and
 - **Design history:** experiments 3–5 were designed after earlier results were seen. In experiment 4 the simulation check failed at first; a bias correction was added before any real result was seen, and it then passed narrowly.
 - **Reach:** only about 4% of the pitches after wrong strikes land within 3 inches of the call, so the change in a batter's overall chase rate is small.
 - **Not run:** balls wrongly called on pitches inside the zone.
+
+## Experiments 3 to 5 with the revised model
+
+- **Question:** do the results hold with a better model of expected swings?
+- **Model:** R² on unseen games 27.1% against 24.3%. Specified in [PLAN.md](PLAN.md), amendment 6.
+- **Result:** the pattern holds. Points after bias correction (95% CI):
+
+| Test | Old model | Revised model | Revised, before bias correction |
+| --- | --- | --- | --- |
+| 3. Against his own count-corrected average | +0.97 (0.69 to 1.25) | +0.94 (0.66 to 1.22) | +0.24 (−0.04 to 0.50) |
+| 3. Same game | +0.93 (0.64 to 1.22) | +0.95 (0.64 to 1.26) | +0.42 (0.31 to 0.87) |
+| 3. Same edge minus other edges | +4.36 (3.84 to 4.88) | +3.41 (2.93 to 3.89) | +3.34 (2.85 to 3.80) |
+| 4. Wrong strike minus correct ball, same edge | +5.68 (5.23 to 6.13) | +4.66 (4.23 to 5.08) | +4.19 (3.76 to 4.60) |
+| 4. All later pitches | +2.44 (2.15 to 2.72) | +2.17 (1.89 to 2.44) | +1.70 (1.44 to 1.99) |
+| 5. Within 3 inches | +10.6 (9.2 to 12.1) | +9.7 (8.3 to 11.2) | +9.3 (7.8 to 10.5) |
+| 5. Within 3 inches minus beyond 12 | +10.2 (8.6 to 11.7) | +9.3 (7.8 to 10.8) | +9.3 (7.7 to 10.6) |
+
+- **Checks:** lower error than the old model, average error under 1 point at every count and season, corrected simulation error at most 0.10 points: all passed before the results were seen.
+- **Against it:** the pre-call check still fails (−2.0 points), and the comparison with the batter's own average includes zero before bias correction. Pitcher hand, left out of the model, could shift the tests by −0.1 to +0.3 points.
+- **Source:** `outputs/tables/revised_model/`, `outputs/figures/revised_model/old_and_revised.png`

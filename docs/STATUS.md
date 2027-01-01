@@ -18,7 +18,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Feature verification 06, speed | Done; removed from the revised model |
 | Feature verification 07, same-handedness | Done; removed from the revised model |
 | Feature verification 08, extra fouls | Removed from the revised model without checks |
-| Revised model (amendment 6) | In progress |
+| Revised model (amendment 6) and experiments 3 to 5 again | Done; all checks passed first |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
@@ -28,13 +28,11 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 - The increase is at the edge where the wrong call was made. It does not appear when the same kind of taken pitch was correctly called a ball: the difference is 5.19 points (95% CI 4.73 to 5.62).
 - It falls with distance from the wrongly called pitch: +10.21 points within 3 inches, none beyond 12 inches.
 - Swings before the wrong call do not match the simulation, so the size is less certain than the interval suggests.
+- With the revised model (R² 27.1% against 24.3% on unseen games) the pattern holds and most effects are about 10–20% smaller: +9.7 points within 3 inches, +4.7 at the same edge, +0.9 against his own average (after bias correction).
 - Numbers and their source files are in the [README](../README.md#results).
 
 ## Open
 
-- The revised model will ignore the pitcher's hand, which changes chasing of inside and away pitches by 8 to 31 points. Its influence on experiments 4 and 5 was not tested.
-- The effect of pitch type depends on location, which the model ignores (1.61 points of R²). Its influence on the experiments was not tested.
-- Batters have their own location habits by edge, which the model ignores (1.22 points of R²). Their influence on experiments 4 and 5 was not tested.
-- Separate batter responses at 0, 1 and 2 strikes predict better than the two-strike response alone. The approach for a revised model is agreed and recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#agreed-approach-for-the-revised-model-not-built); it is not built.
-- The league's count effect drifts over 2015–2025 and the model uses one for all seasons. Its influence on experiments 3 to 5 was not tested. Count effects by season are part of the same approach.
+- Before the wrong call, batters swing 2.0 points less than the simulation expects. The cause is not known.
+- The revised model ignores the pitcher's hand. From the mix of hands, this could shift the tests by −0.1 to +0.3 points.
 - Umpires are not identified, so a batter's prior knowledge of the umpire's zone is not separated from his reaction to the call.

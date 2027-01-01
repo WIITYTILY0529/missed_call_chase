@@ -217,7 +217,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 - It is an individual calibration: with few pitches the term goes to 0 and the batter gets the league effect; with many he gets nearly his own.
 - With separate responses at 0, 1 and 2 strikes, the possible overlap is with the batter's level. Fitting them together and pulling the responses towards 0 splits each difference between them instead of adding it twice. The gain of +0.46 was measured on unseen games with that setup.
 
-### Agreed approach for the revised model, not built
+### Agreed approach for the revised model
 
 Accepted by the user:
 
@@ -570,4 +570,4 @@ With everything held equal, by pitch group and edge (average of both sides):
 - **Reason:** a foul is a swing. If a wrong call makes batters swing more, it also makes more fouls, and a model that raises its expectation for them would hide part of the effect.
 - **Cost:** plate appearances in which the batter was already swinging more are no longer adjusted for.
 
-All features are decided. The revised model is specified in [PLAN.md](PLAN.md), amendment 6.
+All features are decided. The revised model is specified in [PLAN.md](PLAN.md), amendment 6. It is built and gains 2.79 points of R² over the old one; results are in the [README](../README.md#revised-model-of-expected-swings).

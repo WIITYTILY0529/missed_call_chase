@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: revised model built, experiments 3 to 5 run again
+
+- Model committed before comparison (`3acc1e7`); bias committed before the experiments (`a1fc306`). R2 27.1% against 24.3%. All three checks passed.
+- Corrected results: own average +0.94, same game +0.95, same edge +3.41 (experiment 3); +4.66 and +2.17 (4); +9.75 and +9.27 (5). Holm over 16 tests.
+- Pre-call check: -2.04 points (-2.66 with the old model). Same-handed pitchers: 40.5% after wrong calls, 45.6% elsewhere.
+
 ## 2027-01-01: revised model approved
 
 - Extra fouls removed by the user; all features are decided. Plan approved and written as amendment 6 before running.

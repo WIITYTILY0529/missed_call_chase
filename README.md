@@ -4,6 +4,8 @@ Tests whether batters swing more often at out-of-zone pitches after an incorrect
 
 **Key result:** after a ball is wrongly called a strike, batters chase later pitches near that spot more. Compared with the same kind of taken pitch correctly called a ball, they swing 10.2 percentage points more often at out-of-zone pitches within 3 inches of it (95% CI 8.6 to 11.6), 7.3 points at 3–6 inches, 6.0 at 6–12 inches, and no more beyond 12 inches (`outputs/tables/distance_results.csv`).
 
+**With a better model of expected swings** the pattern stays and most effects shrink a little: 9.3 points within 3 inches (95% CI 7.8 to 10.5) and zero beyond 12 inches. See [Revised model](#revised-model-of-expected-swings). The numbers in the rest of this section come from the first model.
+
 ![Chasing by distance from the taken pitch](outputs/figures/distance_effect.png)
 
 By direction, the difference is 5.2 points at the same edge (95% CI 4.7 to 5.6) and −0.1 at other edges (`outputs/tables/same_take_results.csv`).
@@ -82,6 +84,35 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
+
+### Revised model of expected swings
+
+After each input was checked on its own ([docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md)), the model was rebuilt and experiments 3 to 5 were run again with the same groups and metrics ([docs/PLAN.md](docs/PLAN.md), amendment 6).
+
+- **Added:** count effect by season, the batter's own response at 0, 1 and 2 strikes and at each edge, and pitch group (fastball, breaking ball, offspeed) by location.
+- **Removed:** speed, same-handedness and extra two-strike fouls.
+- **Accuracy on unseen games:** R² 27.1% against 24.3%, a gain of 2.79 points (95% CI 2.68 to 2.91; `outputs/tables/revised_model/model_comparison.csv`). The largest average error at any count in any season fell from 2.06 to 0.78 points.
+
+Extra swings after a wrong strike, in points, after bias correction (95% CI; `outputs/tables/revised_model/results.csv`):
+
+| Test | Old model | Revised model | Revised, before bias correction |
+| --- | --- | --- | --- |
+| 3. Against his own count-corrected average | +0.97 (0.69 to 1.25) | +0.94 (0.66 to 1.22) | +0.24 (−0.04 to 0.50) |
+| 3. Same game | +0.93 (0.64 to 1.22) | +0.95 (0.64 to 1.26) | +0.42 (0.31 to 0.87) |
+| 3. Same edge minus other edges | +4.36 (3.84 to 4.88) | +3.41 (2.93 to 3.89) | +3.34 (2.85 to 3.80) |
+| 4. Wrong strike minus correct ball, same edge | +5.68 (5.23 to 6.13) | +4.66 (4.23 to 5.08) | +4.19 (3.76 to 4.60) |
+| 4. All later pitches | +2.44 (2.15 to 2.72) | +2.17 (1.89 to 2.44) | +1.70 (1.44 to 1.99) |
+| 5. Within 3 inches | +10.6 (9.2 to 12.1) | +9.7 (8.3 to 11.2) | +9.3 (7.8 to 10.5) |
+| 5. Within 3 inches minus beyond 12 | +10.2 (8.6 to 11.7) | +9.3 (7.8 to 10.8) | +9.3 (7.7 to 10.6) |
+
+![Old and revised model](outputs/figures/revised_model/old_and_revised.png)
+
+- All 7 tests have Holm-corrected p below 10⁻⁸ over the 16 tests run so far. That says little about the problems below, which a p-value does not measure.
+- **By distance:** +9.7, +6.9, +5.5 and +0.5 points at 0–3, 3–6, 6–12 and beyond 12 inches.
+- **Against his own average, the result rests on the bias correction:** the interval before it includes zero.
+- **The pre-call check still fails.** Before the wrong call, batters swing 2.0 points less than the simulation expects (95% CI 1.7 to 2.4; 2.7 with the old model).
+- **By season**, the decline against his own average is flatter: +1.46 in 2015 to +0.55 in 2025, against +1.87 to +0.01 with the old model.
+- **Pitcher hand**, which the model ignores: 40.5% of pitches after wrong calls come from same-handed pitchers, against 45.6% of the others. Multiplied by the measured gaps by hand, this could shift the tests by −0.1 to +0.3 points (`hand_mix.csv`, `hand_shift.csv`).
 
 ### By distance from the taken pitch
 
@@ -189,6 +220,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\plot_feature_evidence.py
 .\.venv\Scripts\python.exe scripts\season_check.py
 .\.venv\Scripts\python.exe scripts\plot_season_check.py
+.\.venv\Scripts\python.exe scripts\revised_model\compare_models.py
+.\.venv\Scripts\python.exe scripts\revised_model\simulate.py
+.\.venv\Scripts\python.exe scripts\revised_model\run.py
+.\.venv\Scripts\python.exe scripts\revised_model\hand_mix.py
+.\.venv\Scripts\python.exe scripts\revised_model\plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level.py
 .\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level_plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\02_count_batter.py
@@ -251,6 +287,12 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_feature_evidence.py` | Draws its figure |
 | `scripts/season_check.py` | Predicted against actual season chase rates |
 | `scripts/plot_season_check.py` | Draws its figure |
+| `src/missed_call_chase/revised.py` | Revised model of expected swings |
+| `scripts/revised_model/compare_models.py` | Old against revised model on unseen games |
+| `scripts/revised_model/simulate.py` | Bias of experiments 3 to 5 with the revised model, and its check |
+| `scripts/revised_model/run.py` | Experiments 3 to 5 with the revised model |
+| `scripts/revised_model/hand_mix.py` | Mix of pitcher hands after wrong calls and elsewhere |
+| `scripts/revised_model/plot.py` | Draws old and revised results |
 | `scripts/feature_verification/01_batter_level.py` | Checks of the batter's level: split half, shuffled labels, level models |
 | `scripts/feature_verification/01_batter_level_plot.py` | Draws their figures |
 | `scripts/feature_verification/02_count_batter.py` | Checks of batters' own count habits |
@@ -276,11 +318,12 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 
 ## Limitations
 
+- The revised model was designed after the earlier results, on the same seasons. It is a recheck, not independent confirmation.
 - About two thirds of the result against the batter's own average comes from the bias correction, which rests on a simulation that does not reproduce how batters swung before the wrong call.
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - The expected swing rate is only partly batter-specific. A batter's level, two-strike response, zone height and batting side are his own, but the effects of count (apart from the two-strike response), location, pitch type, speed, same-handedness and extra fouls are the same for every batter. A batter who chases low pitches or sliders unusually often is therefore misjudged on them. Batters do have such habits by edge (see [feature verification](docs/FEATURE_VERIFICATION.md#04-location)). Whether they affect the results was not checked; they matter most for the comparisons by edge and distance.
 - The pre-call check is not expected to give exactly zero: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
-- The model uses one league count effect for 2015–2025, but the effect drifts. Part of the decline by season in the comparison with the batter's own average could come from this; it was not tested.
+- The model uses one league count effect for 2015–2025, but the effect drifts. Part of the decline by season in the comparison with the batter's own average could come from this; the decline is flatter in the revised model, which has one effect per season, but other inputs changed too.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - The Statcast `umpire` column is empty in the seasons checked (2015, 2019 and 2025), so umpires are not controlled for.
 
