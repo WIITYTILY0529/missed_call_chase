@@ -10,7 +10,7 @@ Data: MLB regular seasons 2015–2025, 3,721,545 out-of-zone pitches. "Swing" me
 
 - **Zone:** 17-inch plate and the batter's season-average top and bottom, plus the 1.45-inch ball radius.
 - **Expected swing:** linear regression on count, batter-season, the batter's own two-strike response, pitch location, type, speed, handedness and two-strike fouls. Predictions never use the same game.
-- **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all tests run so far (9 for experiments 1–5, 16 with the revised model).
+- **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all tests run so far (9 for experiments 1–5, 16 with the revised model, 17 with the stricter experiment 5).
 - **Bias correction (experiments 3–5):** a wrong call needs a taken pitch, which happens more on days when the batter swings less. PAs simulated with no effect measure the resulting bias.
 
 ## 1. Does count change chasing?
@@ -111,3 +111,21 @@ Experiments 4 and 5 were repeated without a model by exact matching on count and
 - **Checks:** lower error than the old model, average error under 1 point at every count and season, corrected simulation error at most 0.10 points: all passed before the results were seen.
 - **Against it:** the pre-call check still fails (−2.0 points), and the comparison with the batter's own average includes zero before bias correction. Pitcher hand, left out of the model, could shift the tests by −0.1 to +0.3 points.
 - **Source:** `outputs/tables/revised_model/`, `outputs/figures/revised_model/old_and_revised.png`
+
+## Experiment 5 without borderline later pitches
+
+- **Question (the user's):** does the extra chasing within 3 inches come from later pitches that look like strikes?
+- **Change:** only later pitches more than 1 inch outside the zone. 4,284 of 5,389 pitches after wrong strikes remain.
+- **Result**, points after bias correction (95% CI):
+
+| Distance | More than 1 inch outside | All out-of-zone pitches |
+| --- | --- | --- |
+| 0–3 inches (test) | +9.6 (7.9 to 11.2) | +9.7 (8.3 to 11.2) |
+| 3–6 inches | +7.6 (6.4 to 8.7) | +6.9 (5.9 to 8.0) |
+| 6–12 inches | +5.0 (4.3 to 5.7) | +5.5 (4.9 to 6.2) |
+| Beyond 12 inches | +0.5 (0.2 to 0.8) | +0.5 (0.1 to 0.8) |
+
+- **Paired difference within 3 inches**, strict minus all, before bias correction: −0.2 points (−0.9 to 0.6).
+- Later pitches at most 1 inch outside show +9.9 points (6.6 to 13.0), before bias correction.
+- **Limit:** zone height and pitch location are measured with error, so a few pitches over 1 inch outside may still have touched the zone.
+- **Source:** `outputs/tables/revised_model/strict_distance_results.csv`, [PLAN.md](PLAN.md) amendment 7

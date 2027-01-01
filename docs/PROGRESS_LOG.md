@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: experiment 5 without borderline later pitches
+
+- Asked by the user. Design committed first (`2285bbc`); corrected simulation error -0.01 points. Only later pitches more than 1 inch outside: +9.55 points within 3 inches (7.91 to 11.19), against +9.75. Holm over 17 tests.
+
 ## 2027-01-01: revised model built, experiments 3 to 5 run again
 
 - Model committed before comparison (`3acc1e7`); bias committed before the experiments (`a1fc306`). R2 27.1% against 24.3%. All three checks passed.

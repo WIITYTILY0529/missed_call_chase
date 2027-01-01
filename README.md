@@ -109,6 +109,7 @@ Extra swings after a wrong strike, in points, after bias correction (95% CI; `ou
 
 - All 7 tests have Holm-corrected p below 10⁻⁸ over the 16 tests run so far. That says little about the problems below, which a p-value does not measure.
 - **By distance:** +9.7, +6.9, +5.5 and +0.5 points at 0–3, 3–6, 6–12 and beyond 12 inches.
+- **Borderline later pitches do not explain it.** Counting only later pitches more than 1 inch outside the zone, the effect within 3 inches is +9.6 points (95% CI 7.9 to 11.2; Holm-corrected p < 10⁻²⁸ over 17 tests) against +9.7 with all of them (`strict_distance_results.csv`).
 - **Against his own average, the result rests on the bias correction:** the interval before it includes zero.
 - **The pre-call check still fails.** Before the wrong call, batters swing 2.0 points less than the simulation expects (95% CI 1.7 to 2.4; 2.7 with the old model).
 - **By season**, the decline against his own average is flatter: +1.46 in 2015 to +0.55 in 2025, against +1.87 to +0.01 with the old model.
@@ -223,6 +224,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\revised_model\compare_models.py
 .\.venv\Scripts\python.exe scripts\revised_model\simulate.py
 .\.venv\Scripts\python.exe scripts\revised_model\run.py
+.\.venv\Scripts\python.exe scripts\revised_model\strict_distance.py
 .\.venv\Scripts\python.exe scripts\revised_model\hand_mix.py
 .\.venv\Scripts\python.exe scripts\revised_model\plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level.py
@@ -291,6 +293,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/revised_model/compare_models.py` | Old against revised model on unseen games |
 | `scripts/revised_model/simulate.py` | Bias of experiments 3 to 5 with the revised model, and its check |
 | `scripts/revised_model/run.py` | Experiments 3 to 5 with the revised model |
+| `scripts/revised_model/strict_distance.py` | Experiment 5 without later pitches within 1 inch of the zone, with its bias check |
 | `scripts/revised_model/hand_mix.py` | Mix of pitcher hands after wrong calls and elsewhere |
 | `scripts/revised_model/plot.py` | Draws old and revised results |
 | `scripts/feature_verification/01_batter_level.py` | Checks of the batter's level: split half, shuffled labels, level models |
