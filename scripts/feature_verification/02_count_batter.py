@@ -51,10 +51,11 @@ def table(pairs, code, W):
     return pd.DataFrame(rows)
 
 
-def fit_profiles(n, s, unit_batter, unit_season, sigma2, groups):
+def fit_profiles(n, s, unit_batter, unit_season, sigma2, groups, taus=None):
     """Batter-season levels and batters' own count deviations, each shrunk, by alternating until stable.
 
     n, s: pitches and summed residuals by batter-season and count. groups: counts sharing one deviation.
+    taus: optional list that receives the variance of true deviations for each group.
     """
     nb, N = unit_batter.max() + 1, n.sum(1)
     dev = np.zeros((nb, 12))
@@ -63,11 +64,15 @@ def fit_profiles(n, s, unit_batter, unit_season, sigma2, groups):
     for _ in range(20 if groups else 1):
         level = shrunk_level(n, s, N, dev[unit_batter], unit_season, sigma2)
         rest = sbc - by(n * level[:, None])
+        found = []
         for g in groups:
             size = nbc[:, g].sum(1)
             raw = np.divide(rest[:, g].sum(1), size, out=np.zeros(nb), where=size > 0)
             tau = shrink_variance(size * raw**2, size, np.ones(nb), sigma2)
             dev[:, g] = (raw * tau * size / (tau * size + sigma2))[:, None]
+            found.append(tau)
+    if taus is not None:
+        taus.append(found)
     return shrunk_level(n, s, N, dev[unit_batter], unit_season, sigma2), dev
 
 

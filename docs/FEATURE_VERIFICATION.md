@@ -155,3 +155,23 @@ Proposed by the user: use the league's count effect of the matching season inste
 - **Checks planned:** R² on unseen games and error by count within each season, old against new; new bias simulations; then experiments 3, 4 and 5 rerun with the same groups, metrics and seed. The present results stay as the baseline.
 - **Multiple testing:** the reruns contain 7 tests, so the Holm correction would go from 9 to 16.
 - **Agent's expectations:** about 0.02 points of R² gained; a flatter decline by season in experiment 3, with the all-season average moving by less than 0.2 points; little change in experiments 4 and 5.
+
+## 03. Batter's two-strike response
+
+**Question (the user's):** is swinging with two strikes more important and more batter-specific than at other counts? If not, giving only two strikes a batter-specific term overstates it.
+
+### Design, written before running
+
+Same pitches, adjustments and unseen games as check C of feature 02. Every version has the batter's level, the league's count effects and the pitch.
+
+| Check | Method |
+| --- | --- |
+| A. One group at a time | Give batters their own response in one group of counts only, pulled towards 0 as usual, and measure the R² gained over having none. Groups: 0, 1 or 2 strikes; 0, 1, 2 or 3 balls; each of the 12 counts alone. The spread of true responses (SD) is estimated in the same fit |
+| B. Against two strikes | Gain with two strikes minus the gain with each other group, in the same 1,000 batter resamples. Main comparisons: 0 strikes and 1 strike |
+| C. Is two strikes enough? | Gain of separate responses at 0, 1 and 2 strikes, and at all 12 counts, over two strikes only |
+
+**Decision rule:** two strikes is more batter-specific if its gain is above both 0 strikes and 1 strike with 95% intervals excluding 0. If either interval includes 0 or favours the other group, the present form singles out two strikes without support.
+
+Each response is measured against the batter's level at his other counts, so a batter who adds more with two strikes also looks low with none. The groups overlap in what they capture.
+
+Agent's expectation: two strikes gains most, 0 strikes comes close behind, and 1 strike is far lower.
