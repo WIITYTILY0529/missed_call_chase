@@ -28,7 +28,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 - The increase is at the edge where the wrong call was made. It does not appear when the same kind of taken pitch was correctly called a ball: the difference is 5.19 points (95% CI 4.73 to 5.62).
 - It falls with distance from the wrongly called pitch: +10.21 points within 3 inches, none beyond 12 inches.
 - Swings before the wrong call do not match the simulation, so the size is less certain than the interval suggests.
-- With the revised model (R² 27.1% against 24.3% on unseen games) the pattern holds and most effects are about 10–20% smaller: +9.7 points within 3 inches, +4.7 at the same edge, +0.9 against his own average (after bias correction).
+- With the revised model (R² 27.1% against 24.3% on unseen games) the pattern holds; the effects by edge and distance are 8–22% smaller and the two against his own average and the same game barely change: +9.7 points within 3 inches, +4.7 at the same edge, +0.9 against his own average (after bias correction).
 - Numbers and their source files are in the [README](../README.md#results).
 
 ## Open
