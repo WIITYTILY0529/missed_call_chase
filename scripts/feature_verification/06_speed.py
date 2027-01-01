@@ -71,7 +71,8 @@ def slopes(y, X, clusters):
     return b, np.sqrt(np.diag(inv @ V @ inv))
 
 
-def load(pitches):
+def with_pitcher(pitches):
+    """Comparison pitches of the three groups, with pitcher and two-strike fouls."""
     d = analysed(load_all(ROOT, SEASONS))
     d = d[d["status"].eq(COMPARISON)].reset_index(drop=True)
     m = SamePA(d, np.zeros(len(d), int))
@@ -85,11 +86,16 @@ def load(pitches):
     d = d.merge(who, on=["pa", "pitch_number"], validate="one_to_one")
     assert len(d) == n
     d["group"] = np.array([GROUP[t] for t in TYPES])[d["type_code"]]
-    d = d[d["group"].lt(3)]
+    return d[d["group"].lt(3)].reset_index(drop=True)
+
+
+def load(pitches):
+    d = with_pitcher(pitches)
+    n = len(d)
     for _ in range(2):  # averages again after far-off speeds are gone
         g = d.groupby(["pitcher", "season", "type_code"])["release_speed"]
         d = d[g.transform("size").ge(MIN_PITCHES) & (d["release_speed"] - g.transform("mean")).abs().le(MAX_GAP)]
-    print(f"pitches {n:,}, used {len(d):,}")
+    print(f"pitches in the three groups {n:,}, used {len(d):,}")
     return d.reset_index(drop=True)
 
 

@@ -482,4 +482,22 @@ Step 4 by edge:
 
 ## 07. Same-handedness
 
-**Removed from the revised model without checks (the user's decision).** In the present model batters chase 1.2 points more (1.0 to 1.4) against a pitcher of the same hand, and removing the input costs 0.01 points of R² (`outputs/tables/feature_effects.csv`, `feature_importance.csv`). Whether the effect differs by pitch group or location was not tested, so a larger effect for some pitches is not ruled out.
+The user first removed this input without checks, then asked for the comparison below. In the present model batters chase 1.2 points more (1.0 to 1.4) against a pitcher of the same hand, and removing the input costs 0.01 points of R² (`outputs/tables/feature_effects.csv`, `feature_importance.csv`).
+
+### Design, written before running
+
+**Question (the user's):** does the same batter chase differently depending on the pitcher's hand?
+
+Same pitches as the other features, in the three pitch groups. Same hand means the pitcher throws with the hand on the side the batter bats from.
+
+| Check | Method |
+| --- | --- |
+| A. Same batter, league average | Change in swing rate against same-handed pitchers: raw; within batter, season and batting side; then also with batter by edge, batter by strikes, count by season, location (180) by count, pitch group by location (36) and extra fouls held equal. For right- and left-handed batting sides separately and their plain average. Also by pitch group and edge |
+| B. Batter's own gap | Each batter's gap with the same controls. Half-to-half and season-to-season correlation and spread of true gaps, at least 50 pitches against each hand on both sides. 1,000 batter resamples |
+| C. Accuracy | Gain in R² on unseen games from (1) the batter's own gap on top of his own edges, and (2) letting the league's hand effect differ by pitch group and edge, or by pitch group and location (36), on top of pitch group by location |
+
+- **Why both sides are averaged:** right-handed batters meet right-handed pitchers as "same hand", left-handed batters meet left-handed ones. If right-handed pitchers as a group draw more chases for any other reason, it raises one gap and lowers the other by the same amount, so the average removes it.
+- 95% intervals in A come from standard errors clustered by pitcher and batter; in C from 1,000 batter resamples.
+- **Check of the method for B:** simulated swings with true gaps of 1.2 points on average and an SD of 3.0 between batters.
+
+Agent's expectations: the average stays near 1 point; the gap differs by pitch group and edge, largest for breaking balls away. Batters' own gaps repeat weakly (under 0.4 between seasons) and gain under 0.1 points of R².
