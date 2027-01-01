@@ -25,5 +25,5 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 ## Open
 
-- The league's count effect drifts over 2015–2025 and the model uses one for all seasons. Its influence on experiments 3 to 5 was not tested.
+- The league's count effect drifts over 2015–2025 and the model uses one for all seasons. Its influence on experiments 3 to 5 was not tested. A version with count effects by season is proposed in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#proposed-model-change-not-built) and waits for the user's go-ahead.
 - Umpires are not identified, so a batter's prior knowledge of the umpire's zone is not separated from his reaction to the call.

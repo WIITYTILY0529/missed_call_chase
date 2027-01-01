@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: count effects by season proposed
+
+- The user proposed using the league's count effect of the matching season in the expected swing rate. The design, and how the count effect is separated from location and pitch type, are recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md). Nothing was built or run.
+
 ## 2027-01-01: feature verification 02, count
 
 - Requested by the user: is the swing rate by count a batter's own characteristic, and is the league's rate by count reliable from year to year? Design committed before the run (`0a03e31`).

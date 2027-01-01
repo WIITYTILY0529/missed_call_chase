@@ -138,3 +138,20 @@ All 12 counts add 0.16 (0.14 to 0.19) to the two-strike response. Giving batters
 - Check C leaves out position along the edge, so its R² is not comparable with the 24.3% of experiment 5's model.
 
 **Source:** `scripts/feature_verification/02_count_batter.py`, `02_count_league.py`, `outputs/tables/feature_verification/02_count/`
+
+### How the count effect is separated from location and pitch type
+
+All inputs are fitted in one regression, so the count effect is the difference between counts for the same batter-season on pitches of the same location group, type, speed, handedness and extra fouls. This works because every location and type is thrown at many counts.
+
+- **Example, 0-2 against 0-0, all seasons:** the raw gap is 34.1% − 14.8% = +19.3 points. Different pitches and batters at 0-2 account for −4.6, which leaves an adjusted effect of +23.9.
+- **Shown as a rate:** overall swing rate + effect − average effect over all pitches = 28.0 + 23.9 − 13.6 = 38.3%. The average is taken out only for display. In the model, the batter's level is set at 0-0 and the effect is added directly; subtracting the average from both would give the same expected swings.
+- **What can remain in it:** pitch differences that are not measured here (movement, or distance within a band), and any count effect that differs by pitch type. The count × location correction handles differences by location. Whether one is needed for pitch type was not checked.
+
+### Proposed model change, not built
+
+Proposed by the user: use the league's count effect of the matching season instead of one for 2015–2025.
+
+- **Form:** 11 count effects per season (121 in total), adjusted as above, not raw swing rates, which would count location and pitch type twice. Everything else stays as it is, including the pooled count × location correction.
+- **Checks planned:** R² on unseen games and error by count within each season, old against new; new bias simulations; then experiments 3, 4 and 5 rerun with the same groups, metrics and seed. The present results stay as the baseline.
+- **Multiple testing:** the reruns contain 7 tests, so the Holm correction would go from 9 to 16.
+- **Agent's expectations:** about 0.02 points of R² gained; a flatter decline by season in experiment 3, with the all-season average moving by less than 0.2 points; little change in experiments 4 and 5.
