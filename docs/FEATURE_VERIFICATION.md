@@ -126,7 +126,7 @@ All 12 counts add 0.16 (0.14 to 0.19) to the two-strike response. Giving batters
 ### Reading
 
 - **Question 1:** batters have their own count habits beyond their overall level, clearest with no strikes and with two. They are a small part of the accuracy next to the league's count effect.
-- **Question 2:** the league's effect is reliable from one season to the next, but it drifts over a decade. The model uses one count effect for 2015–2025.
+- **Question 2:** the league's effect changes little from one season to the next (0.46 points per count), but it drifts over a decade. The model uses one count effect for 2015–2025.
 - **Possible consequence, not tested:** pitches after a wrong strike come at higher strike counts. With one count effect for all seasons, expected swings there are somewhat too low in early seasons and too high in late ones. Part of the decline by season in experiment 3 (+1.87 in 2015 to +0.01 in 2025) could come from this. The all-season averages should be affected less, because the errors have opposite signs.
 - Against the agent's expectations: all 12 counts added more than expected (0.16, not under 0.1), the league moved less per year (0.46, not about 1), and last season's effects lost slightly more than expected (0.013, not under 0.01).
 
