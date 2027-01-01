@@ -75,7 +75,8 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain.
 - The count was checked too. Batters have their own count habits, which repeat from season to season (correlation 0.64 with two strikes), and the league's effect moves 0.5 points a year on average. It drifts, though: the gap between two-strike counts and 0-0 fell from 29.3 points in 2015 to 24.8 in 2025, while the model uses one effect for all seasons.
 - The batter's own two-strike response adds 0.30 points of R², more than his own response with no strikes (0.26) or one (0.08). Separate responses at 0, 1 and 2 strikes would add 0.46; the model does not have them.
-- Batters also have their own edges. They repeat from season to season (correlation 0.58 to 0.74), and adding them would gain 1.22 points of R², four times the two-strike response. The model does not have them either. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
+- Batters also have their own edges. They repeat from season to season (correlation 0.58 to 0.74), and adding them would gain 1.22 points of R², four times the two-strike response. The model does not have them either.
+- The effect of pitch type depends on location: batters leave breaking and offspeed pitches above the zone far more often than the model expects. Letting it differ by location would gain 1.61 points of R² over one value for each of three pitch groups. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -198,6 +199,10 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\feature_verification\04_location_form.py
 .\.venv\Scripts\python.exe scripts\feature_verification\04_location_plot.py
 .\.venv\Scripts\python.exe scripts\feature_verification\04_location_values_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\05_pitch_type_batter.py
+.\.venv\Scripts\python.exe scripts\feature_verification\05_pitch_type_league.py
+.\.venv\Scripts\python.exe scripts\feature_verification\05_pitch_type_form.py
+.\.venv\Scripts\python.exe scripts\feature_verification\05_pitch_type_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -250,6 +255,11 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/feature_verification/04_location_league.py` | Checks of the league's location values by season |
 | `scripts/feature_verification/04_location_form.py` | Checks of finer location groups |
 | `scripts/feature_verification/04_location_plot.py`, `04_location_values_plot.py` | Draw their figures |
+| `scripts/feature_verification/pitch_groups.py` | The three pitch groups: fastball, breaking ball, offspeed |
+| `scripts/feature_verification/05_pitch_type_batter.py` | Checks of batters' own pitch-type habits |
+| `scripts/feature_verification/05_pitch_type_league.py` | League values by season, and the split into count, type and location |
+| `scripts/feature_verification/05_pitch_type_form.py` | Checks of finer pitch-type effects |
+| `scripts/feature_verification/05_pitch_type_plot.py` | Draws their figures |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations

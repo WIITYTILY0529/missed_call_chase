@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 05, pitch type
+
+- Three groups (fastball, breaking ball, offspeed) chosen by the user; design committed first (`129b661`). Checks A to C, and D for the user's question on separating count, type and location.
+- Own habits gain 0.36 points of R2, 0.16 after edges. Letting the group effect differ by location gains 1.61. Pitcher's counts against 0-0: +18.4 raw, of which count +20.8, type +1.4, location -4.2. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#05-pitch-type).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: 180 location regions added to the agreed approach
 
 - Agreed by the user. Nothing was built. Next: feature 05, pitch type.

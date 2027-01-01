@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type + speed + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed)** + speed + same hand + extra fouls, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -327,3 +327,85 @@ Same pitches as the other features. The starting point is the present model with
 | D. Separation (the user's question) | Breaking and offspeed pitches are thrown outside the zone more in pitcher's counts to get a chase. How much of a raw gap is count, type or location? | Mix of groups and distance by count. Then split raw gaps in swing rate into the parts due to each input, from one regression in which all inputs are fitted together: pitcher's counts (0-1, 0-2, 1-2) against 0-0, and breaking and offspeed against fastball | None; descriptive |
 
 Agent's expectations: A real but smaller than edges (under 1.22 points), and smaller again after edges. B steady. C: 3 groups lose under 0.05 points against 12 types, and group by location gains most. D: pitches in pitcher's counts are further outside, which hides part of the count effect.
+
+### Results
+
+**A. Batters' own pitch-type habits** (95% CI):
+
+| Group | Half to half, career | Season to season | Spread of true habits, SD in points |
+| --- | --- | --- | --- |
+| Fastball | 0.66 (0.63 to 0.68) | 0.57 (0.54 to 0.60) | 2.5 |
+| Breaking ball | 0.66 (0.63 to 0.68) | 0.54 (0.51 to 0.58) | 3.4 |
+| Offspeed | 0.54 (0.50 to 0.58) | 0.39 (0.35 to 0.44) | 3.4 |
+
+| Batter's own response added (R² of the starting point 22.41%) | Gain in R², points |
+| --- | --- |
+| By pitch group | +0.36 (0.32 to 0.40) |
+| By edge | +1.23 (1.14 to 1.32) |
+| By pitch group, on top of edge | +0.16 (0.14 to 0.18) |
+| Another batter's pitch-group values | −0.47 on average, all 1,000 shuffles between −0.57 and −0.38 (p = 0.001) |
+
+![Habits](../outputs/figures/feature_verification/05_pitch_type/A_batter_habits.png)
+
+**B. League by season**, points above a fastball:
+
+| Group | Pooled | 2015 | 2025 | Lowest and highest season | Average yearly change | Cochran's Q, Holm p |
+| --- | --- | --- | --- | --- | --- | --- |
+| Breaking ball | +8.8 | +8.9 | +9.4 | 7.7 and 9.9 | 0.71 | 0.0002 |
+| Offspeed | +11.2 | +13.1 | +11.5 | 10.1 and 13.1 | 0.78 | < 0.0001 |
+
+Last season's values lose 0.01 points of R²; no pitch-type values would lose 1.13. Sweepers went from 0.1% to 8.5% of these pitches, but they stay inside the breaking-ball group.
+
+![League by season](../outputs/figures/feature_verification/05_pitch_type/B_league_by_season.png)
+
+**C. Form.** Change in R² against three groups with one value each, points:
+
+| Form | Gain |
+| --- | --- |
+| 12 types, one value each | +0.19 (0.17 to 0.20) |
+| Group by strikes | +0.09 (0.08 to 0.10) |
+| Group by count | +0.10 (0.08 to 0.11) |
+| Group by edge | +1.21 (1.16 to 1.26) |
+| Group by count and edge | +1.50 (1.44 to 1.55) |
+| Group by location (36) | +1.61 (1.55 to 1.66) |
+
+Actual minus expected swing rate with one value per group, points:
+
+| Group | Inside | Away | High | Low | 0 strikes | 1 strike | 2 strikes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Fastball | +2.6 | −0.5 | +3.5 | −8.2 | +1.2 | −0.4 | −1.7 |
+| Breaking ball | −5.8 | −1.3 | −18.9 | +5.2 | −2.2 | +0.5 | +1.9 |
+| Offspeed | −8.5 | +4.2 | −20.2 | −0.4 | −1.1 | +0.2 | +0.6 |
+
+![Form](../outputs/figures/feature_verification/05_pitch_type/C_form.png)
+
+**D. Separation.** Breaking and offspeed pitches are 39.8% of out-of-zone pitches at 0-0, 50.1% at 0-1, 55.4% at 0-2 and 56.7% at 1-2. The average pitch is 5.7 inches outside at 0-0 and 8.4 at 0-2. Raw gaps in swing rate, split by input (points):
+
+| Comparison | Raw gap | Count | Pitch type | Location | Speed, hand, fouls | Batters and rest |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pitcher's counts against 0-0 | +18.4 | +20.8 | +1.4 | −4.2 | +0.3 | +0.2 |
+| Breaking ball against fastball | +6.6 | +2.6 | +8.7 | −4.5 | −0.4 | +0.2 |
+| Offspeed against fastball | +10.4 | +3.2 | +11.2 | −3.5 | −0.5 | +0.0 |
+
+![Separation](../outputs/figures/feature_verification/05_pitch_type/D_separation.png)
+
+### Reading
+
+- **A counts against the present form, by a small margin.** Habits by pitch group repeat, but more than half of their gain overlaps with the batter's own edges (0.36 alone, 0.16 after edges).
+- **B:** the league's values differ between seasons by more than sampling error, but last season's do almost as well.
+- **C counts against one value per group.** Batters swing far less at breaking and offspeed pitches above the zone than the model expects, and more at breaking balls below it. Three groups lose 0.19 points against 12 types; letting the three groups differ by location gains 1.61.
+- **D:** the count part is not pitch selection in disguise. Selection by type adds 1.4 points to the raw gap of pitcher's counts, and throwing further outside hides 4.2.
+- Against the agent's expectations: A and the form that gains most as expected. The loss from using three groups was larger than expected (0.19, not under 0.05).
+
+### Limits
+
+- The split in D assumes that effects add up. By count this nearly holds (+0.10 in C); by edge it does not.
+- The pitcher's intent is not recorded. If breaking balls in pitcher's counts are better disguised or break more than the same pitch type at 0-0, that difference goes into the count effect.
+- High breaking and offspeed pitches are few and often mistakes, which may be why batters leave them.
+
+**Source:** `scripts/feature_verification/05_pitch_type_batter.py`, `05_pitch_type_league.py`, `05_pitch_type_form.py`, `outputs/tables/feature_verification/05_pitch_type/`
+
+### Additions to the revised model, not built
+
+- **Agreed:** three pitch groups in place of 12 types (chosen by the user).
+- **Proposed, not decided:** the league's pitch-group value differs by location group (36), and the batter's own response by pitch group.
