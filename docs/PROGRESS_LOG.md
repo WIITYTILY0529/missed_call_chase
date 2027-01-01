@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: approach for the revised model agreed
+
+- League count effects by season and batter responses at 0, 1 and 2 strikes, with the reason the responses do not count the league effect twice. Recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md). To be built after the other features are verified.
+
 ## 2027-01-01: feature verification 03, the two-strike response
 
 - The user asked for evidence that two strikes is more batter-specific than other counts. Design and decision rule committed before the run (`b5740af`).

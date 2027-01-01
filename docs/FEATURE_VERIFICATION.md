@@ -207,3 +207,22 @@ The largest gain from a single count is +0.184 at 0-0.
 - The effect on experiments 3 to 5 was not tested.
 
 **Source:** `scripts/feature_verification/03_two_strike_response.py`, `outputs/tables/feature_verification/03_two_strike_response/`
+
+### Why the batter's response does not count the league effect twice
+
+Raised by the user: the league's count effect is already in the model, so does a batter's own response add it again?
+
+- The batter's term is only his distance from the league effect. Judge at 1-2 in 2024: his own increase from 0-0 is +23.8, the league's is +26.9, and his term is −3.1. The model adds 26.9 − 3.1 = 23.8 once.
+- Before they are pulled towards 0, these distances average to zero over the league (weighted by each batter's amount of data), so they cannot change the league's count effect.
+- It is an individual calibration: with few pitches the term goes to 0 and the batter gets the league effect; with many he gets nearly his own.
+- With separate responses at 0, 1 and 2 strikes, the possible overlap is with the batter's level. Fitting them together and pulling the responses towards 0 splits each difference between them instead of adding it twice. The gain of +0.46 was measured on unseen games with that setup.
+
+### Agreed approach for the revised model, not built
+
+Accepted by the user:
+
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location + pitch type + speed + same hand + extra fouls, plus the count × location correction
+
+- Test the two changes one at a time and then together on unseen games.
+- Rerun experiments 3 to 5 once, on the combined version, after the bias simulations are redone. The present results stay as the baseline and the 7 reruns count in the Holm correction (16 in total).
+- Verification of the remaining features comes first, since it may suggest other changes.
