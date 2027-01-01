@@ -559,6 +559,6 @@ With everything held equal, by pitch group and edge (average of both sides):
 
 **Source:** `scripts/feature_verification/07_same_hand_league.py`, `07_same_hand_batter.py`, `07_same_hand_plot.py`, `outputs/tables/feature_verification/07_same_hand/`
 
-### Change to the revised model, proposed and not decided
+### Change to the revised model, not built
 
-Bring the input back in another form: the league's pitch-group value differs by location group (36) **and by same or opposite hand**. No own gap per batter.
+**Agreed:** same-handedness is removed from the revised model (the user's decision, after seeing these results). The agent's proposal, letting the league's pitch-group value differ by location group and by same or opposite hand (+1.65 points of R²), was not taken up. The revised model therefore expects the same swing rate against both pitcher hands at the same location and pitch group.

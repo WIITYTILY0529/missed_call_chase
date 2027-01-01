@@ -16,7 +16,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Feature verification 04, location (checks A to C) | Done |
 | Feature verification 05, pitch type in three groups (checks A to D) | Done |
 | Feature verification 06, speed | Done; removed from the revised model |
-| Feature verification 07, same-handedness | Done; removed by the user before the checks, a new form is proposed and not decided. Extra fouls not started |
+| Feature verification 07, same-handedness | Done; removed from the revised model. Extra fouls not started |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
@@ -30,6 +30,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 ## Open
 
+- The revised model will ignore the pitcher's hand, which changes chasing of inside and away pitches by 8 to 31 points. Its influence on experiments 4 and 5 was not tested.
 - The effect of pitch type depends on location, which the model ignores (1.61 points of R²). Its influence on the experiments was not tested.
 - Batters have their own location habits by edge, which the model ignores (1.22 points of R²). Their influence on experiments 4 and 5 was not tested.
 - Separate batter responses at 0, 1 and 2 strikes predict better than the two-strike response alone. The approach for a revised model is agreed and recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#agreed-approach-for-the-revised-model-not-built); it is not built.

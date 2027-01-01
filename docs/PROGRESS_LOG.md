@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: same-handedness stays out of the agreed approach
+
+- The user's decision after seeing the results of feature 07. Next: feature 08, extra two-strike fouls.
+
 ## 2027-01-01: feature verification 07, same-handedness
 
 - The user asked for the same batter against each pitcher hand, after first removing the input. Design committed first (`abc647f`).
