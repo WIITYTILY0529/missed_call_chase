@@ -72,7 +72,8 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - Most of the 0.836 comes from batters chasing at similar rates from year to year: repeating last season's rate does almost as well.
 - The experiments use the last version, because they compare a batter with his usual level that season. Its 0.997 is not a forecast.
 - On single pitches in unseen games, the model explains 20.95% of the variance in swinging, and 24.3% with the count × location correction. Evidence for each input is in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#evidence-for-the-inputs-of-the-expected-swing-model).
-- The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
+- The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain.
+- The count was checked too. Batters have their own count habits, which repeat from season to season (correlation 0.64 with two strikes), and the league's effect moves 0.5 points a year on average. It drifts, though: the gap between two-strike counts and 0-0 fell from 29.3 points in 2015 to 24.8 in 2025, while the model uses one effect for all seasons. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -185,6 +186,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\plot_season_check.py
 .\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level.py
 .\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\02_count_batter.py
+.\.venv\Scripts\python.exe scripts\feature_verification\02_count_league.py
+.\.venv\Scripts\python.exe scripts\feature_verification\02_count_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -228,6 +232,9 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_season_check.py` | Draws its figure |
 | `scripts/feature_verification/01_batter_level.py` | Checks of the batter's level: split half, shuffled labels, level models |
 | `scripts/feature_verification/01_batter_level_plot.py` | Draws their figures |
+| `scripts/feature_verification/02_count_batter.py` | Checks of batters' own count habits |
+| `scripts/feature_verification/02_count_league.py` | Checks of the league's count effect by season |
+| `scripts/feature_verification/02_count_plot.py` | Draws their figures |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations
@@ -236,6 +243,7 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 - Wrong and correct calls are not assigned at random. An umpire with a wide zone at one edge produces more wrong calls there, and a batter who already knows that may chase there regardless of this call. The umpire is not in the data.
 - The expected swing rate is only partly batter-specific. A batter's level, two-strike response, zone height and batting side are his own, but the effects of count (apart from the two-strike response), location, pitch type, speed, same-handedness and extra fouls are the same for every batter. A batter who chases low pitches or sliders unusually often is therefore misjudged on them. Whether this affects the results was not checked; it matters most for the comparisons by edge and distance.
 - The pre-call check is not expected to give exactly zero: its groups are defined by a call that comes later, and swing rates before the call are much lower than after it.
+- The model uses one league count effect for 2015–2025, but the effect drifts. Part of the decline by season in the comparison with the batter's own average could come from this; it was not tested.
 - The count check describes how swing rates differ by count. It does not show why, and unmeasured pitch differences may remain.
 - The Statcast `umpire` column is empty in the seasons checked (2015, 2019 and 2025), so umpires are not controlled for.
 

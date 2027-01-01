@@ -24,6 +24,8 @@ def correction(rest, cell, use):
 
 def compare(x, y, ok, code, W):
     """Correlation and covariance of x and y over rows `ok`; the first row of W is the estimate."""
+    if not ok.any():
+        return np.full(len(W), np.nan), np.full(len(W), np.nan)
     w = W[:, code[ok]]
     x, y, n = x[ok], y[ok], w.sum(1)
     mx, my = w @ x / n, w @ y / n

@@ -2,6 +2,13 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 02, count
+
+- Requested by the user: is the swing rate by count a batter's own characteristic, and is the league's rate by count reliable from year to year? Design committed before the run (`0a03e31`).
+- Batters: their own count deviations correlate 0.72 between halves and 0.64 between seasons with two strikes. All 12 counts add 0.16 points of R2 to the two-strike response.
+- League: 0.46 points of movement a year on average, 0.013 points of R2 lost with last season's effects, and a drift of the two-strike gap from 29.3 to 24.8 points, noticed after seeing the results. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: feature verification 01, the batter's level
 
 - Requested by the user: show that the season-by-season level explains swinging and is a characteristic of the batter. Design committed before the run (`c52c6e5`).

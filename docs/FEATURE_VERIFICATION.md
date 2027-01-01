@@ -84,3 +84,57 @@ Same pitches as feature 01. Location, pitch type, speed, handedness, extra fouls
 A and B are also given for counts grouped by strikes.
 
 Agent's expectations: batters do differ, mostly by strikes, with half-to-half correlations of 0.3 to 0.7; all 12 counts add under 0.1 points of R² to the two-strike response. League correlation above 0.99, with changes of about 1 point that are partly more than chance, and under 0.01 points of R² lost.
+
+### Results
+
+**A and B. Batters' own count deviations** (all counts in `A_batter_split_half.csv` and `B_batter_year_to_year.csv`; 95% CI):
+
+| Counts | Half to half, career | Season to season | Spread of true deviations, SD in points |
+| --- | --- | --- | --- |
+| 0 strikes | 0.71 (0.68 to 0.73) | 0.63 (0.60 to 0.66) | 3.2 |
+| 1 strike | 0.43 (0.39 to 0.46) | 0.40 (0.36 to 0.43) | 2.1 |
+| 2 strikes | 0.72 (0.69 to 0.74) | 0.64 (0.61 to 0.67) | 3.9 |
+| Single counts | 0.33 (1-1) to 0.72 (0-0) | 0.24 (1-1) to 0.63 (0-0) | 2.4 (1-1) to 5.0 (3-2) |
+
+Single counts exclude those with under 100 batters or pairs: 3-0 half to half, and 2-0, 3-0 and 3-1 season to season. The spread is from the half-to-half check.
+
+![Split half](../outputs/figures/feature_verification/02_count/A_batter_split_half.png)
+![Year to year](../outputs/figures/feature_verification/02_count/B_batter_year_to_year.png)
+
+**C. Batter models.** R² on unseen games, percentage points:
+
+| Batter's own count response | R² | Gain over none (95% CI) |
+| --- | --- | --- |
+| None: the league's count effect for everyone | 22.29 | |
+| Two strikes only, as in the model now | 22.59 | +0.30 (0.26 to 0.34) |
+| All 12 counts | 22.76 | +0.46 (0.42 to 0.52) |
+
+All 12 counts add 0.16 (0.14 to 0.19) to the two-strike response. Giving batters another batter's 12-count profile loses 0.47 on average (1,000 shuffles, all between −0.56 and −0.39; p = 0.001).
+
+![Batter models](../outputs/figures/feature_verification/02_count/C_batter_models.png)
+
+**D. League by season.**
+
+- Correlation with the season before, across the 12 counts: 0.998 to 1.000.
+- A count moves 0.46 points a year on average and 2.27 at most (3-0). Counts themselves range from 5.6% to 43.9%.
+- Using last season's count effects loses 0.013 points of R². Having no count effects would lose 5.7.
+- The movement is not all sampling error: Cochran's Q has Holm p < 0.05 at 8 of 12 counts (not at 0-1, 1-0, 1-1 and 2-0). The spread between seasons beyond sampling error is 0 to 1.2 points.
+- **Drift, noticed after seeing the results:** the average of the four two-strike counts minus 0-0 fell from 29.3 points in 2015 to 24.8 in 2025. 0-0 rose from 13.2% to 15.6% and 3-2 fell from 45.8% to 41.6%.
+
+![League by season](../outputs/figures/feature_verification/02_count/D_league_by_season.png)
+
+### Reading
+
+- **Question 1:** batters have their own count habits beyond their overall level, clearest with no strikes and with two. They are a small part of the accuracy next to the league's count effect.
+- **Question 2:** the league's effect is reliable from one season to the next, but it drifts over a decade. The model uses one count effect for 2015–2025.
+- **Possible consequence, not tested:** pitches after a wrong strike come at higher strike counts. With one count effect for all seasons, expected swings there are somewhat too low in early seasons and too high in late ones. Part of the decline by season in experiment 3 (+1.87 in 2015 to +0.01 in 2025) could come from this. The all-season averages should be affected less, because the errors have opposite signs.
+- Against the agent's expectations: all 12 counts added more than expected (0.16, not under 0.1), the league moved less per year (0.46, not about 1), and last season's effects lost slightly more than expected (0.013, not under 0.01).
+
+### Limits
+
+- A deviation is measured against the batter's own average, so a batter who is high at two strikes tends to be low at none. The rows are not independent pieces of evidence.
+- Batters with enough pitches at a count play more than average. Rare counts cover few batters.
+- Pitch differences within a location and pitch-type group, such as movement, are not removed.
+- Check C leaves out position along the edge, so its R² is not comparable with the 24.3% of experiment 5's model.
+
+**Source:** `scripts/feature_verification/02_count_batter.py`, `02_count_league.py`, `outputs/tables/feature_verification/02_count/`
