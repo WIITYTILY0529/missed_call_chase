@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location + **batter's own response at each of the 4 edges** + pitch type + speed + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type + speed + same hand + extra fouls, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -309,4 +309,4 @@ Agent's expectations: A repeats well and gains more than the count responses did
 ### Additions to the revised model, not built
 
 - **Agreed:** batter's own response at each of the 4 edges.
-- **Proposed, not decided:** position along the edge in the league's location groups for every experiment.
+- **Agreed:** position along the edge, which splits the league's 36 location groups into 180. Values from small groups are pulled towards the 36-group model. It applies wherever an experiment uses location; the main result of experiment 3 stays with count only.

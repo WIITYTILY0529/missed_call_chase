@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: 180 location regions added to the agreed approach
+
+- Agreed by the user. Nothing was built. Next: feature 05, pitch type.
+
 ## 2027-01-01: batter's response by edge added to the agreed approach
 
 - Agreed by the user after feature 04. Position along the edge is proposed and not decided. Nothing was built.
