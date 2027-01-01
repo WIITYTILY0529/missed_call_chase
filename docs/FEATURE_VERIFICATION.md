@@ -175,3 +175,35 @@ Same pitches, adjustments and unseen games as check C of feature 02. Every versi
 Each response is measured against the batter's level at his other counts, so a batter who adds more with two strikes also looks low with none. The groups overlap in what they capture.
 
 Agent's expectation: two strikes gains most, 0 strikes comes close behind, and 1 strike is far lower.
+
+### Results
+
+R² with no batter-specific response is 22.29%. Gains on unseen games, in points (95% CI):
+
+| Batter's own response in | Share of pitches | Gain | Two strikes minus this | Spread of true responses, SD |
+| --- | --- | --- | --- | --- |
+| **2 strikes (model now)** | 31.5% | +0.300 (0.264 to 0.338) | | 5.5 |
+| 0 strikes | 38.6% | +0.261 (0.229 to 0.299) | +0.039 (0.009 to 0.067) | 4.5 |
+| 1 strike | 29.9% | +0.080 (0.068 to 0.093) | +0.219 (0.184 to 0.259) | 3.3 |
+| 0, 1, 2 or 3 balls, one at a time | 6.3–47.4% | +0.020 to +0.070 | +0.230 to +0.280 | 2.1 to 4.1 |
+| 0, 1 and 2 strikes, separately | 100% | **+0.460 (0.415 to 0.509)** | −0.161 (−0.181 to −0.141) | |
+| All 12 counts, separately | 100% | +0.462 (0.418 to 0.517) | −0.162 (−0.190 to −0.137) | |
+
+The largest gain from a single count is +0.184 at 0-0.
+
+![Gain by count group](../outputs/figures/feature_verification/03_two_strike_response/A_gain_by_count_group.png)
+
+### Reading
+
+- **By the decision rule,** two strikes is more batter-specific than 0 strikes and 1 strike: both intervals exclude 0. The lead over 0 strikes is small, and 0 strikes alone gives 87% of the two-strike gain.
+- **The term does not overstate two strikes:** it improves predictions on games the model did not see. What is not supported is stopping there. Separate responses at 0, 1 and 2 strikes gain half as much again, and all 12 counts add nothing visible beyond that.
+- **Possible change, not built:** replace the two-strike response with a response by number of strikes.
+- The agent's expectation held.
+
+### Limits
+
+- A batter's level is set at his other counts, so the 0-strike and 2-strike versions partly describe the same thing: a wide or narrow gap between the two.
+- R² weights each group by how many pitches it has. Two strikes leads with fewer pitches than 0 strikes.
+- The effect on experiments 3 to 5 was not tested.
+
+**Source:** `scripts/feature_verification/03_two_strike_response.py`, `outputs/tables/feature_verification/03_two_strike_response/`

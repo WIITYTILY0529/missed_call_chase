@@ -11,7 +11,8 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | By distance from the wrong call (amendment 5) | Done, with a bias correction |
 | Evidence for the model's inputs; predicted against actual season rates | Done |
 | Feature verification 01, batter's level (checks A, B, D) | Done |
-| Feature verification 02, count (checks A to D) | Done; other features not started |
+| Feature verification 02, count (checks A to D) | Done |
+| Feature verification 03, two-strike response | Done; other features not started |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 
@@ -25,5 +26,6 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 
 ## Open
 
+- Separate batter responses at 0, 1 and 2 strikes predict better than the two-strike response alone. The model was not changed.
 - The league's count effect drifts over 2015–2025 and the model uses one for all seasons. Its influence on experiments 3 to 5 was not tested. A version with count effects by season is proposed in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md#proposed-model-change-not-built) and waits for the user's go-ahead.
 - Umpires are not identified, so a batter's prior knowledge of the umpire's zone is not separated from his reaction to the call.

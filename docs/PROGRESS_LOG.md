@@ -2,6 +2,12 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 03, the two-strike response
+
+- The user asked for evidence that two strikes is more batter-specific than other counts. Design and decision rule committed before the run (`b5740af`).
+- Gain in R2: 2 strikes +0.300, 0 strikes +0.261, 1 strike +0.080; separate responses at 0, 1 and 2 strikes +0.460. Two strikes minus 0 strikes: +0.039 (0.009 to 0.067). See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: count effects by season proposed
 
 - The user proposed using the league's count effect of the matching season in the expected swing rate. The design, and how the count effect is separated from location and pitch type, are recorded in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md). Nothing was built or run.

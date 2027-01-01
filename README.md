@@ -73,7 +73,8 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - The experiments use the last version, because they compare a batter with his usual level that season. Its 0.997 is not a forecast.
 - On single pitches in unseen games, the model explains 20.95% of the variance in swinging, and 24.3% with the count × location correction. Evidence for each input is in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#evidence-for-the-inputs-of-the-expected-swing-model).
 - The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain.
-- The count was checked too. Batters have their own count habits, which repeat from season to season (correlation 0.64 with two strikes), and the league's effect moves 0.5 points a year on average. It drifts, though: the gap between two-strike counts and 0-0 fell from 29.3 points in 2015 to 24.8 in 2025, while the model uses one effect for all seasons. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
+- The count was checked too. Batters have their own count habits, which repeat from season to season (correlation 0.64 with two strikes), and the league's effect moves 0.5 points a year on average. It drifts, though: the gap between two-strike counts and 0-0 fell from 29.3 points in 2015 to 24.8 in 2025, while the model uses one effect for all seasons.
+- The batter's own two-strike response adds 0.30 points of R², more than his own response with no strikes (0.26) or one (0.08). Separate responses at 0, 1 and 2 strikes would add 0.46; the model does not have them. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -189,6 +190,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\feature_verification\02_count_batter.py
 .\.venv\Scripts\python.exe scripts\feature_verification\02_count_league.py
 .\.venv\Scripts\python.exe scripts\feature_verification\02_count_plot.py
+.\.venv\Scripts\python.exe scripts\feature_verification\03_two_strike_response.py
+.\.venv\Scripts\python.exe scripts\feature_verification\03_two_strike_response_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
@@ -235,6 +238,8 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/feature_verification/02_count_batter.py` | Checks of batters' own count habits |
 | `scripts/feature_verification/02_count_league.py` | Checks of the league's count effect by season |
 | `scripts/feature_verification/02_count_plot.py` | Draws their figures |
+| `scripts/feature_verification/03_two_strike_response.py` | Batters' own response by group of counts |
+| `scripts/feature_verification/03_two_strike_response_plot.py` | Draws its figure |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations
