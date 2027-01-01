@@ -38,6 +38,7 @@ Measured on 3,473,195 comparison pitches. "Accuracy lost" is the drop in R² on 
 | Count × location correction (added in experiments 4 and 5) | 3.33 gained | raises R² to 24.3% |
 
 - Speed, extra fouls and handedness are related to swinging but add almost nothing to accuracy.
+- Closer checks of single inputs, starting with the batter's level, are in [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md).
 - These are associations, not causes. For example, batters who foul off many pitches may already be swinging more that day.
 - **Source:** `scripts/feature_evidence.py`, `feature_importance.csv`, `feature_effects.csv`, `feature_batters.csv`
 

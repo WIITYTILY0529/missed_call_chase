@@ -10,6 +10,7 @@ Updated 2027-01-01. History is in [PROGRESS_LOG.md](PROGRESS_LOG.md); the method
 | Wrong strike against correct ball (amendment 4) | Done, with a bias correction |
 | By distance from the wrong call (amendment 5) | Done, with a bias correction |
 | Evidence for the model's inputs; predicted against actual season rates | Done |
+| Feature verification 01, batter's level (checks A, B, D) | Done; other features not started |
 | Test B (wrong balls) | Out of scope |
 | Robustness runs in the original plan (next pitch only, 0-inch and 2-inch minimums) | Not run |
 

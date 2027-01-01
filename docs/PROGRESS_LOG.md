@@ -2,6 +2,13 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: feature verification 01, the batter's level
+
+- Requested by the user: show that the season-by-season level explains swinging and is a characteristic of the batter. Design committed before the run (`c52c6e5`).
+- Check C (batters who changed teams) was dropped by the user. The message said both "no need to run C" and "proceed A, B, and C"; the agent ran A, B and D.
+- Results: split-half correlation 0.863; R2 gain +1.66 with his own level and -1.68 with another batter's; career level +1.58, season instead of career +0.079, and -0.081 for batters with under 300 pitches. See [FEATURE_VERIFICATION.md](FEATURE_VERIFICATION.md).
+- The model is unchanged, and so are the experiments.
+
 ## 2027-01-01: experiment 2 removed
 
 - Removed at the user's request: `check_method.py`, `run_test.py`, `plot_wrong_call.py`, their three tables and one figure, and the two functions in `design.py` only they used. All remain in Git history up to commit `0f7feab`.

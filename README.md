@@ -72,6 +72,7 @@ Averaged over the pitches each batter saw in a season (2,722 batter-seasons with
 - Most of the 0.836 comes from batters chasing at similar rates from year to year: repeating last season's rate does almost as well.
 - The experiments use the last version, because they compare a batter with his usual level that season. Its 0.997 is not a forecast.
 - On single pitches in unseen games, the model explains 20.95% of the variance in swinging, and 24.3% with the count × location correction. Evidence for each input is in [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md#evidence-for-the-inputs-of-the-expected-swing-model).
+- The batter's level was checked on its own: it repeats between random halves of a season (correlation 0.86) and adds 1.66 points of R² only when attached to the right batter. A single career level gives 95% of that gain. See [docs/FEATURE_VERIFICATION.md](docs/FEATURE_VERIFICATION.md).
 - This supports the model as a baseline. It is not evidence for the effect of a wrong call.
 
 ## Results
@@ -182,19 +183,21 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\plot_feature_evidence.py
 .\.venv\Scripts\python.exe scripts\season_check.py
 .\.venv\Scripts\python.exe scripts\plot_season_check.py
+.\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level.py
+.\.venv\Scripts\python.exe scripts\feature_verification\01_batter_level_plot.py
 ```
 
 The first script writes `data/interim/pitches_<season>.parquet`, which Git ignores. The others write tables to `outputs/tables/` and the figure to `outputs/figures/`.
 
 ## Repository layout
 
-- `docs/`: [experiment summary](docs/EXPERIMENTS.md), [plan](docs/PLAN.md), [status](docs/STATUS.md) and [work log](docs/PROGRESS_LOG.md)
+- `docs/`: [experiment summary](docs/EXPERIMENTS.md), [feature verification](docs/FEATURE_VERIFICATION.md), [plan](docs/PLAN.md), [status](docs/STATUS.md) and [work log](docs/PROGRESS_LOG.md)
 - `src/missed_call_chase/`: code shared by the scripts
 - `scripts/`: runnable steps
 - `tests/`: checks
 - `data/interim/`: labelled pitch tables, rebuilt by the first script
 - `data/raw/`, `data/reference/`: small inputs that are not Statcast (p-values of removed tests)
-- `outputs/`: generated tables and figures
+- `outputs/`: generated tables and figures; checks of single model inputs are in `figures/feature_verification/` and `tables/feature_verification/`, one numbered folder per input
 
 ## Code map
 
@@ -223,6 +226,8 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_feature_evidence.py` | Draws its figure |
 | `scripts/season_check.py` | Predicted against actual season chase rates |
 | `scripts/plot_season_check.py` | Draws its figure |
+| `scripts/feature_verification/01_batter_level.py` | Checks of the batter's level: split half, shuffled labels, level models |
+| `scripts/feature_verification/01_batter_level_plot.py` | Draws their figures |
 | `src/missed_call_chase/two_stage.py` | Expected swings from the comparison pitches and batter bootstrap |
 
 ## Limitations
