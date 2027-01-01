@@ -1,5 +1,7 @@
 # Feature verification
 
+> This is the record of how the inputs of the final xSwing model were chosen. "The model" and "the present model" below mean the earlier version, which is no longer in the repository; neither are the scripts named below. The tables and figures are kept. The final model is in the [README](../README.md#xswing-the-expected-swing-model).
+
 Checks each input of the expected-swing model one at a time. These are checks of the model, not tests of the wrong-call hypothesis, so they do not enter its Holm correction.
 
 Each feature has a numbered folder, and each check in it a letter:

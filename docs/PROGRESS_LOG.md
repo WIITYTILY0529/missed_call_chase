@@ -2,6 +2,13 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: final result
+
+- The user declared the revised model and its results final and asked for a repository with only the latest xSwing model.
+- The first model's code, scripts, tables and figures, and the scripts of the feature verification, were moved to `archive/first_model/`, which is kept locally and ignored by Git. They remain in the Git history. The nine p-values they contributed to the Holm correction are in `data/reference/earlier_tests.csv`.
+- The model was rewritten as `xswing.py`, `pitches.py` and `comparisons.py`, and the simulation, experiments and pitcher-hand check were run again with it: all 112 earlier result rows came out identical, and so did the stricter experiment 5 and the pitcher-hand tables.
+- Added the images `xswing_model.png`, `experiments.png`, `xswing_calibration.png` (by 1% of xSwing) and `xswing_all_pitches.png` (every pitch; fitted line: actual = -0.05% + 1.00 x xSwing). 9% of pitches get an xSwing below 0%.
+
 ## 2027-01-01: experiment 5 without borderline later pitches
 
 - Asked by the user. Design committed first (`2285bbc`); corrected simulation error -0.01 points. Only later pitches more than 1 inch outside: +9.55 points within 3 inches (7.91 to 11.19), against +9.75. Holm over 17 tests.

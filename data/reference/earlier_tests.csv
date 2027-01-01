@@ -1,0 +1,10 @@
+experiment,measure,estimate,p
+2: wrong against correct strikes (removed),fully_adjusted_diff,0.010679216940326253,4.4253581111081873e-13
+2: wrong against correct strikes (removed),regression_diff,0.009339832195785502,7.002630746638081e-10
+"3: own average, first model",fully_adjusted_diff,0.00972422897781357,1.0634668892938269e-11
+"3: own average, first model",same_game_diff,0.009274644032859597,3.5397718402034237e-10
+"3: own average, first model",same_edge_diff,0.043587113491941956,7.451712205063091e-61
+"4: wrong strike against correct ball, first model",same_edge_diff,0.0568059904629456,4.358743703778343e-134
+"4: wrong strike against correct ball, first model",all_later_diff,0.02435736917036124,1.3660498193834102e-63
+"5: by distance, first model",0-3 in,0.10643600142514931,1.5326112751642911e-44
+"5: by distance, first model",0-3 minus 12+ in,0.10165839457698458,1.5126454879711156e-38

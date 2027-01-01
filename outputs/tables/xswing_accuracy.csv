@@ -1,0 +1,12 @@
+measure,value
+pitches,3473195.0
+mse,0.14691574653226178
+r2,0.2707029007576016
+r2_low,0.2678388754009003
+r2_high,0.2734994940370898
+largest average error by count,0.0031760981140008526
+largest average error by count x season,0.007812472067860218
+largest average error by edge x band,0.0004232204396718009
+batter-seasons with 300+ pitches,4062.0
+correlation of batter-season rates,0.9848318369624107
+average miss of batter-season rates,0.00851912430611389

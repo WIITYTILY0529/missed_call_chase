@@ -30,3 +30,6 @@ Desktop.ini
 !.env.example
 *.pem
 *.key
+
+# Superseded first model, kept locally
+archive/
