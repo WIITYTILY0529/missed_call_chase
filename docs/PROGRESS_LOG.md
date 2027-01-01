@@ -5,7 +5,7 @@ Newest first. "Placebo" in this log and in the plan means the pre-call check: th
 ## 2027-01-01: R2 rechecked, 1% plot in the model image
 
 - Recalculated from the saved predictions of all 3,473,195 pitches: R2 27.07%, as before. Over the averages of 1% groups, weighted by pitches, it is 98.3%. Replacing every xSwing by its group's actual rate would give 27.5%.
-- The model image now shows the 1% groups instead of the 5% groups.
+- The model image now shows the 1% groups instead of the 5% groups, and both R2 values.
 
 ## 2027-01-01: final result
 

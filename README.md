@@ -57,12 +57,13 @@ Accuracy on games the model did not see (`outputs/tables/xswing_accuracy.csv`):
 | Measure | Value |
 | --- | --- |
 | Variation in single swings explained (R²) | 27.1% (95% CI 26.8 to 27.3) |
+| The same for the averages of 1% groups of xSwing, weighted by pitches | 98.3% |
 | Mean squared error, the measure used to compare models | 0.1469 |
 | Largest average error at any count | 0.3 points |
 | Largest average error at any count in any season | 0.8 points |
 | Correlation with a batter's actual season chase rate (4,062 batter-seasons with 300+ pitches) | 0.98 |
 
-The 0.98 is not a forecast: his other games of that season set his level. ![Actual swing rate at every 1% of xSwing](outputs/figures/xswing_calibration.png)
+The 98.3% shows that xSwing is right on average, not that it can predict single swings: a single pitch is always 1 or 0, so even an exact probability misses it. The 0.98 is not a forecast: his other games of that season set his level. ![Actual swing rate at every 1% of xSwing](outputs/figures/xswing_calibration.png)
 
 Because the model is a straight sum, it misses in a pattern: between 0% and 90% the actual rate is up to 3.9 points away from xSwing, and 9% of pitches get an xSwing below 0%, where batters swung 1.2% of the time (`outputs/tables/xswing_calibration_1pt.csv`).
 

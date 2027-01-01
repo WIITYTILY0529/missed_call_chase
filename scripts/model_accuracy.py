@@ -28,7 +28,9 @@ def main():
     worst = {k: error.groupby(k.split(" x "))[["actual", "expected"]].mean().diff(axis=1)["expected"].abs().max() for k in ("count", "count x season", "edge x band")}
     t = error.groupby("unit").agg(pitches=("actual", "size"), actual=("actual", "mean"), expected=("expected", "mean"))
     t = t[t["pitches"].ge(300)]
-    rows = [("pitches", len(y)), ("mse", sse.sum() / len(y)), ("r2", r2[0]), ("r2_low", np.percentile(r2[1:], 2.5)), ("r2_high", np.percentile(r2[1:], 97.5)),
+    g = pd.DataFrame({"group": np.floor(e * 100 + 0.5), "e": e, "y": y}).groupby("group").agg(n=("y", "size"), e=("e", "mean"), y=("y", "mean"))
+    r2_groups = 1 - (g["n"] * (g["y"] - g["e"])**2).sum() / (g["n"] * (g["y"] - y.mean())**2).sum()
+    rows = [("pitches", len(y)), ("mse", sse.sum() / len(y)), ("r2", r2[0]), ("r2_low", np.percentile(r2[1:], 2.5)), ("r2_high", np.percentile(r2[1:], 97.5)), ("r2 of 1% group averages", r2_groups),
             *((f"largest average error by {k}", v) for k, v in worst.items()), ("batter-seasons with 300+ pitches", len(t)),
             ("correlation of batter-season rates", t["actual"].corr(t["expected"])), ("average miss of batter-season rates", (t["actual"] - t["expected"]).abs().mean())]
     rows = pd.DataFrame(rows, columns=["measure", "value"])

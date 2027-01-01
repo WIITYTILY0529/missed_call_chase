@@ -85,10 +85,11 @@ def main():
 
     ax5 = fig.add_axes([0.70, 0.055, 0.27, 0.285]); ax5.axis("off"); ax5.set_xlim(0, 1); ax5.set_ylim(0, 1)
     ax5.text(0, 0.96, "How good is it?", weight="bold", fontsize=13)
-    for i, (big, text) in enumerate(((f"{a['r2'] * 100:.1f}%", "of the variation in single swings explained\non games the model did not see (R²)"),
+    for i, (big, text) in enumerate(((f"{a['r2'] * 100:.1f}%", "R² on single pitches (each a swing or a take),\nin games the model did not see"),
+                                     (f"{a['r2 of 1% group averages'] * 100:.1f}%", "R² on the average of each 1% group\n(the plot on the left)"),
                                      (f"{a['correlation of batter-season rates']:.2f}", "correlation with a batter's actual season chase rate\n(300+ pitches; uses his other games that season)"),
                                      (f"{a['largest average error by count x season'] * 100:.1f} pts", "largest average error at any count in any season"))):
-        ax5.text(0, 0.80 - i * 0.2, big, fontsize=19, weight="bold", color=BLUE, va="center"); ax5.text(0.30, 0.80 - i * 0.2, text, va="center", fontsize=10, linespacing=1.3)
+        ax5.text(0, 0.83 - i * 0.165, big, fontsize=19, weight="bold", color=BLUE, va="center"); ax5.text(0.30, 0.83 - i * 0.165, text, va="center", fontsize=10, linespacing=1.3)
     ax5.text(0, 0.08, "Left out: speed, the pitcher's hand, fouls with two strikes, the umpire.\nIt is a straight sum, so 9% of pitches get an xSwing below 0%\n(batters swung at 1.2% of them).", color=MUTED, fontsize=10, va="center", linespacing=1.4)
     for x in (ax, ax2):
         x.grid(axis="y" if x is ax else "x", color=GRID, lw=0.8); x.set_axisbelow(True)
