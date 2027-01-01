@@ -221,9 +221,10 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location + pitch type + speed + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location + **batter's own response at each of the 4 edges** + pitch type + speed + same hand + extra fouls, plus the count × location correction
 
-- Test the two changes one at a time and then together on unseen games.
+- The response by edge was added by the user after the checks of feature 04.
+- Test the changes one at a time and then together on unseen games.
 - Rerun experiments 3 to 5 once, on the combined version, after the bias simulations are redone. The present results stay as the baseline and the 7 reruns count in the Holm correction (16 in total).
 - Verification of the remaining features comes first, since it may suggest other changes.
 
@@ -305,6 +306,7 @@ Agent's expectations: A repeats well and gains more than the count responses did
 
 **Source:** `scripts/feature_verification/04_location_batter.py`, `04_location_league.py`, `04_location_form.py`, `outputs/tables/feature_verification/04_location/`
 
-### Addition to the revised model, proposed and not built
+### Additions to the revised model, not built
 
-Batter's own response at each of the 4 edges, and position along the edge in the league's location groups for every experiment.
+- **Agreed:** batter's own response at each of the 4 edges.
+- **Proposed, not decided:** position along the edge in the league's location groups for every experiment.
