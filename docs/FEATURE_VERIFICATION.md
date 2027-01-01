@@ -229,8 +229,20 @@ Accepted by the user:
 
 ## 04. Location
 
-Not verified yet. The model gives every batter and season the same 36 values (4 edges × 9 distance bands), in points against 0–1 inch inside. The batter decides only which group a pitch falls into, through his zone height and batting side.
+The model gives every batter and season the same 36 values (4 edges × 9 distance bands), in points against 0–1 inch inside. The batter decides only which group a pitch falls into, through his zone height and batting side.
 
 ![League location values](../outputs/figures/feature_verification/04_location/league_values.png)
 
 **Source:** `scripts/feature_verification/04_location_values_plot.py`, from `outputs/tables/feature_effects.csv`
+
+### Design, written before running
+
+Same pitches as the other features. The starting point for every comparison is the present model with its two-strike response and the count × edge × distance correction. R² is measured on unseen games, with 1,000 batter resamples.
+
+| Check | Question | Method | Result that would count against the present form |
+| --- | --- | --- | --- |
+| A. Batter's own | Do batters have their own location habits? | A batter's deviation at each edge, distance (0–3, 3–9, over 9 inches) and both, beyond his level and the league's values. Half-to-half (career) and season-to-season correlation, at least 50 pitches on each side. R² gained by giving him his own response by edge, by distance, or by edge and distance, each pulled towards 0. Edge profiles shuffled among batters 1,000 times | Deviations repeat, his own responses gain R² (interval above 0) and another batter's do not |
+| B. League by season | Are the league's 36 values steady? | Fit each season separately. Change from year to year for each group, spread between seasons beyond sampling error (Cochran's Q, Holm-corrected over 36), and R² lost with last season's values | Changes that are large next to the differences between groups |
+| C. Form | Are 36 groups fine enough? | R² gained by correcting the model's remaining error by finer groups, learned on other games: exact distance (each band split in three), position along the edge (5 parts), corners (also outside on a second side, by 0–3 or over 3 inches), and a grid of 2-inch squares. Experiment 5's correction, which already has position along the edge, is shown next to them | Finer groups gain R², interval above 0 |
+
+Agent's expectations: A repeats well and gains more than the count responses did (over 0.46 points). B is steady, with some drift at the high edge. In C corners gain most and exact distance little.
