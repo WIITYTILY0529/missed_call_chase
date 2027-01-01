@@ -410,3 +410,27 @@ Actual minus expected swing rate with one value per group, points:
 - **Agreed:** three pitch groups in place of 12 types (chosen by the user).
 - **Agreed:** the league's pitch-group value differs by location group (36).
 - **Not added:** the batter's own response by pitch group. The agent recommended leaving it out (0.16 points after edges) and the user added only the location part.
+
+## 06. Speed
+
+### Design, written before running
+
+**Question (the user's):** with every other effect removed, how much does speed itself change chasing? The user expects speed to be mostly a matter of pitch type.
+
+Same pitches as the other features, in the three pitch groups. Each pitch is matched to its pitcher, pitch type (the 12 original types) and season. Pitcher-type-seasons with under 30 pitches are left out, as are pitches over 6 mph from that average (mostly mislabelled types or position players). All steps use the same pitches.
+
+The effect is the change in swing rate per extra 1 mph, from a linear regression, over all pitches and by pitch group:
+
+| Step | Held equal | What it removes |
+| --- | --- | --- |
+| 1. Raw | Nothing | |
+| 2. Pitch type | 12 types | Pitch type posing as speed |
+| 3. Model | Step 2, batter's level by season, batter by edge, batter by strikes, count by season, location (180) by count, pitch group by location (36), same hand, extra fouls | Who bats, when and where |
+| 4. Same pitcher | Step 3, and pitcher × pitch type × season | Differences between pitchers: a pitch is compared only with the same pitcher's same pitch that season |
+
+- Step 4 is the answer to the question. It is also estimated by edge, and in 1-mph bins to show the shape.
+- 95% intervals come from standard errors clustered by pitcher and by batter.
+- **Check of the method:** the same code on simulated swings with a known effect of 0.30 points per mph and pitchers whose own level rises with their speed. Step 4 should return 0.30 and step 3 should not.
+- This replaces the checks by batter and by season for this feature.
+
+Agent's expectations: most of the change comes at step 2. Step 4 is positive, under 0.5 points per mph, and largest for high fastballs.
