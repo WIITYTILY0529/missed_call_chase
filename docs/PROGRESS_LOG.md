@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: same-handedness removed from the agreed approach
+
+- The user's decision, without running checks. Next: feature 08, extra two-strike fouls.
+
 ## 2027-01-01: speed removed from the agreed approach
 
 - The user's decision after feature 06. The present model still has it until the revised model is built. Next: feature 07, same-handedness.

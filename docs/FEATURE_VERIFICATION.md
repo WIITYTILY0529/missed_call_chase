@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + extra fouls, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -479,3 +479,7 @@ Step 4 by edge:
 ### Change to the revised model, not built
 
 **Agreed:** speed is removed from the revised model (the user's decision). Removing the present curve costs 0.02 points of R². The agent's proposal, speed against the pitcher's own average by pitch group and edge, was not taken up.
+
+## 07. Same-handedness
+
+**Removed from the revised model without checks (the user's decision).** In the present model batters chase 1.2 points more (1.0 to 1.4) against a pitcher of the same hand, and removing the input costs 0.01 points of R² (`outputs/tables/feature_effects.csv`, `feature_importance.csv`). Whether the effect differs by pitch group or location was not tested, so a larger effect for some pitches is not ruled out.
