@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + speed + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + same hand + extra fouls, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -476,6 +476,6 @@ Step 4 by edge:
 
 **Source:** `scripts/feature_verification/06_speed.py`, `outputs/tables/feature_verification/06_speed/`
 
-### Addition to the revised model, proposed and not built
+### Change to the revised model, not built
 
-Replace the single speed curve with speed against the pitcher's own average for that pitch type, in bins, by pitch group and edge.
+**Agreed:** speed is removed from the revised model (the user's decision). Removing the present curve costs 0.02 points of R². The agent's proposal, speed against the pitcher's own average by pitch group and edge, was not taken up.

@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: speed removed from the agreed approach
+
+- The user's decision after feature 06. The present model still has it until the revised model is built. Next: feature 07, same-handedness.
+
 ## 2027-01-01: feature verification 06, speed
 
 - User's question: the effect of speed alone. Design committed first (`3cf378b`), method checked on simulated swings. Pitcher IDs are read from the Statcast archive.
