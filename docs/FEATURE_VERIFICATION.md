@@ -62,3 +62,25 @@ R² is 19.29% with no level, 20.87% with a career level and 20.95% with a season
 - In D only the level changes; the other coefficients are not fitted again. In B the two-strike response stays his own.
 
 **Source:** `scripts/feature_verification/01_batter_level.py`, `outputs/tables/feature_verification/01_batter_level/`
+
+## 02. Count
+
+**Questions (the user's):**
+
+1. Is the swing rate by count a batter's own characteristic too?
+2. If every batter gets the same count adjustment, is the league's swing rate by count reliable, for example from year to year?
+
+### Design, written before running
+
+Same pitches as feature 01. Location, pitch type, speed, handedness, extra fouls and the count × edge × distance correction are removed first. A batter's **count deviation** is how far he is above or below his own level of that season at a count, beyond what the league does at that count.
+
+| Check | Question | Method | Result that would count against it |
+| --- | --- | --- | --- |
+| A. Batter split half | 1 | Split games at random into halves. Correlate each batter's career deviation at each count between halves (at least 50 pitches at that count in each half). The covariance between halves gives the spread of true deviations without noise. 10 splits, 1,000 batter resamples | Correlation and spread near 0 |
+| B. Batter year to year | 1 | The same between consecutive seasons (at least 50 pitches at that count in both) | Near 0 |
+| C. Batter models | 1 | R² on unseen games: no own count response; own two-strike response (as the model has now); own deviation at all 12 counts, each pulled towards 0. Then shuffle the 12-count profiles among batters 1,000 times | No gain over the league's count effect, or shuffled profiles do as well |
+| D. League by season | 2 | Fit the model separately in each of the 11 seasons. For each count: change from year to year, and spread between seasons beyond sampling error (Cochran's Q, Holm-corrected over 12 counts; 300 batter resamples for the errors). Also the R² lost by using last season's count effects. The correlation across the 12 counts is reported, but is high almost by construction because counts differ so much | Changes that are large next to the differences between counts |
+
+A and B are also given for counts grouped by strikes.
+
+Agent's expectations: batters do differ, mostly by strikes, with half-to-half correlations of 0.3 to 0.7; all 12 counts add under 0.1 points of R² to the two-strike response. League correlation above 0.99, with changes of about 1 point that are partly more than chance, and under 0.01 points of R² lost.
