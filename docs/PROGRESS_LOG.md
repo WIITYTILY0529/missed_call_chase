@@ -2,6 +2,10 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-01: pitch group by location added to the agreed approach
+
+- Agreed by the user. The batter's own response by pitch group is not added. Nothing was built. Next: feature 06, speed.
+
 ## 2027-01-01: feature verification 05, pitch type
 
 - Three groups (fastball, breaking ball, offspeed) chosen by the user; design committed first (`129b661`). Checks A to C, and D for the user's question on separating count, type and location.

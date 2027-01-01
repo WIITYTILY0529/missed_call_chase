@@ -221,7 +221,7 @@ Raised by the user: the league's count effect is already in the model, so does a
 
 Accepted by the user:
 
-> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed)** + speed + same hand + extra fouls, plus the count × location correction
+> expected swing = batter's level that season + league count effect **of that season** + batter's own response at **0, 1 and 2 strikes** + location **(180 regions: 4 edges × 9 distance bands × 5 positions along the edge)** + **batter's own response at each of the 4 edges** + pitch type **(3 groups: fastball, breaking ball, offspeed; one value per group in each of the 36 location groups)** + speed + same hand + extra fouls, plus the count × location correction
 
 - The response by edge was added by the user after the checks of feature 04.
 - Test the changes one at a time and then together on unseen games.
@@ -408,4 +408,5 @@ Actual minus expected swing rate with one value per group, points:
 ### Additions to the revised model, not built
 
 - **Agreed:** three pitch groups in place of 12 types (chosen by the user).
-- **Proposed, not decided:** the league's pitch-group value differs by location group (36), and the batter's own response by pitch group.
+- **Agreed:** the league's pitch-group value differs by location group (36).
+- **Not added:** the batter's own response by pitch group. The agent recommended leaving it out (0.16 points after edges) and the user added only the location part.
