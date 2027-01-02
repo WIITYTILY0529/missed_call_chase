@@ -2,6 +2,13 @@
 
 Newest first. "Placebo" in this log and in the plan means the pre-call check: the same analysis on pitches thrown before the wrong call.
 
+## 2027-01-02: extra swings by how far outside the wrong strike was
+
+- Asked by the user after the final result. Measures, groups and trend were fixed before running: actual minus xSwing, wrong strike against correct ball within event cells, in 6 groups of the first pitch's distance outside the zone. Agent's expectation: a rising trend if the user's hypothesis holds; a flat or falling one would speak against it.
+- Trend per inch: +0.39 points over all later pitches (0.11 to 0.66), +1.83 within 3 inches of the first pitch (0.32 to 3.34). The rise is mostly beyond 4 inches.
+- Bias from 6 simulated runs without an effect at one setting: -0.5 to 0.0 points by group. No run with a built-in effect was made for these measures.
+- Both trends count in the Holm correction, now 19 tests and done by `scripts/holm.py`. In `results.csv` only the corrected p-values changed.
+
 ## 2027-01-01: R2 rechecked, 1% plot in the model image
 
 - Recalculated from the saved predictions of all 3,473,195 pitches: R2 27.07%, as before. Over the averages of 1% groups, weighted by pitches, it is 98.3%. Replacing every xSwing by its group's actual rate would give 27.5%.

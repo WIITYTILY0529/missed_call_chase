@@ -1,4 +1,7 @@
-"""Experiments 3 to 5 (docs/PLAN.md, amendments 6 and 7). Needs bias.csv from simulate_bias.py."""
+"""Experiments 3 to 5 (docs/PLAN.md, amendments 6 and 7). Needs bias.csv from simulate_bias.py.
+
+Run holm.py afterwards: it adds the corrected p-values.
+"""
 
 from concurrent.futures import ProcessPoolExecutor
 
@@ -103,15 +106,11 @@ def main():
         t[f"corrected_sd_20_{k}"] = t["estimate"] - t.pop(f"bias_sd_20_{k}")
     t["p"] = 2 * norm.sf(t["corrected"].abs() / t["corrected_se"])
     t["test"] = [TESTS.get(m) if s == "all" else None for m, s in zip(t["measure"], t["season"])]
-    earlier = pd.read_csv(ROOT / "data/reference/earlier_tests.csv")["p"]
-    ps = pd.concat([t.loc[t["test"].notna(), "p"], earlier.set_axis([f"old{i}" for i in range(len(earlier))])]).sort_values()
-    t["p_holm"] = np.minimum(np.maximum.accumulate(ps * np.arange(len(ps), 0, -1)), 1).reindex(t.index)
     t.to_csv(OUT / "results.csv", index=False)
-    print("tests in the Holm correction:", len(ps))
     pd.set_option("display.width", 250, "display.max_columns", 30)
     points = [c for c in t.columns if c in ("estimate", "low", "high", "bias", "corrected", "corrected_low", "corrected_high")]
     show = t.assign(**{c: t[c] * 100 for c in points})
-    print(show[show["season"].eq("all")][["measure", *points, "p", "p_holm", "resamples"]].to_string(index=False, float_format="{:.3g}".format))
+    print(show[show["season"].eq("all")][["measure", *points, "p", "resamples"]].to_string(index=False, float_format="{:.3g}".format))
     print(show[show["season"].ne("all") & show["measure"].isin(["3 own average", "4 same edge"])][
         ["measure", "season", "corrected", "corrected_low", "corrected_high"]].round(2).to_string(index=False))
 

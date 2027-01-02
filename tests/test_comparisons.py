@@ -2,7 +2,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from missed_call_chase.comparisons import DistanceContrast, EdgeContrast, along_edge, find_events, pair, pair_with_distance
+from missed_call_chase.comparisons import (ALONG, FIRST_PITCH_GROUPS, SLOPE, DistanceContrast, EdgeContrast, FirstPitchContrast, along_edge,
+                                           find_events, pair, pair_with_distance)
 from missed_call_chase.pitches import expose
 
 
@@ -43,3 +44,19 @@ def test_contrast_by_band():
     with np.errstate(all="ignore"):
         r = r.estimate()
     assert r["any", "0-3", "diff"] == pytest.approx(0.3) and r["any", "0-3 minus 12+", "diff"] == pytest.approx(0.2)
+
+
+def test_first_pitch_contrast_recovers_effects_by_distance():
+    rows = []
+    for g in range(7):  # margin bins; the last two are joined
+        for wrong in (0, 1):
+            for batter in (1, 2):
+                effect = 0.02 * (min(g, 5) + 1) * wrong
+                rows += [{"batter": batter, "cell": g * ALONG, "wrong": wrong, "band": band, "event_margin": 1.0 + min(g, 5),
+                          "rest": 0.1 * g + effect * (2 if band == 0 else 1)} for band in (0, 3)]
+    p = pd.DataFrame(rows)
+    r = FirstPitchContrast(p, np.array([1, 2]), "rest").estimate()
+    for g, name in enumerate(FIRST_PITCH_GROUPS):
+        assert np.isclose(r["within 3 in", name, "diff"], 0.04 * (g + 1))
+        assert np.isclose(r["all later", name, "diff"], 0.03 * (g + 1))
+    assert np.isclose(r["within 3 in", SLOPE, "diff"], 0.04)

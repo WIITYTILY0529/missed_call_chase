@@ -30,7 +30,7 @@ The method of each stage was fixed before its own results were seen and is in [d
 4. **Experiment 4:** pitches after a wrong strike against pitches after a correct ball, where the taken pitch had the same edge and distance outside.
 5. **Experiment 5:** as experiment 4, with position along the edge also equal, by distance between the taken and the later pitch. It is repeated with only later pitches more than 1 inch outside.
 6. **Bias correction:** a wrong call needs a taken pitch, so these PAs over-represent days when the batter swings less. Simulated PAs with no true effect measure this bias, and it is subtracted.
-7. **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all 17 tests run in the project, including those of earlier designs (`data/reference/earlier_tests.csv`).
+7. **Uncertainty:** 1,000 bootstrap resamples of batters. P-values are Holm-corrected over all 19 tests run in the project, including those of earlier designs (`data/reference/earlier_tests.csv`).
 
 ### xSwing, the expected-swing model
 
@@ -94,10 +94,30 @@ By distance between the taken and the later pitch, after bias correction:
 | Over 12 inches (not tested) | 89,724 | +0.5 (0.1 to 0.8) | +0.5 (0.2 to 0.8) |
 | 0–3 minus over 12 inches | | +9.3 (7.8 to 10.8) | +9.0 (7.4 to 10.7), not tested |
 
-- All 8 tests have Holm-corrected p below 10⁻⁸. That does not cover the problems under [Limitations](#limitations).
+- All 8 tests above have Holm-corrected p below 10⁻⁸ (`scripts/holm.py`). That does not cover the problems under [Limitations](#limitations).
 - **Borderline pitches** do not explain the result. A later pitch just outside may look like a strike, but the effect stays when only pitches more than 1 inch outside are counted.
 - **The pre-call check fails.** On pitches before the wrong call, which it cannot have affected, batters swing 2.0 points less than the simulation expects (95% CI 1.7 to 2.4).
 - **Simulation check:** a built-in effect of 1 point was recovered with an error under 0.2 points in every test (`bias_simulation.csv`).
+
+### How far outside the wrong strike was
+
+![Extra swings by how far outside the zone the wrong strike was](outputs/figures/first_pitch_distance.png)
+
+Experiments 4 and 5 again, with the first pitches split by how far outside the zone they were (`outputs/tables/first_pitch_distance.csv`). Points after bias correction, 95% CI:
+
+| First pitch outside by | All later out-of-zone pitches | Later out-of-zone pitches within 3 inches of the first |
+| --- | --- | --- |
+| 1–1.5 inches | +2.1 (1.5 to 2.6) | +6.3 (3.1 to 9.4) |
+| 1.5–2 inches | +2.1 (1.5 to 2.6) | +12.3 (9.1 to 15.6) |
+| 2–2.5 inches | +1.9 (1.3 to 2.5) | +8.1 (4.9 to 11.2) |
+| 2.5–3 inches | +2.4 (1.6 to 3.1) | +9.0 (5.3 to 12.7) |
+| 3–4 inches | +2.4 (1.7 to 3.1) | +11.2 (7.3 to 15.1) |
+| Over 4 inches | +4.0 (2.9 to 5.2) | +15.8 (10.6 to 21.1) |
+| **Trend per inch** | **+0.39 (0.11 to 0.66)**, p = 0.006, Holm 0.011 | **+1.83 (0.32 to 3.34)**, p = 0.017, Holm 0.017 |
+
+- The increase is not steady. Over all later pitches the first five groups lie between +1.9 and +2.4, and the rise comes mostly from first pitches over 4 inches outside.
+- That last group is small: 6,555 later pitches after a wrong strike, 270 of them within 3 inches.
+- The split was designed after the main results were seen. Its bias comes from 6 simulated sets of seasons at one setting of day-to-day variation, not the 30 runs used for the main tests.
 
 ### Count and batter checks
 
@@ -147,6 +167,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\plot_all_pitches.py
 .\.venv\Scripts\python.exe scripts\simulate_bias.py
 .\.venv\Scripts\python.exe scripts\run_experiments.py
+.\.venv\Scripts\python.exe scripts\first_pitch_distance.py
+.\.venv\Scripts\python.exe scripts\holm.py
+.\.venv\Scripts\python.exe scripts\plot_first_pitch_distance.py
 .\.venv\Scripts\python.exe scripts\hand_mix.py
 .\.venv\Scripts\python.exe scripts\plot_experiments.py
 ```
@@ -179,6 +202,8 @@ The first script writes `data/interim/pitches_<season>.parquet`, which Git ignor
 | `scripts/plot_calibration.py`, `plot_all_pitches.py` | xSwing against actual swings: by 1% of xSwing, and every pitch |
 | `scripts/simulate_bias.py` | Bias of experiments 3 to 5 from simulated seasons, and its check |
 | `scripts/run_experiments.py` | Experiments 3 to 5 |
+| `scripts/first_pitch_distance.py`, `plot_first_pitch_distance.py` | Extra swings by how far outside the first pitch was, and its plot |
+| `scripts/holm.py` | Holm correction over all tests of the project |
 | `scripts/hand_mix.py` | How far the pitcher's hand could shift the results |
 | `scripts/plot_experiments.py` | Image of the experiments and results |
 
